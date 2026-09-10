@@ -1,0 +1,26 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-4xl mx-auto flex flex-col gap-md">
+    <h1 class="font-headline-lg">Modération des avis</h1>
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    @for (r of items; track r.id) {
+      <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex justify-between gap-md">
+        <div>
+          <p class="font-title font-bold">{{ r.author_name || 'Client' }} · {{ r.rating }}/5</p>
+          <p class="text-sm text-secondary">{{ r.service_request?.title }} · {{ r.moderation_status }}</p>
+          <p class="mt-xs">{{ r.comment }}</p>
+          <p class="font-caption text-outline">{{ r.created_at | date:'d MMM y' }}</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          @if (r.moderation_status !== 'hidden') {
+            <button type="button" class="font-label-sm text-error font-bold" (click)="hide(r)">Masquer</button>
+          }
+          @if (r.moderation_status !== 'published') {
+            <button type="button" class="font-label-sm text-primary font-bold" (click)="publish(r)">Publier</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="text-secondary">Aucun avis.</p>
+    }
+  </div>
+</main>

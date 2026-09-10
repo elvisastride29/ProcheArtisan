@@ -1,0 +1,28 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-3xl mx-auto flex flex-col gap-md">
+    <h1 class="font-headline-lg">Services</h1>
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    <form class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex flex-col gap-sm" (ngSubmit)="add()">
+      <select class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="category_id" name="cat">
+        <option [ngValue]="null">Catégorie…</option>
+        @for (c of categories; track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="name" name="name" placeholder="Nom du service" />
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="description" name="desc" placeholder="Description (facultatif)" />
+      <button type="submit" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start">Ajouter</button>
+    </form>
+    @for (s of items; track s.id) {
+      <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex justify-between items-center gap-md">
+        <div>
+          <h2 class="font-title font-bold">{{ s.name }}</h2>
+          <p class="text-xs text-secondary">{{ categoryName(s.category_id) }} · {{ s.is_active ? 'Actif' : 'Inactif' }}</p>
+        </div>
+        <button type="button" class="font-label-sm text-primary font-bold" (click)="toggle(s)">
+          {{ s.is_active ? 'Désactiver' : 'Activer' }}
+        </button>
+      </article>
+    }
+  </div>
+</main>

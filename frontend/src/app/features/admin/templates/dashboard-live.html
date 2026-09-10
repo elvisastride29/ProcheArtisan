@@ -1,0 +1,81 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-7xl mx-auto flex flex-col gap-lg">
+    <header>
+      <p class="font-caption text-caption text-primary font-bold uppercase tracking-widest">Supervision</p>
+      <h1 class="font-headline-lg">Tableau de bord</h1>
+      <p class="text-secondary">Suivez l’activité de la plateforme.</p>
+    </header>
+    @if (stats) {
+      <section class="grid grid-cols-2 lg:grid-cols-6 gap-sm">
+        <a class="p-md rounded-xl bg-surface-container-low hover:bg-amber-50 border border-transparent" routerLink="/admin/artisans/pending">
+          <span class="font-caption text-amber-800 font-bold">Valider artisan</span>
+          <p class="font-caption text-caption">{{ stats.artisans_pending }} en attente</p>
+        </a>
+        <a class="p-md rounded-xl bg-surface-container-low" routerLink="/admin/categories">
+          <span class="font-caption font-bold">Catégories</span>
+          <p class="font-caption text-caption text-secondary">Catalogue</p>
+        </a>
+        <a class="p-md rounded-xl bg-surface-container-low" routerLink="/admin/services">
+          <span class="font-caption font-bold">Services</span>
+          <p class="font-caption text-caption text-secondary">Prestations</p>
+        </a>
+        <a class="p-md rounded-xl bg-surface-container-low" routerLink="/admin/requests">
+          <span class="font-caption font-bold">Demandes</span>
+          <p class="font-caption text-caption text-secondary">{{ stats.requests_pending }} en attente</p>
+        </a>
+        <a class="p-md rounded-xl bg-surface-container-low" routerLink="/admin/reviews">
+          <span class="font-caption font-bold">Modérer avis</span>
+          <p class="font-caption text-caption text-secondary">{{ stats.reviews_hidden }} masqués</p>
+        </a>
+        <a class="p-md rounded-xl bg-surface-container-low" routerLink="/admin/subscriptions">
+          <span class="font-caption font-bold">Abonnements</span>
+          <p class="font-caption text-caption text-secondary">{{ stats.subscriptions_active }} actifs</p>
+        </a>
+      </section>
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+        <article class="rounded-xl bg-surface-container-lowest p-lg shadow-sm border border-surface-container-high">
+          <span class="font-label-sm text-secondary uppercase font-bold">Artisans inscrits</span>
+          <p class="font-headline-lg font-extrabold mt-xs">{{ stats.artisans_total }}</p>
+          <a class="text-primary font-label-sm font-bold" routerLink="/admin/artisans">Gérer</a>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest p-lg shadow-sm border border-surface-container-high">
+          <span class="font-label-sm text-secondary uppercase font-bold">Clients</span>
+          <p class="font-headline-lg font-extrabold mt-xs">{{ stats.clients_total }}</p>
+          <a class="text-primary font-label-sm font-bold" routerLink="/admin/clients">Voir base</a>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest p-lg shadow-sm border border-surface-container-high">
+          <span class="font-label-sm text-secondary uppercase font-bold">Demandes en cours</span>
+          <p class="font-headline-lg font-extrabold mt-xs">{{ stats.requests_pending + stats.requests_accepted }}</p>
+          <a class="text-primary font-label-sm font-bold" routerLink="/admin/requests">Détails</a>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest p-lg shadow-sm border border-surface-container-high">
+          <span class="font-label-sm text-secondary uppercase font-bold">Abonnements actifs</span>
+          <p class="font-headline-lg font-extrabold mt-xs">{{ stats.subscriptions_active }}</p>
+          <a class="text-primary font-label-sm font-bold" routerLink="/admin/subscriptions">Abonnements</a>
+        </article>
+      </section>
+      <section class="bg-surface-container-lowest rounded-xl p-lg border border-surface-container-high">
+        <h2 class="font-title font-bold mb-md">À traiter</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <div class="p-md rounded-xl bg-amber-50 border border-amber-200">
+            <p class="font-extrabold text-amber-900">{{ stats.artisans_pending }}</p>
+            <p class="font-label-md font-bold">Artisans en attente</p>
+            <a class="inline-flex mt-sm px-sm py-xs rounded-lg bg-primary text-on-primary font-label-sm font-bold" routerLink="/admin/artisans/pending">Examiner</a>
+          </div>
+          <div class="p-md rounded-xl bg-rose-50 border border-rose-200">
+            <p class="font-extrabold">{{ stats.reviews_hidden }}</p>
+            <p class="font-label-md font-bold">Avis masqués</p>
+            <a class="inline-flex mt-sm px-sm py-xs rounded-lg bg-error text-on-error font-label-sm font-bold" routerLink="/admin/reviews">Modérer</a>
+          </div>
+          <div class="p-md rounded-xl bg-surface-container-low">
+            <p class="font-extrabold">{{ stats.subscriptions_pending }}</p>
+            <p class="font-label-md font-bold">Abonnements à activer</p>
+            <a class="inline-flex mt-sm px-sm py-xs rounded-lg bg-on-surface text-on-primary font-label-sm font-bold" routerLink="/admin/subscriptions">Traiter</a>
+          </div>
+        </div>
+      </section>
+    } @else {
+      <p>Chargement…</p>
+    }
+  </div>
+</main>

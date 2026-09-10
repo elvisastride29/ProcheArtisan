@@ -1,0 +1,16 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="max-w-4xl mx-auto flex flex-col gap-lg">
+    <h1 class="font-headline-md">Mes avis</h1>
+    @for (r of reviews; track r.id) {
+      <article class="bg-surface-container-lowest rounded-xl p-lg shadow-sm">
+        <p class="font-title font-bold">{{ r.service_request?.artisan_profile?.display_name }} · {{ r.rating }}/5</p>
+        <p class="font-body-sm text-on-surface-variant">{{ r.service_request?.title }}</p>
+        <p class="font-body-md mt-xs">{{ r.comment }}</p>
+        <p class="font-caption text-outline mt-xs">{{ r.created_at | date:'d MMM y' }} · {{ r.moderation_status }}</p>
+      </article>
+    } @empty {
+      <p class="font-body-md text-on-surface-variant">Vous n’avez pas encore laissé d’avis.</p>
+    }
+    <a class="text-primary font-label-md" routerLink="/client/requests">Voir mes demandes terminées</a>
+  </div>
+</main>

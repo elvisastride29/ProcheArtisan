@@ -1,0 +1,95 @@
+<div class="bg-surface font-body-md text-on-surface antialiased h-screen overflow-hidden flex">
+  @if (menuOpen) {
+    <button type="button" class="fixed inset-0 bg-on-surface/40 z-20 lg:hidden" (click)="menuOpen = false" aria-label="Fermer le menu"></button>
+  }
+  <aside [class]="asideClass()" (click)="menuOpen = false">
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <div class="h-20 px-md flex items-center border-b border-outline-variant/20">
+        <a class="flex items-center gap-xs" routerLink="/client/dashboard">
+          <img alt="ProcheArtisan" class="h-8 w-auto object-contain" [src]="logo" />
+        </a>
+      </div>
+      <div class="px-md pt-sm">
+        <span class="px-xs font-caption text-caption uppercase tracking-wider text-outline">Navigation</span>
+        <nav class="mt-xs flex flex-col gap-xxs">
+          <a routerLink="/client/dashboard" routerLinkActive="bg-surface-container text-primary" class="group flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span>Tableau de bord</span>
+          </a>
+          <a routerLink="/client/search" routerLinkActive="bg-surface-container text-primary" class="group flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+            <span>Rechercher un artisan</span>
+          </a>
+          <a routerLink="/client/requests" routerLinkActive="bg-surface-container text-primary" class="group flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]">engineering</span>Mes demandes</span>
+          </a>
+          <a routerLink="/client/reviews" routerLinkActive="bg-surface-container text-primary" class="group flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[20px]">reviews</span>
+            <span>Mes avis</span>
+          </a>
+          <a routerLink="/client/notifications" routerLinkActive="bg-surface-container text-primary" class="group flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]">notifications</span>Notifications</span>
+            @if (unread > 0) {
+              <span class="px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-bold">{{ unread }}</span>
+            }
+          </a>
+        </nav>
+      </div>
+      <div class="px-md pt-md">
+        <span class="px-xs font-caption text-caption uppercase tracking-wider text-outline">Compte &amp; Préférences</span>
+        <nav class="mt-xs flex flex-col gap-xxs">
+          <a routerLink="/client/profile" routerLinkActive="bg-surface-container text-primary" class="group flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span>Mon profil</span>
+          </a>
+          <a routerLink="/client/settings" routerLinkActive="bg-surface-container text-primary" class="group flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span>Paramètres</span>
+          </a>
+          <a routerLink="/client/security" routerLinkActive="bg-surface-container text-primary" class="group flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+            <span>Sécurité</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <div class="mt-auto border-t border-outline-variant/30 p-md shrink-0">
+      <button type="button" class="w-full flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-label-md text-label-md" (click)="auth.logout()">
+        <span class="material-symbols-outlined text-[20px]">logout</span>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+  <div class="flex-1 h-screen overflow-y-auto flex flex-col min-w-0">
+    <header class="sticky top-0 h-20 bg-surface-container-lowest/95 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-20 px-xl flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-xs">
+        <button type="button" class="lg:hidden p-xs rounded-lg text-on-surface-variant hover:bg-surface-container" (click)="menuOpen = !menuOpen" aria-label="Menu principal">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <span class="font-label-sm text-label-sm text-outline">Espace client</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all" routerLink="/client/search">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Nouvelle demande</span>
+        </a>
+        <a class="relative p-xs rounded-full hover:bg-surface-container transition-colors text-on-surface-variant" routerLink="/client/notifications">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          @if (unread > 0) {
+            <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+          }
+        </a>
+        <div class="flex items-center gap-sm pl-xs">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">
+            {{ fullName().charAt(0) }}
+          </div>
+          <div class="hidden md:flex flex-col text-left">
+            <span class="font-label-md text-label-md text-on-surface font-semibold">{{ fullName() }}</span>
+            <span class="font-caption text-caption text-outline">Compte client</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <router-outlet />
+  </div>
+</div>

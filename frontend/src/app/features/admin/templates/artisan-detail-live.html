@@ -1,0 +1,44 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-4xl mx-auto flex flex-col gap-md">
+    <a class="text-primary font-label-sm font-bold" routerLink="/admin/artisans">← Artisans</a>
+    @if (item) {
+      <div class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex justify-between gap-md">
+          <div>
+            <h1 class="font-headline-md">{{ item.display_name }}</h1>
+            <p class="text-sm text-secondary">{{ item.user?.first_name }} {{ item.user?.last_name }} · {{ item.user?.email }}</p>
+          </div>
+          <span class="px-sm py-xxs rounded-full bg-surface-container font-caption font-bold h-fit">{{ label(item.verification_status) }}</span>
+        </div>
+        <p>{{ item.description }}</p>
+        <p class="text-sm">Catégorie : {{ item.category?.name || '—' }} · Tél. {{ item.contact_phone || '—' }}</p>
+        <p class="text-sm">Services actifs : {{ item.completeness.has_active_service ? 'oui' : 'non' }} · Zone principale : {{ item.completeness.has_primary_location ? 'oui' : 'non' }}</p>
+        @if (item.rejection_reason) {
+          <p class="text-error">Refus : {{ item.rejection_reason }}</p>
+        }
+        @if (error) { <p class="text-error">{{ error }}</p> }
+        @if (item.verification_status === 'pending') {
+          <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="reason" placeholder="Motif de refus (facultatif)" />
+          <div class="flex flex-wrap gap-sm">
+            <button type="button" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md" (click)="run('verify')">Valider</button>
+            <button type="button" class="h-11 px-lg rounded-lg bg-error-container text-on-error-container font-label-md" (click)="run('reject')">Refuser</button>
+          </div>
+          <p class="font-caption text-secondary">La validation n’est possible que si le dossier est complet. Un refus ne peut pas être transformé en « vérifié » sans repasser par « en attente ».</p>
+        }
+        @if (item.verification_status === 'verified') {
+          <button type="button" class="h-11 px-lg rounded-lg bg-error-container text-on-error-container font-label-md self-start" (click)="run('suspend')">Suspendre</button>
+        }
+        @if (item.verification_status === 'rejected') {
+          <button type="button" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start" (click)="run('reopen')">Remettre en attente</button>
+        }
+        @if (item.verification_status === 'suspended') {
+          <button type="button" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start" (click)="run('restore')">Réactiver</button>
+        }
+      </div>
+    } @else if (error) {
+      <p class="text-error">{{ error }}</p>
+    } @else {
+      <p>Chargement…</p>
+    }
+  </div>
+</main>

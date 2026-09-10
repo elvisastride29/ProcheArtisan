@@ -1,0 +1,26 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-xl mx-auto bg-surface-container-lowest rounded-2xl p-lg shadow-sm flex flex-col gap-md">
+    @if (item) {
+      <a class="text-primary font-label-sm font-bold" [routerLink]="['/admin/clients', item.id]">← Fiche client</a>
+    }
+    <h1 class="font-headline-md">Modifier un client</h1>
+    <p class="text-sm text-secondary">Le rôle ne peut pas être modifié.</p>
+    <label class="font-label-sm">Prénom
+      <input class="mt-xxs w-full h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="first_name" name="fn" />
+    </label>
+    <label class="font-label-sm">Nom
+      <input class="mt-xxs w-full h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="last_name" name="ln" />
+    </label>
+    <label class="font-label-sm">Téléphone
+      <input class="mt-xxs w-full h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="phone" name="ph" />
+    </label>
+    <label class="font-label-sm">Statut du compte
+      <select class="mt-xxs w-full h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="account_status" name="st">
+        <option value="active">Actif</option>
+        <option value="suspended">Suspendu</option>
+      </select>
+    </label>
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    <button type="button" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start" (click)="save()">Enregistrer</button>
+  </div>
+</main>

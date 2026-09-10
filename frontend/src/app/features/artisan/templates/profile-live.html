@@ -1,0 +1,52 @@
+<main class="flex-1 p-6 lg:p-8 pb-16 bg-slate-50">
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-slate-100 flex flex-col gap-5">
+    <div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Profil professionnel</h1>
+      <p class="text-sm text-slate-500 mt-1">Une seule catégorie. Le statut de vérification est géré par l’admin.</p>
+    </div>
+    @if (profile) {
+      <p class="text-sm font-semibold text-brand-700">Statut : {{ profile.verification_status }}</p>
+      @if (profile.rejection_reason) {
+        <p class="text-sm text-rose-600">Motif du refus : {{ profile.rejection_reason }}</p>
+      }
+    }
+    <label class="text-sm font-medium">Nom d’affichage
+      <input class="mt-1 w-full h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="display_name" name="display_name" />
+    </label>
+    @if (!profile) {
+      <label class="text-sm font-medium">Catégorie
+        <select class="mt-1 w-full h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="category_id" name="category_id">
+          <option [ngValue]="null">Choisir…</option>
+          @for (c of categories; track c.id) {
+            <option [ngValue]="c.id">{{ c.name }}</option>
+          }
+        </select>
+      </label>
+    } @else {
+      <p class="text-sm text-slate-500">Catégorie : {{ profile.category?.name }}</p>
+    }
+    <label class="text-sm font-medium">Description
+      <textarea class="mt-1 w-full min-h-28 p-3 rounded-lg border border-slate-200" [(ngModel)]="description" name="description"></textarea>
+    </label>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <label class="text-sm font-medium">Années d’expérience
+        <input type="number" min="0" class="mt-1 w-full h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="years_of_experience" name="years" />
+      </label>
+      <label class="text-sm font-medium">Téléphone professionnel
+        <input class="mt-1 w-full h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="contact_phone" name="phone" />
+      </label>
+    </div>
+    <label class="text-sm font-medium">Spécialités (séparées par des virgules)
+      <input class="mt-1 w-full h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="specialties" name="specialties" />
+    </label>
+    <label class="text-sm font-medium">Photo
+      <input type="file" accept="image/*" class="mt-1 block" (change)="onPhoto($event)" />
+    </label>
+    @if (error) { <p class="text-sm text-rose-600">{{ error }}</p> }
+    @if (saved) { <p class="text-sm text-brand-700">{{ saved }}</p> }
+    <button type="button" class="h-11 px-5 rounded-lg bg-brand-500 text-white font-semibold self-start disabled:opacity-50" [disabled]="loading" (click)="save()">
+      Enregistrer
+    </button>
+    <p class="text-xs text-slate-400">Ensuite : <a class="text-brand-600 font-semibold" routerLink="/artisan/services">services</a> et <a class="text-brand-600 font-semibold" routerLink="/artisan/locations">zones</a>.</p>
+  </div>
+</main>

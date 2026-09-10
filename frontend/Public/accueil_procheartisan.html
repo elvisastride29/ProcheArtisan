@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>ProcheArtisan</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"background":"#f8f9ff","on-tertiary":"#ffffff","secondary-container":"#dae2fd","on-secondary-container":"#5c647a","error-container":"#ffdad6","surface-tint":"#006d43","primary":"#006a42","surface-variant":"#d3e4fe","on-surface-variant":"#3e4941","on-primary-fixed-variant":"#005232","secondary-fixed-dim":"#bec6e0","tertiary-fixed":"#cce5ff","surface":"#f8f9ff","on-secondary-fixed-variant":"#3f465c","primary-fixed":"#8ef8bc","on-secondary-fixed":"#131b2e","surface-container-low":"#eff4ff","on-surface":"#0b1c30","primary-fixed-dim":"#71dba1","on-primary-fixed":"#002111","on-error":"#ffffff","on-tertiary-container":"#fdfcff","error":"#ba1a1a","outline-variant":"#bdcabf","inverse-on-surface":"#eaf1ff","on-background":"#0b1c30","on-primary-container":"#f6fff5","surface-container-highest":"#d3e4fe","tertiary-fixed-dim":"#93ccff","surface-container-high":"#dce9ff","on-primary":"#ffffff","primary-container":"#008654","surface-dim":"#cbdbf5","on-tertiary-fixed":"#001d31","on-secondary":"#ffffff","surface-bright":"#f8f9ff","secondary":"#565e74","inverse-primary":"#71dba1","surface-container":"#e5eeff","surface-container-lowest":"#ffffff","on-error-container":"#93000a","on-tertiary-fixed-variant":"#004b73","inverse-surface":"#213145","secondary-fixed":"#dae2fd","tertiary":"#006194","tertiary-container":"#007bb9","outline":"#6e7a71"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"2xl":"3rem","gutter-mobile":"1rem","3xl":"4rem","xs":"0.5rem","container-max":"80rem","xxs":"0.25rem","gutter-desktop":"1.5rem","xl":"2rem","lg":"1.5rem","sm":"0.75rem","md":"1rem"},"fontFamily":{"headline-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"caption":["Plus Jakarta Sans"],"title":["Plus Jakarta Sans"]},"fontSize":{"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"display-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"display":["44px",{"lineHeight":"52px","letterSpacing":"-0.03em","fontWeight":"800"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"caption":["11px",{"lineHeight":"14px","fontWeight":"500"}],"title":["18px",{"lineHeight":"26px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant/30"><div class="max-w-container-max mx-auto px-gutter-desktop h-16 flex items-center justify-between gap-md"><div class="flex items-center gap-xs"><a class="flex items-center gap-xs focus:outline-none" data-path="accueil" href="#"><img alt="Logo ProcheArtisan" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X6ser3HsQSZUq2I80XTEPCNoDRVPo9LoBf7a03-SKbGoFvjtukOnj41Pyrfy8TxFBLohJVdnaMNaav5mUXzTIGIUVXu0pvJjD6hXu6uz5fNw4_cmaGkhZoMjyWm7YOW3EmVY5bFLIYNU1l0eQJMj5vENw4iCMyb2dctMiXmXoBXqxg16RDMZRWz9zJURyELJqfaFoaffnce1G7Dik05xjXEGzrDAqgRKxnJF6Sh1yYr_DC2VVeDIL3_Jg"/><span class="font-title text-title text-on-surface font-bold tracking-tight">ProcheArtisan</span></a></div><nav class="hidden lg:flex items-center gap-lg" data-active-classes="text-primary font-semibold"><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="accueil" href="#">Accueil</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="trouver-un-artisan" href="#">Trouver un artisan</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="comment-ca-marche" href="#">Comment ça marche</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="devenir-artisan" href="#">Devenir artisan</a></nav><div class="flex items-center gap-sm"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-sm py-xs rounded-lg transition-colors" data-path="connexion" href="#">Connexion</a><a class="hidden sm:inline-flex items-center justify-center font-label-md text-label-md bg-primary hover:bg-primary-container text-on-primary px-md py-xs rounded-lg transition-colors shadow-sm" data-path="devenir-artisan" href="#">Devenir artisan</a><div class="flex items-center pl-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXSb6crFDnfcUpxyKISTPyVYEvHXyE0WJ3PrNsbnyZ5ZMxFFfiSVwVENzI4iysNd5TtJjeMSJrk5BbozQP7wA9Ls36RF2Vm4mYNQAiirn3aUFiE34dUc0mVt-Nw71EPp7PLUry9NcWi1N_AlsNccmrbRYtHKCU5bX0mcBR0MfUn0jpYbgS958ltZGLFVCtP2zsE6AqTjRyBft28tOADgEW7Z-WLOhTLpo1zrgDbKZoOVqRPxCBJSxI"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Ambient Graphic & Hero Split Section -->
+<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface-container-low via-surface to-surface pb-16 pt-8 md:pt-14 md:pb-24">
+<!-- Subtle architectural background pattern -->
+<div class="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply flex justify-center items-center">
+<svg class="w-full h-full text-surface-variant/40" fill="none" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="48" id="grid-artisan" patternunits="userSpaceOnUse" width="48">
+<path d="M 48 0 L 0 0 0 48" fill="none" stroke="currentColor" stroke-width="0.75"></path>
+<circle cx="24" cy="24" fill="currentColor" opacity="0.3" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#grid-artisan)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="relative max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+<!-- Hero Left / Content Column -->
+<div class="lg:col-span-7 flex flex-col z-10">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 text-primary mb-6 shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Le réseau d'artisans de référence au Bénin</span>
+</div>
+<h1 class="font-display text-display text-on-surface mb-5 leading-tight tracking-tight">
+            Trouvez le bon artisan, <br class="hidden sm:inline"/>
+<span class="text-primary underline decoration-primary-fixed decoration-wavy underline-offset-8">près de chez vous.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8 leading-relaxed">
+            Plombier, électricien, frigoriste, menuisier, peintre et bien d'autres professionnels qualifiés et évalués par la communauté, à portée de main à Cotonou, Calavi, Porto-Novo et environs.
+          </p>
+<!-- Search Widget Component -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl p-3 md:p-4 mb-6">
+<form class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onsubmit="event.preventDefault();">
+<!-- Search Field 1: Service -->
+<div class="md:col-span-5 flex items-center px-3 py-2.5 rounded-lg bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary mr-2.5">home_repair_service</span>
+<div class="flex flex-col flex-1 min-w-0">
+<label class="font-caption text-caption text-secondary uppercase font-bold tracking-wider" for="service-query">Métier ou service</label>
+<input class="bg-transparent font-label-md text-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="service-query" placeholder="Climatisation, Plomberie..." type="text"/>
+</div>
+</div>
+<!-- Search Field 2: Location -->
+<div class="md:col-span-4 flex items-center px-3 py-2.5 rounded-lg bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-secondary mr-2.5">location_on</span>
+<div class="flex flex-col flex-1 min-w-0">
+<label class="font-caption text-caption text-secondary uppercase font-bold tracking-wider" for="location-query">Localisation</label>
+<input class="bg-transparent font-label-md text-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="location-query" placeholder="Cotonou, Calavi..." type="text"/>
+</div>
+</div>
+<!-- Action Button -->
+<div class="md:col-span-3">
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-xl">search</span>
+<span>Rechercher</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Trust Guarantees / Badges -->
+<div class="flex flex-wrap items-center gap-y-3 gap-x-6">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>100% artisans vérifiés</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span>Mise en relation directe &amp; gratuite</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Sans intermédiaire de paiement</span>
+</div>
+</div>
+</div>
+<!-- Hero Right / Visual Editorial Mosaic -->
+<div class="lg:col-span-5 relative mt-4 lg:mt-0">
+<div class="relative w-full aspect-[4/3] sm:aspect-[1/1] max-w-lg mx-auto">
+<!-- Background Card Frame -->
+<div class="absolute -inset-2 bg-gradient-to-tr from-primary-fixed/50 to-surface-variant/40 rounded-2xl transform -rotate-2"></div>
+<!-- Main Hero Image -->
+<div class="relative w-full h-full rounded-xl overflow-hidden shadow-xl bg-surface-container-high">
+<img class="w-full h-full object-cover object-center" data-alt="A confident Beninese professional electrician smiling warmly in a tidy electrical workshop in Cotonou, holding quality tools, dressed in clean work overalls with warm sunny indoor lighting and emerald green background accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIdtMjXxBoPUL4J43rXuIUUZO0O2xm34cd6fB0TCbje8LeYJrnGJzLpNHB2OVv4X50p0O8KEHYJubcdYuEtVbKLLkqwKRrDlmWTRr2cMbTVj3M17UTU4x538Td-ejsaNieGWjjIZz8xap_BPPDuWfj76MkKdszh1vyCJTncoBh6Eu9JphXYs7wPQ6qW-convZemF6J63_236wzh7-WjkdihPXIH4XAES-6K0h7I-aWxAQ4VQN93vfx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+<!-- Floating Live Card Overlay -->
+<div class="absolute bottom-4 left-4 right-4 bg-surface-container-lowest/95 backdrop-blur-md p-4 rounded-xl shadow-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Intervention express</p>
+<p class="font-caption text-caption text-secondary">Réponse en moins de 30 minutes</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-caption text-caption font-bold">98% Dispo</span>
+</div>
+</div>
+<!-- Floating Badge Stat Top-Right -->
+<div class="absolute -top-4 -right-4 bg-surface-container-lowest p-3 rounded-xl shadow-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+                ★
+              </div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface leading-none">4.9/5</p>
+<p class="font-caption text-caption text-secondary mt-1">Plus de 1 200 avis clients</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories / Métiers Grid -->
+<section class="w-full py-16 md:py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<div class="inline-flex items-center gap-1.5 text-primary font-label-md text-label-md mb-2">
+<span class="material-symbols-outlined text-base">category</span>
+<span class="uppercase tracking-wider">Services professionnels</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Quel service recherchez-vous ?</h2>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md group transition-colors" href="#">
+<span>Découvrir tous les corps de métiers</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- 8-Card Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- 1. Plomberie -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">plumbing</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Plomberie</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Dépannage urgent, fuite d'eau, installation sanitaire et raccordement de chauffe-eau.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>240+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 2. Électricité -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">electric_bolt</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Électricité</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Câblage, pannes de courant, tableau électrique, mise aux normes et installation d'onduleur.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>310+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 3. Climatisation & Froid -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">ac_unit</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Climatisation &amp; Froid</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Installation split, recharge de gaz frigorigène, nettoyage filtre et entretien régulier.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>185+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 4. Maçonnerie & Gros œuvre -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">foundation</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Maçonnerie &amp; Gros œuvre</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Rénovation, pose de carrelage, finitions ciment, crépissage et ouvertures murales.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>150+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 5. Menuiserie & Ebénisterie -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">carpenter</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Menuiserie &amp; Bois</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Portes blindées, fenêtres, placards sur-mesure, meubles TV et réparation bois.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>120+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 6. Peinture & Décoration -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">format_paint</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Peinture &amp; Décoration</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Peinture intérieure et façade extérieure, enduits lissés, pose de staff et moulures.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>190+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 7. Mécanique auto & moto -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">car_repair</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Mécanique Auto &amp; Moto</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Diagnostic valise électronique, entretien révision, freinage et dépannage sur route.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>140+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- 8. Autres services -->
+<a class="group p-6 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all hover:shadow-md flex flex-col justify-between" href="#">
+<div>
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-primary flex items-center justify-center mb-5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-3xl">hardware</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold mb-2 group-hover:text-primary transition-colors">Autres Services</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">Serrurerie de secours, vitrerie, soudure aluminium/fer forgé et jardinage.</p>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-secondary group-hover:text-primary font-label-sm text-label-sm">
+<span>90+ experts</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- How it Works (3 Steps) -->
+<section class="w-full py-16 md:py-24 bg-surface">
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold uppercase tracking-wider">Simplicité &amp; Clarté</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-3">Trouver un artisan devient simple.</h2>
+<p class="font-body-lg text-body-lg text-secondary mt-3">Sans inscription payante, sans attente prolongée. La garantie d'une prise de contact rapide et efficace.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<!-- Step 1 -->
+<div class="relative bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col items-start transition-all hover:-translate-y-1 hover:shadow-md">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary font-display text-display font-extrabold flex items-center justify-center mb-6">
+            01
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Recherchez</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed">
+            Trouvez un artisan selon son métier et sa localisation précise (par quartier, commune ou ville). Filtrez par spécialité technique.
+          </p>
+<div class="mt-6 flex items-center gap-2 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-lg">travel_explore</span>
+<span>Géolocalisation précise</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col items-start transition-all hover:-translate-y-1 hover:shadow-md">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary font-display text-display font-extrabold flex items-center justify-center mb-6">
+            02
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Comparez</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed">
+            Consultez son profil détaillé, ses réalisations chantiers en photo et les avis vérifiés laissés par les résidents de votre communauté.
+          </p>
+<div class="mt-6 flex items-center gap-2 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span>Portfolio &amp; avis authentiques</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col items-start transition-all hover:-translate-y-1 hover:shadow-md">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary font-display text-display font-extrabold flex items-center justify-center mb-6">
+            03
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Contactez</h3>
+<p class="font-body-md text-body-md text-secondary leading-relaxed">
+            Envoyez votre demande directement à l'artisan par appel ou WhatsApp, sans aucune commission ni frais cachés sur le devis.
+          </p>
+<div class="mt-6 flex items-center gap-2 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-lg">chat</span>
+<span>Échange direct 0% commission</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Artisans Section -->
+<section class="w-full py-16 md:py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+<div>
+<span class="text-primary font-label-md text-label-md uppercase tracking-wider font-semibold">Excellence locale</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Des professionnels recommandés à votre service</h2>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-label-md text-primary hover:text-primary-container" href="#">
+<span>Explorer l'annuaire complet</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Artisan Card 1 -->
+<div class="bg-surface rounded-xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start gap-4 mb-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of an experienced Beninese master plumber in his forties with a friendly and trustworthy expression, looking directly at the camera with workshop tools in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0S65SZMkfahMfYnXis6Z2e6zqweWUDQ8-_ga2_K3-heXts8XfgTnZSYeK2RwVCeIfH9vZwvfc0ALazeJ8cKCs3wRKY2m00DG0B6Cc95C113tyZ3ps20jEIWf1bMRLDXwCv4VkxdCkgTYlpSLt81LFKUEkxVQkrFAFNxfy-UMr3oOTro1gpbIth6PQUMnL_uSa_j6G2oMsakbgmFXZ_tsYq4XEDBQdqDVE_6Xtdv886c6eCviaKaD3"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-title text-title text-on-surface font-bold truncate">Marc Dossou</h3>
+<span class="inline-flex items-center text-primary" title="Artisan vérifié">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Plombier Sanitaire &amp; Dépannage</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.9</span>
+<span class="font-caption text-caption text-secondary">(48 avis)</span>
+</div>
+</div>
+</div>
+<!-- Location & Verification Chip -->
+<div class="flex items-center gap-2 mb-4">
+<div class="inline-flex items-center gap-1 text-secondary font-caption text-caption px-2 py-1 rounded bg-surface-container">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Cotonou, Haie Vive</span>
+</div>
+<div class="inline-flex items-center gap-1 text-primary font-caption text-caption px-2 py-1 rounded bg-primary/10 font-medium">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span>Identité validée</span>
+</div>
+</div>
+<!-- Skill Tags -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Fuite d'eau</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Chauffe-eau</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Raccordement</span>
+</div>
+</div>
+<div class="pt-4 border-t border-surface-variant/40 flex items-center justify-between gap-3">
+<span class="font-caption text-caption text-secondary">Réponse en ~15 min</span>
+<a class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" href="#">
+<span>Voir le profil</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Artisan Card 2 -->
+<div class="bg-surface rounded-xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start gap-4 mb-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a professional Beninese HVAC technician in clean company uniform holding digital diagnostic equipment with cool indoor environment background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiKk3mPqZebX_YOlRvKyXDLltiqxQDuGNPoFRKwCIQpsDkE94r6jmKXPS1j5uPnbBNuYKoT8v9Lqqf64UdNXQUtK2bS85mY2v6XEzoVOy1R_wyjfteHeIcEWJTcbNM6Ejq6OyUcONHa3mcN7QwhxD0xwOsQxe7kzBYo2dK4HrJGJMvEWwvp7e2T3rInCLpvtrbJ1-YBrCCBg0bBAzHABsb0KjSiNcFMmNWnVZ6GWwjChpUne4JgDjv"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-title text-title text-on-surface font-bold truncate">Arsène Houndété</h3>
+<span class="inline-flex items-center text-primary" title="Artisan vérifié">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Technicien Climatisation &amp; Froid</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">5.0</span>
+<span class="font-caption text-caption text-secondary">(64 avis)</span>
+</div>
+</div>
+</div>
+<!-- Location & Verification Chip -->
+<div class="flex items-center gap-2 mb-4">
+<div class="inline-flex items-center gap-1 text-secondary font-caption text-caption px-2 py-1 rounded bg-surface-container">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Abomey-Calavi, Arconville</span>
+</div>
+<div class="inline-flex items-center gap-1 text-primary font-caption text-caption px-2 py-1 rounded bg-primary/10 font-medium">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span>Diplôme certifié</span>
+</div>
+</div>
+<!-- Skill Tags -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Installation Split</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Recharge R410</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Contrat annuel</span>
+</div>
+</div>
+<div class="pt-4 border-t border-surface-variant/40 flex items-center justify-between gap-3">
+<span class="font-caption text-caption text-secondary">Disponible aujourd'hui</span>
+<a class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" href="#">
+<span>Voir le profil</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Artisan Card 3 -->
+<div class="bg-surface rounded-xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start gap-4 mb-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a seasoned Beninese electrician in his thirties standing in front of a modern breaker electrical distribution panel, wearing high-visibility gear and safety goggles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAQiNNDxUDHjjGDR86UltAf9zaXQySXzPdqDSOWH3XzAzNSsKqVmJBNgvJD5DGtUawVtdggRc55k3xoCiuKBV8y8NPHzog74Wi4rSWMie5RduALRmLWuDPWYamUUfnEXLWlG0HbCo0KEjpFzcFqXy2z8Jj76jTVi7nIiyeR8kwdIpY_nCvlKqtWRMQ4ksMiWRyVCdlgtVRkPBLXARB_JAzNTK4IMvKPrMFuwoGGU-rQrbJNQL_t8g7"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-title text-title text-on-surface font-bold truncate">Brice Agossou</h3>
+<span class="inline-flex items-center text-primary" title="Artisan vérifié">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Électricien Bâtiment &amp; Industrie</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.8</span>
+<span class="font-caption text-caption text-secondary">(39 avis)</span>
+</div>
+</div>
+</div>
+<!-- Location & Verification Chip -->
+<div class="flex items-center gap-2 mb-4">
+<div class="inline-flex items-center gap-1 text-secondary font-caption text-caption px-2 py-1 rounded bg-surface-container">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Cotonou, Cadjèhoun</span>
+</div>
+<div class="inline-flex items-center gap-1 text-primary font-caption text-caption px-2 py-1 rounded bg-primary/10 font-medium">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span>Assurance RC Pro</span>
+</div>
+</div>
+<!-- Skill Tags -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Tableau électrique</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Câblage solaire</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-secondary font-label-sm text-label-sm">Mise à la terre</span>
+</div>
+</div>
+<div class="pt-4 border-t border-surface-variant/40 flex items-center justify-between gap-3">
+<span class="font-caption text-caption text-secondary">Intervention sous 24h</span>
+<a class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" href="#">
+<span>Voir le profil</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Pourquoi ProcheArtisan (Confiance & Rigueur) -->
+<section class="w-full py-16 md:py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm mb-4">
+<span class="material-symbols-outlined text-sm">format_image_left</span>
+<span>Confiance &amp; Sécurité</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">
+            Pourquoi faire appel à ProcheArtisan ?
+          </h2>
+<p class="font-body-lg text-body-lg text-secondary mb-8 leading-relaxed">
+            Nous éliminons l'incertitude dans vos travaux de rénovation et de maintenance. Chaque profil est soigneusement audité pour vous garantir une tranquillité d'esprit absolue.
+          </p>
+<!-- Interactive Stat Box -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-6">
+<div class="w-16 h-16 rounded-xl bg-primary-fixed/40 text-primary flex items-center justify-center font-display text-display font-extrabold">
+              99%
+            </div>
+<div>
+<p class="font-title text-title text-on-surface font-bold">Taux de satisfaction</p>
+<p class="font-body-sm text-body-sm text-secondary">Calculé sur plus de 3 800 interventions réussies en milieu urbain.</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Reason 1 -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-bold">Artisans professionnels contrôlés</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+                Vérification rigoureuse des pièces d'identité, de l'adresse d'atelier et des qualifications professionnelles réelles avant toute publication.
+              </p>
+</div>
+<!-- Reason 2 -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">photo_library</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-bold">Profils détaillés avec portfolio</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+                Accédez à des galeries photos attestées des chantiers précédents afin de juger de la précision des finitions avant de commander.
+              </p>
+</div>
+<!-- Reason 3 -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">reviews</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-bold">Avis clients authentiques</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+                Des retours d'expérience rédigés exclusivement par des clients ayant mené à bien des prestations, sans possibilité de faux avis.
+              </p>
+</div>
+<!-- Reason 4 -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">near_me</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-bold">Recherche ciblée par quartier</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+                Moins de temps de trajet, des interventions en urgence facilitées et la dynamisation des professionnels de votre propre secteur.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Banner Section for Artisans -->
+<section class="w-full py-16 md:py-20 bg-surface">
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+<div class="relative rounded-2xl bg-inverse-surface text-inverse-on-surface overflow-hidden p-8 md:p-14 shadow-2xl">
+<!-- Decorative Ambient Green Glows -->
+<div class="absolute -right-20 -top-20 w-80 h-80 bg-primary/30 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8 flex flex-col">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase tracking-wider mb-4">
+<span class="material-symbols-outlined text-sm">handyman</span>
+<span>Espace Pros &amp; Entreprises</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-tertiary font-bold mb-4">
+              Vous êtes artisan ? Développez votre visibilité.
+            </h2>
+<p class="font-body-lg text-body-lg text-surface-variant/90 max-w-2xl leading-relaxed mb-6">
+              Créez votre vitrine professionnelle sur ProcheArtisan et recevez des demandes de chantiers qualifiées chaque jour, directement sur votre téléphone et sans intermédiaire.
+            </p>
+<div class="flex flex-wrap gap-6 items-center text-surface-variant/80 font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check</span>
+<span>Inscription sans engagement</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check</span>
+<span>Contact direct via WhatsApp</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check</span>
+<span>Mise en avant sur votre ville</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex lg:justify-end">
+<a class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-xl font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center" href="#">
+<span class="material-symbols-outlined text-xl">person_add</span>
+<span>Devenir artisan sur la plateforme</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-inverse-surface text-inverse-on-surface pt-2xl pb-xl"><div class="max-w-container-max mx-auto px-gutter-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-outline-variant/20"><div class="flex flex-col gap-sm"><div class="flex items-center gap-xs"><img alt="Logo ProcheArtisan" class="h-7 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/AEtjO1X6ser3HsQSZUq2I80XTEPCNoDRVPo9LoBf7a03-SKbGoFvjtukOnj41Pyrfy8TxFBLohJVdnaMNaav5mUXzTIGIUVXu0pvJjD6hXu6uz5fNw4_cmaGkhZoMjyWm7YOW3EmVY5bFLIYNU1l0eQJMj5vENw4iCMyb2dctMiXmXoBXqxg16RDMZRWz9zJURyELJqfaFoaffnce1G7Dik05xjXEGzrDAqgRKxnJF6Sh1yYr_DC2VVeDIL3_Jg"/><span class="font-title text-title text-on-tertiary font-bold tracking-tight">ProcheArtisan</span></div><p class="font-body-sm text-body-sm text-surface-variant/80 max-w-xs leading-relaxed">Trouvez facilement un artisan professionnel près de chez vous.</p></div><div class="flex flex-col gap-sm"><h4 class="font-label-md text-label-md font-semibold text-on-tertiary tracking-wide uppercase">Navigation</h4><ul class="flex flex-col gap-xs"><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="accueil" href="#">Accueil</a></li><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="trouver-un-artisan" href="#">Trouver un artisan</a></li><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="comment-ca-marche" href="#">Comment ça marche</a></li><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="devenir-artisan" href="#">Devenir artisan</a></li></ul></div><div class="flex flex-col gap-sm"><h4 class="font-label-md text-label-md font-semibold text-on-tertiary tracking-wide uppercase">Aide &amp; Support</h4><ul class="flex flex-col gap-xs"><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="contact" href="#">Contact</a></li><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="centre-d-aide" href="#">Centre d'aide / FAQ</a></li></ul></div><div class="flex flex-col gap-sm"><h4 class="font-label-md text-label-md font-semibold text-on-tertiary tracking-wide uppercase">Légal</h4><ul class="flex flex-col gap-xs"><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="conditions-d-utilisation" href="#">Conditions d'utilisation</a></li><li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" data-path="politique-de-confidentialite" href="#">Politique de confidentialité</a></li></ul></div></div><div class="pt-lg flex flex-col md:flex-row items-center justify-between gap-sm text-center md:text-left"><p class="font-caption text-caption text-surface-variant/70">© 2025 ProcheArtisan. Tous droits réservés.</p><p class="font-caption text-caption text-surface-variant/70">Plateforme de mise en relation directe — aucun paiement d'artisan en ligne.</p></div></div></footer></body></html>

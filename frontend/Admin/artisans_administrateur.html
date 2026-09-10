@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-[#f8f9ff]" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Page Artisans — Espace Administrateur</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eefbf4',
+              100: '#d7f6e4',
+              200: '#b1edce',
+              500: '#0d8a58',
+              600: '#097046',
+              700: '#085a39',
+              800: '#07482f',
+              900: '#053926',
+            },
+            surface: {
+              DEFAULT: '#f8f9ff',
+              card: '#ffffff',
+              border: '#e2e8f0',
+              subtle: '#f1f5f9',
+            },
+            dark: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+              500: '#64748b',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="h-full antialiased text-dark-800 bg-[#f8f9ff] flex overflow-hidden">
+<!-- ================= SIDEBAR GAUCHE FIXE ================= -->
+<aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 h-full z-20 select-none hidden md:flex">
+<!-- Navigation Menu (Début direct sans l'en-tête supprimé conformément aux préférences utilisateur) -->
+<div class="flex-1 overflow-y-auto px-3.5 py-4 space-y-6">
+<!-- Section VUE D'ENSEMBLE -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Vue d'ensemble</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/dashboard">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-chart-pie w-4 text-center text-slate-400"></i>
+<span>Tableau de bord</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section UTILISATEURS (Actif: Artisans) -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Utilisateurs</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-semibold rounded-lg bg-brand-50 text-brand-700 transition-colors" href="/admin/artisans">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-user-gear w-4 text-center text-brand-600"></i>
+<span>Artisans</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-full border border-amber-200">12</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/clients">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-users w-4 text-center text-slate-400"></i>
+<span>Clients</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section CATALOGUE -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Catalogue</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/categories">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-layer-group w-4 text-center text-slate-400"></i>
+<span>Catégories</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/services">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-screwdriver-wrench w-4 text-center text-slate-400"></i>
+<span>Services</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section ACTIVITÉ -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Activité</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/requests">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-clipboard-list w-4 text-center text-slate-400"></i>
+<span>Demandes</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">342</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/reviews">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-star-half-stroke w-4 text-center text-slate-400"></i>
+<span>Avis</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-bold bg-rose-100 text-rose-700 rounded-full border border-rose-200">3</span>
+</a>
+</nav>
+</div>
+<!-- Section ABONNEMENTS -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Abonnements</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/subscriptions">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-id-card w-4 text-center text-slate-400"></i>
+<span>Abonnements</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">1280</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/subscription-plans">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-tags w-4 text-center text-slate-400"></i>
+<span>Plans</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section ANALYSE & SYSTÈME -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Système &amp; Paramètres</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/statistics">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-chart-line w-4 text-center text-slate-400"></i>
+<span>Statistiques</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/notifications">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-bell w-4 text-center text-slate-400"></i>
+<span>Notifications</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/settings">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-sliders w-4 text-center text-slate-400"></i>
+<span>Paramètres</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section COMPTE -->
+<div class="pt-2 border-t border-slate-100">
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Compte Super-Admin</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/profile">
+<i class="fa-solid fa-user-shield w-4 text-center text-slate-400"></i>
+<span>Mon profil</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/security">
+<i class="fa-solid fa-lock w-4 text-center text-slate-400"></i>
+<span>Sécurité</span>
+</a>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-rose-600 hover:bg-rose-50 transition-colors text-left">
+<i class="fa-solid fa-arrow-right-from-bracket w-4 text-center text-rose-500"></i>
+<span>Déconnexion</span>
+</button>
+</nav>
+</div>
+</div>
+<!-- Pied de sidebar -->
+<div class="p-3 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500">
+<span class="flex items-center gap-1.5 font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        API Laravel Sanctum
+      </span>
+<span class="font-mono text-[11px] text-slate-400">v1.2.0</span>
+</div>
+</aside>
+<!-- ================= ZONE PRINCIPALE ================= -->
+<div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+<!-- HEADER ADMINISTRATIF -->
+<header class="h-16 bg-white border-b border-slate-200 shrink-0 px-4 sm:px-6 lg:px-8 flex items-center justify-between z-10">
+<!-- Titre & Route -->
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 -ml-2 text-slate-600 hover:text-dark-900 hover:bg-slate-100 rounded-lg">
+<i class="fa-solid fa-bars text-lg"></i>
+</button>
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-brand-500"></span>
+<span class="text-xs font-semibold text-brand-700 tracking-wider uppercase">Gestion du Répertoire Professionnel</span>
+<span class="text-slate-300">/</span>
+<span class="text-xs font-mono text-slate-400">/admin/artisans</span>
+</div>
+<h1 class="text-lg font-bold text-dark-900 leading-tight">Artisans</h1>
+</div>
+</div>
+<!-- Outils Header & Profil Super-Admin -->
+<div class="flex items-center gap-3 sm:gap-4">
+<!-- Indicateur santé API -->
+<div class="hidden xl:flex items-center gap-2 px-2.5 py-1 bg-slate-100 rounded-full text-xs font-medium text-slate-600 border border-slate-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Grand Nokoué : <strong>Opérationnel</strong></span>
+</div>
+<!-- Cloche de notification -->
+<button class="relative p-2 text-slate-500 hover:text-dark-900 hover:bg-slate-100 rounded-lg transition-colors" title="Notifications administratives">
+<i class="fa-regular fa-bell text-lg"></i>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+</button>
+<div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+<!-- Menu utilisateur administrateur -->
+<div class="flex items-center gap-3 pl-1">
+<img alt="Super-Admin" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-200" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="hidden lg:block text-left">
+<div class="text-sm font-bold text-dark-900 leading-none">Marc Houessou</div>
+<div class="text-[11px] font-medium text-brand-600 mt-0.5">Super-Administrateur</div>
+</div>
+<i class="fa-solid fa-chevron-down text-xs text-slate-400 hidden lg:block ml-1"></i>
+</div>
+</div>
+</header>
+<!-- CONTENU SCROLLABLE -->
+<main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+<!-- ================= EN-TÊTE DE PAGE ================= -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-sm text-slate-500 mb-1">
+<a class="hover:text-dark-900" href="/admin/dashboard">Espace Administrateur</a>
+<i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+<span class="font-medium text-dark-900">Artisans</span>
+</div>
+<h2 class="text-2xl font-extrabold text-dark-900 tracking-tight">Artisans</h2>
+<p class="text-sm text-slate-500 mt-0.5">Gérez, inspectez et supervisez les professionnels inscrits sur ProcheArtisan.</p>
+</div>
+<!-- Actions rapides d'export et synchronisation API -->
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-sm transition-colors">
+<i class="fa-solid fa-arrows-rotate text-slate-400"></i>
+<span>Actualiser (API)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-sm transition-colors">
+<i class="fa-solid fa-file-arrow-down text-slate-400"></i>
+<span>Exporter CSV</span>
+</button>
+</div>
+</div>
+<!-- ================= 1. STATISTIQUES PRINCIPALES (KPIs CLICQUABLES) ================= -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Total Artisans -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs hover:border-brand-500/60 hover:shadow-sm cursor-pointer transition-all group">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Artisans</span>
+<div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-brand-50 group-hover:text-brand-600 transition-colors">
+<i class="fa-solid fa-user-gear text-sm"></i>
+</div>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-2xl sm:text-3xl font-extrabold text-dark-900 tracking-tight">1 420</span>
+<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+<i class="fa-solid fa-arrow-trend-up text-[10px]"></i> +18 ce mois
+            </span>
+</div>
+<div class="text-xs text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
+<span>Base complète inscrite</span>
+<span class="text-brand-600 font-semibold group-hover:underline flex items-center gap-1">Tous <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+</div>
+</div>
+<!-- Artisans Vérifiés -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-500/60 hover:shadow-sm cursor-pointer transition-all group">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Vérifiés &amp; Actifs</span>
+<div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+<i class="fa-solid fa-circle-check text-sm"></i>
+</div>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-2xl sm:text-3xl font-extrabold text-emerald-700 tracking-tight">1 315</span>
+<span class="text-xs font-semibold text-slate-500">92.6% du réseau</span>
+</div>
+<div class="text-xs text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
+<span>CNI &amp; IFU validés DGI</span>
+<span class="text-emerald-700 font-semibold group-hover:underline flex items-center gap-1">Filtrer <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+</div>
+</div>
+<!-- En attente d'agrément -->
+<div class="bg-white p-5 rounded-xl border border-amber-300 bg-amber-50/20 shadow-xs hover:border-amber-500 hover:shadow-sm cursor-pointer transition-all group">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-amber-800">En attente d'agrément</span>
+<div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+<i class="fa-solid fa-hourglass-half text-sm"></i>
+</div>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-2xl sm:text-3xl font-extrabold text-amber-700 tracking-tight">12</span>
+<span class="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
+<i class="fa-solid fa-triangle-exclamation text-[10px]"></i> À traiter
+            </span>
+</div>
+<div class="text-xs text-slate-500 flex items-center justify-between pt-2 border-t border-amber-100">
+<span>Pièces déposées récentes</span>
+<span class="text-amber-800 font-semibold group-hover:underline flex items-center gap-1">Examiner <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+</div>
+</div>
+<!-- Suspendus / Signalés -->
+<div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs hover:border-rose-500/60 hover:shadow-sm cursor-pointer transition-all group">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Suspendus</span>
+<div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center">
+<i class="fa-solid fa-ban text-sm"></i>
+</div>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-2xl sm:text-3xl font-extrabold text-rose-700 tracking-tight">93</span>
+<span class="text-xs font-semibold text-slate-500">Infractions / Retards</span>
+</div>
+<div class="text-xs text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
+<span>Accès désactivé</span>
+<span class="text-rose-700 font-semibold group-hover:underline flex items-center gap-1">Consulter <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+</div>
+</div>
+</section>
+<!-- ================= 2 & 3. BARRE DE RECHERCHE ET FILTRES AVANCÉS ================= -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+<!-- Barre de recherche textuelle globale -->
+<div class="flex flex-col lg:flex-row lg:items-center gap-3">
+<div class="relative flex-1">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<i class="fa-solid fa-magnifying-glass text-sm"></i>
+</div>
+<input class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg text-dark-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition-all" placeholder="Rechercher par nom, prénom, e-mail, téléphone (+229), profession, ville..." type="text" value=""/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-slate-400 font-mono">
+              debounce 350ms
+            </div>
+</div>
+<!-- Bouton Réinitialiser & Compteur de résultats -->
+<div class="flex items-center justify-between lg:justify-end gap-2.5 shrink-0">
+<div class="text-xs text-slate-500">
+<span class="font-bold text-dark-900">1 420</span> artisans répertoriés
+            </div>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 hover:text-dark-900 bg-slate-100 hover:bg-slate-200/80 rounded-lg transition-colors">
+<i class="fa-solid fa-rotate-left text-xs"></i>
+<span>Réinitialiser les filtres</span>
+</button>
+</div>
+</div>
+<!-- Sélecteurs de filtres précis synchronisés avec l'API -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-3 border-t border-slate-100">
+<!-- Filtre Statut -->
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Statut</label>
+<select class="w-full py-2 px-2.5 text-xs font-medium bg-white border border-slate-300 rounded-lg text-dark-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+<option value="all">Tous les statuts</option>
+<option selected="" value="active">Actifs (1 315)</option>
+<option value="pending">En attente (12)</option>
+<option value="suspended">Suspendus (93)</option>
+</select>
+</div>
+<!-- Filtre Vérification -->
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Vérification CNI/IFU</label>
+<select class="w-full py-2 px-2.5 text-xs font-medium bg-white border border-slate-300 rounded-lg text-dark-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+<option value="all">Toutes vérifications</option>
+<option value="verified">Vérifiés (agréés)</option>
+<option value="unverified">Non vérifiés</option>
+</select>
+</div>
+<!-- Filtre Catégorie de métier -->
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Catégorie</label>
+<select class="w-full py-2 px-2.5 text-xs font-medium bg-white border border-slate-300 rounded-lg text-dark-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+<option value="all">Toutes les catégories</option>
+<option value="plomberie">Plomberie &amp; Sanitaire</option>
+<option value="electricite">Électricité Bâtiment &amp; Solaire</option>
+<option value="climatisation">Climatisation &amp; Froid</option>
+<option value="menuiserie">Menuiserie &amp; Serrurerie</option>
+<option value="peinture">Peinture &amp; Finition</option>
+<option value="maconnerie">Maçonnerie &amp; Carrelage</option>
+</select>
+</div>
+<!-- Filtre Ville / Zone principale -->
+<div>
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Zone principale</label>
+<select class="w-full py-2 px-2.5 text-xs font-medium bg-white border border-slate-300 rounded-lg text-dark-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+<option value="all">Toutes les zones</option>
+<option value="cotonou">Cotonou (Littoral)</option>
+<option value="abomey-calavi">Abomey-Calavi</option>
+<option value="godomey">Godomey (Atlantique)</option>
+<option value="porto-novo">Porto-Novo (Ouémé)</option>
+<option value="ouidah">Ouidah</option>
+<option value="parakou">Parakou (Borgou)</option>
+</select>
+</div>
+<!-- Trier par -->
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Trier par</label>
+<select class="w-full py-2 px-2.5 text-xs font-medium bg-white border border-slate-300 rounded-lg text-dark-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+<option selected="" value="recent">Plus récents</option>
+<option value="oldest">Plus anciens</option>
+<option value="name_asc">Nom (A — Z)</option>
+<option value="name_desc">Nom (Z — A)</option>
+<option value="rating">Meilleure note</option>
+</select>
+</div>
+</div>
+</section>
+<!-- ================= 6. BANDEAU SÉLECTION MULTIPLE (Dynamique) ================= -->
+<div class="bg-brand-50 border border-brand-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+<span class="font-bold text-brand-900">2 artisans sélectionnés</span>
+<span class="text-slate-400">|</span>
+<span class="text-slate-600">Actions groupées disponibles pour l'administration :</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
+<i class="fa-solid fa-file-export mr-1.5 text-slate-400"></i> Exporter la sélection
+          </button>
+<button class="px-3 py-1.5 font-semibold text-rose-700 bg-white border border-rose-200 rounded-lg hover:bg-rose-50 transition-colors shadow-2xs">
+<i class="fa-solid fa-ban mr-1.5 text-rose-500"></i> Suspendre la sélection
+          </button>
+<button class="text-slate-500 hover:text-dark-900 px-2 font-medium">
+            Annuler
+          </button>
+</div>
+</div>
+<!-- ================= 4. TABLEAU DES ARTISANS (DESKTOP) ================= -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden hidden md:block">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs border-collapse">
+<!-- Header du tableau -->
+<thead>
+<tr class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
+<th class="py-3.5 pl-4 pr-2 w-10" scope="col">
+<input checked="" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</th>
+<th class="py-3.5 px-3" scope="col">Artisan</th>
+<th class="py-3.5 px-3" scope="col">Profession &amp; Catégorie</th>
+<th class="py-3.5 px-3" scope="col">Zone principale</th>
+<th class="py-3.5 px-3" scope="col">Note</th>
+<th class="py-3.5 px-3" scope="col">Statut</th>
+<th class="py-3.5 px-3" scope="col">Vérification</th>
+<th class="py-3.5 px-3" scope="col">Inscription</th>
+<th class="py-3.5 pr-4 pl-3 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<!-- Lignes du tableau -->
+<tbody class="divide-y divide-slate-100 text-dark-800 font-medium">
+<!-- Ligne 1: Sèdjro Kossou (En attente de validation) -->
+<tr class="hover:bg-amber-50/30 transition-colors bg-amber-50/10">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img alt="Sèdjro Kossou" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 shrink-0" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<a class="hover:text-brand-600 transition-colors" href="/admin/artisans/104">Sèdjro Kossou</a>
+<span class="text-[10px] font-mono text-slate-400">#ART-9042</span>
+</div>
+<div class="text-slate-500 text-[11px] font-normal">sedjro.kossou@procheartisan.bj</div>
+<div class="text-slate-400 text-[10px] font-mono">+229 97 44 12 09</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-dark-900">Électricien Industriel</div>
+<div class="text-[11px] text-slate-500">Électricité Bâtiment &amp; Solaire</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-dark-900">Cotonou</div>
+<div class="text-[11px] text-slate-500">Menontin • Haie Vive</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-400 italic text-[11px]">Aucun avis (nouveau)</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> En attente
+                  </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+<i class="fa-solid fa-file-shield text-amber-600"></i> Pièces CNI/IFU déposées
+                  </span>
+</td>
+<td class="py-3 px-3 text-slate-500">
+<div>12 Octobre 2026</div>
+<div class="text-[10px] text-slate-400">Il y a 2 jours</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded border border-emerald-200 transition-colors" title="Valider et agréer l'artisan">
+                      Valider
+                    </button>
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/104" title="Dossier complet">
+<i class="fa-solid fa-eye"></i>
+</a>
+<button class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" title="Menu actions">
+<i class="fa-solid fa-ellipsis-vertical"></i>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 2: Jean K. Dossou (Actif & Vérifié - Sélectionné) -->
+<tr class="hover:bg-slate-50/80 transition-colors bg-brand-50/20">
+<td class="py-3 pl-4 pr-2">
+<input checked="" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img alt="Jean K. Dossou" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 shrink-0" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<a class="hover:text-brand-600 transition-colors" href="/admin/artisans/88">Jean K. Dossou</a>
+<span class="text-[10px] font-mono text-slate-400">#ART-7410</span>
+</div>
+<div class="text-slate-500 text-[11px] font-normal">jean.dossou@plomberie-benin.bj</div>
+<div class="text-slate-400 text-[10px] font-mono">+229 96 11 88 40</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-dark-900">Plombier Sanitaire</div>
+<div class="text-[11px] text-slate-500">Plomberie &amp; Assainissement</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-dark-900">Abomey-Calavi</div>
+<div class="text-[11px] text-slate-500">Godomey • Togoudo</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1 text-amber-500 font-bold">
+<i class="fa-solid fa-star text-xs"></i>
+<span>4,9</span>
+<span class="text-slate-400 font-normal text-[11px]">(38 avis)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Actif
+                  </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<i class="fa-solid fa-circle-check text-emerald-600"></i> Vérifié DGI / IFU
+                  </span>
+</td>
+<td class="py-3 px-3 text-slate-500">
+<div>14 Janvier 2026</div>
+<div class="text-[10px] text-slate-400">Actif depuis 9 mois</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/88" title="Consulter le dossier">
+<i class="fa-solid fa-eye"></i>
+</a>
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/88/edit" title="Modifier la fiche">
+<i class="fa-solid fa-pen-to-square"></i>
+</a>
+<button class="p-1.5 text-rose-500 hover:bg-rose-50 rounded transition-colors" title="Suspendre l'artisan">
+<i class="fa-solid fa-ban"></i>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 3: Fabrice Zounon (Actif & Vérifié - Sélectionné) -->
+<tr class="hover:bg-slate-50/80 transition-colors bg-brand-50/20">
+<td class="py-3 pl-4 pr-2">
+<input checked="" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img alt="Fabrice Zounon" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 shrink-0" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<a class="hover:text-brand-600 transition-colors" href="/admin/artisans/92">Fabrice Zounon</a>
+<span class="text-[10px] font-mono text-slate-400">#ART-6302</span>
+</div>
+<div class="text-slate-500 text-[11px] font-normal">fabrice.zounon@clima-pro.bj</div>
+<div class="text-slate-400 text-[10px] font-mono">+229 97 22 55 13</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-dark-900">Frigoriste &amp; Climatisation</div>
+<div class="text-[11px] text-slate-500">Climatisation &amp; Froid</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-dark-900">Cotonou</div>
+<div class="text-[11px] text-slate-500">Akpakpa • PK10</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1 text-amber-500 font-bold">
+<i class="fa-solid fa-star text-xs"></i>
+<span>4,8</span>
+<span class="text-slate-400 font-normal text-[11px]">(24 avis)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Actif
+                  </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<i class="fa-solid fa-circle-check text-emerald-600"></i> Vérifié DGI / IFU
+                  </span>
+</td>
+<td class="py-3 px-3 text-slate-500">
+<div>03 Mars 2026</div>
+<div class="text-[10px] text-slate-400">Actif depuis 7 mois</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/92" title="Consulter le dossier">
+<i class="fa-solid fa-eye"></i>
+</a>
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/92/edit" title="Modifier la fiche">
+<i class="fa-solid fa-pen-to-square"></i>
+</a>
+<button class="p-1.5 text-rose-500 hover:bg-rose-50 rounded transition-colors" title="Suspendre">
+<i class="fa-solid fa-ban"></i>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 4: Gaston Houndété (Suspendu - Litige avis) -->
+<tr class="hover:bg-rose-50/30 transition-colors bg-rose-50/10">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img alt="Gaston Houndété" class="w-9 h-9 rounded-full object-cover ring-1 ring-rose-200 shrink-0 grayscale" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<a class="hover:text-rose-600 transition-colors" href="/admin/artisans/55">Gaston Houndété</a>
+<span class="text-[10px] font-mono text-slate-400">#ART-8821</span>
+</div>
+<div class="text-slate-500 text-[11px] font-normal">gaston.houndete@artisan-cotonou.bj</div>
+<div class="text-slate-400 text-[10px] font-mono">+229 97 00 12 34</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-dark-900">Plombier Sanitaire</div>
+<div class="text-[11px] text-slate-500">Plomberie &amp; Assainissement</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-dark-900">Godomey</div>
+<div class="text-[11px] text-slate-500">Togoudo • Plateau</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1 text-rose-500 font-bold">
+<i class="fa-solid fa-star text-xs"></i>
+<span>2,3</span>
+<span class="text-slate-400 font-normal text-[11px]">(5 avis - 2 litiges)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> Suspendu
+                  </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+<i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Signalement tarifaire
+                  </span>
+</td>
+<td class="py-3 px-3 text-slate-500">
+<div>18 Novembre 2025</div>
+<div class="text-[10px] text-rose-600 font-medium">Bloqué le 10/10/26</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded border border-emerald-200 transition-colors" title="Réactiver le compte artisan">
+                      Réactiver
+                    </button>
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/55" title="Détail du litige">
+<i class="fa-solid fa-eye"></i>
+</a>
+<button class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors">
+<i class="fa-solid fa-ellipsis-vertical"></i>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 5: Mariette Agossou (Actif - Peinture) -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img alt="Mariette Agossou" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 shrink-0" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<a class="hover:text-brand-600 transition-colors" href="/admin/artisans/112">Mariette Agossou</a>
+<span class="text-[10px] font-mono text-slate-400">#ART-9104</span>
+</div>
+<div class="text-slate-500 text-[11px] font-normal">mariette.deco@procheartisan.bj</div>
+<div class="text-slate-400 text-[10px] font-mono">+229 96 78 90 12</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-dark-900">Peintre Décoratrice</div>
+<div class="text-[11px] text-slate-500">Peinture &amp; Finition</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-dark-900">Abomey-Calavi</div>
+<div class="text-[11px] text-slate-500">Zogbadjè • Arconville</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1 text-amber-500 font-bold">
+<i class="fa-solid fa-star text-xs"></i>
+<span>4,9</span>
+<span class="text-slate-400 font-normal text-[11px]">(19 avis)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Actif
+                  </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<i class="fa-solid fa-circle-check text-emerald-600"></i> Vérifié DGI / CIP
+                  </span>
+</td>
+<td class="py-3 px-3 text-slate-500">
+<div>28 Février 2026</div>
+<div class="text-[10px] text-slate-400">Actif depuis 8 mois</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/112" title="Consulter le dossier">
+<i class="fa-solid fa-eye"></i>
+</a>
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/112/edit" title="Modifier la fiche">
+<i class="fa-solid fa-pen-to-square"></i>
+</a>
+<button class="p-1.5 text-rose-500 hover:bg-rose-50 rounded transition-colors" title="Suspendre">
+<i class="fa-solid fa-ban"></i>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 6: Komi Badarou (Serrurier - Actif sans avis) -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-3">
+<img alt="Komi Badarou" class="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 shrink-0" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<a class="hover:text-brand-600 transition-colors" href="/admin/artisans/129">Komi Badarou</a>
+<span class="text-[10px] font-mono text-slate-400">#ART-9450</span>
+</div>
+<div class="text-slate-500 text-[11px] font-normal">komi.badarou@metallier.bj</div>
+<div class="text-slate-400 text-[10px] font-mono">+229 97 10 33 44</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-dark-900">Serrurier Métallier</div>
+<div class="text-[11px] text-slate-500">Menuiserie &amp; Serrurerie</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-dark-900">Porto-Novo</div>
+<div class="text-[11px] text-slate-500">Djeffa • Ouando</div>
+</td>
+<td class="py-3 px-3">
+<span class="text-slate-400 italic text-[11px]">Aucun avis</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Actif
+                  </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<i class="fa-solid fa-circle-check text-emerald-600"></i> Vérifié DGI / IFU
+                  </span>
+</td>
+<td class="py-3 px-3 text-slate-500">
+<div>05 Octobre 2026</div>
+<div class="text-[10px] text-slate-400">Il y a 9 jours</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/129" title="Consulter le dossier">
+<i class="fa-solid fa-eye"></i>
+</a>
+<a class="p-1.5 text-slate-400 hover:text-dark-900 hover:bg-slate-100 rounded transition-colors" href="/admin/artisans/129/edit" title="Modifier la fiche">
+<i class="fa-solid fa-pen-to-square"></i>
+</a>
+<button class="p-1.5 text-rose-500 hover:bg-rose-50 rounded transition-colors" title="Suspendre">
+<i class="fa-solid fa-ban"></i>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- ================= 7. PAGINATION SERVEUR ================= -->
+<div class="px-4 py-3 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+<div class="flex items-center gap-4">
+<span>Affichage de <strong class="text-dark-900 font-bold">1 à 6</strong> sur <strong class="text-dark-900 font-bold">1 420</strong> artisans</span>
+<!-- Sélecteur par page -->
+<div class="flex items-center gap-1.5">
+<span>Lignes par page :</span>
+<select class="py-1 px-2 border border-slate-300 rounded text-xs font-semibold text-dark-900 bg-white focus:outline-none focus:ring-1 focus:ring-brand-500">
+<option value="10">10</option>
+<option selected="" value="20">20</option>
+<option value="50">50</option>
+</select>
+</div>
+</div>
+<!-- Contrôles de pagination -->
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded border border-slate-200 text-slate-400 hover:bg-slate-50 disabled:opacity-40" disabled="">
+<i class="fa-solid fa-chevron-left text-[10px]"></i>
+</button>
+<button class="px-3 py-1 rounded font-bold bg-brand-500 text-white shadow-2xs">1</button>
+<button class="px-3 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50">2</button>
+<button class="px-3 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50">3</button>
+<span class="px-1 text-slate-400">...</span>
+<button class="px-3 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50">71</button>
+<button class="px-2.5 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50">
+<i class="fa-solid fa-chevron-right text-[10px]"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- ================= 12. VUE CARTES MOBILE (RESPONSIVE) ================= -->
+<div class="space-y-3.5 md:hidden">
+<!-- Carte 1 Mobile: Sèdjro Kossou -->
+<div class="bg-white p-4 rounded-xl border border-amber-300 bg-amber-50/10 shadow-xs space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<img alt="Sèdjro" class="w-11 h-11 rounded-full object-cover ring-1 ring-slate-200" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 text-sm">Sèdjro Kossou</div>
+<div class="text-xs text-brand-700 font-semibold">Électricien Industriel</div>
+<div class="text-[11px] text-slate-500">Cotonou (Menontin)</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+              En attente
+            </span>
+</div>
+<div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 text-slate-600">
+<span class="inline-flex items-center gap-1 text-amber-700 font-medium">
+<i class="fa-solid fa-file-shield"></i> Pièces CNI/IFU à valider
+            </span>
+<span class="text-slate-400 italic">Aucun avis</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-lg text-center transition-colors">
+              Valider l'agrément
+            </button>
+<a class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg text-center" href="/admin/artisans/104">
+              Dossier
+            </a>
+</div>
+</div>
+<!-- Carte 2 Mobile: Jean K. Dossou -->
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<img alt="Jean" class="w-11 h-11 rounded-full object-cover ring-1 ring-slate-200" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<div class="font-bold text-dark-900 text-sm">Jean K. Dossou</div>
+<div class="text-xs text-slate-700 font-semibold">Plombier Sanitaire</div>
+<div class="text-[11px] text-slate-500">Abomey-Calavi (Godomey)</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Actif
+            </span>
+</div>
+<div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 text-slate-600">
+<span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+<i class="fa-solid fa-circle-check"></i> Vérifié DGI
+            </span>
+<span class="flex items-center gap-1 text-amber-500 font-bold">
+<i class="fa-solid fa-star text-xs"></i> 4,9 (38)
+            </span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<a class="flex-1 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg text-center transition-colors" href="/admin/artisans/88">
+              Consulter le dossier
+            </a>
+<a class="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg text-center" href="/admin/artisans/88/edit">
+              Modifier
+            </a>
+</div>
+</div>
+</div>
+<!-- ================= 8, 9, 10, 11. SPÉCIFICATIONS DES ÉTATS SYSTÈMES & ARCHITECTURE ANGULAR / LARAVEL ================= -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+<i class="fa-solid fa-code text-sm"></i>
+</div>
+<div>
+<h3 class="text-sm font-bold text-dark-900">Architecture Technique Angular &amp; Laravel Sanctum</h3>
+<p class="text-xs text-slate-500">Spécification des endpoints API REST, composants modulaires et états gérés.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-700 rounded-md">Angular 18+</span>
+<span class="px-2.5 py-1 text-[11px] font-bold bg-brand-100 text-brand-800 rounded-md">Sanctum RBAC</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+<!-- Endpoints API Laravel -->
+<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2">
+<div class="font-bold text-dark-900 flex items-center gap-2">
+<i class="fa-solid fa-network-wired text-brand-600"></i>
+<span>Endpoints &amp; Paramètres Laravel</span>
+</div>
+<div class="bg-dark-900 text-slate-200 p-2.5 rounded font-mono text-[11px] space-y-1">
+<div class="text-emerald-400">GET /api/admin/artisans</div>
+<div class="text-slate-400 text-[10px]">?search=&amp;status=&amp;verified=&amp;category_id=&amp;city=&amp;sort=&amp;page=1&amp;per_page=20</div>
+<div class="text-emerald-400 pt-1">GET /api/admin/artisans/stats</div>
+<div class="text-emerald-400 pt-1">PATCH /api/admin/artisans/{id}/status</div>
+</div>
+<p class="text-[11px] text-slate-500">Pagination Laravel Eloquent `LengthAwarePaginator` avec contrôle strict du rôle `role:super-admin`.</p>
+</div>
+<!-- Composants Angular -->
+<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2">
+<div class="font-bold text-dark-900 flex items-center gap-2">
+<i class="fa-solid fa-cubes text-blue-600"></i>
+<span>Composants Standalone Angular</span>
+</div>
+<ul class="space-y-1 font-mono text-[11px] text-slate-700">
+<li>• <strong class="text-dark-900">AdminArtisansComponent</strong></li>
+<li>• AdminArtisanTableComponent</li>
+<li>• AdminArtisanFiltersComponent</li>
+<li>• AdminArtisanStatsComponent</li>
+<li>• AdminPaginationComponent</li>
+<li>• AdminConfirmDialogComponent</li>
+</ul>
+<p class="text-[11px] text-slate-500">Double garde `AdminGuard (CanActivateFn)` et debounce sur le champ de saisie réactif.</p>
+</div>
+<!-- États gérés dans l'interface -->
+<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2">
+<div class="font-bold text-dark-900 flex items-center gap-2">
+<i class="fa-solid fa-sliders text-amber-600"></i>
+<span>Gestion des États UX</span>
+</div>
+<div class="space-y-1.5 text-[11px] text-slate-600">
+<div><strong class="text-dark-900">1. Skeleton Loader :</strong> Remplacement des 6 lignes du tableau pendant la résolution HTTP.</div>
+<div><strong class="text-dark-900">2. État vide filtré :</strong> Message explicite et bouton de remise à zéro si 0 résultat.</div>
+<div><strong class="text-dark-900">3. Dialogue sensible :</strong> Modal de confirmation avec motif obligatoire avant suspension d'un artisan actif.</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

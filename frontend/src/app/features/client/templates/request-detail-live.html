@@ -1,0 +1,51 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="max-w-4xl mx-auto flex flex-col gap-lg">
+    <a class="font-label-sm text-primary" routerLink="/client/requests">← Mes demandes</a>
+    @if (item) {
+      <div class="bg-surface-container-lowest rounded-2xl p-xl shadow-sm flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <h1 class="font-headline-md">{{ item.title }}</h1>
+            <p class="font-body-sm text-on-surface-variant">{{ item.artisan_profile?.display_name }} · {{ item.service?.name }}</p>
+          </div>
+          <span class="px-sm py-xxs rounded-full bg-surface-container font-caption font-bold">{{ statusLabel(item.status) }}</span>
+        </div>
+        <p class="font-body-md">{{ item.description }}</p>
+        <p class="font-caption text-outline">{{ item.city }} {{ item.district }} · créée le {{ item.created_at | date:'d MMM y' }}</p>
+        @if (item.rejection_reason) {
+          <p class="text-error">Refus : {{ item.rejection_reason }}</p>
+        }
+        @if (error) { <p class="text-error">{{ error }}</p> }
+        @if (canCancel()) {
+          <div class="flex flex-col sm:flex-row gap-sm">
+            <input class="flex-1 h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="cancelReason" placeholder="Motif (facultatif)" />
+            <button type="button" class="h-11 px-lg rounded-lg bg-error-container text-on-error-container font-label-md" (click)="cancel()">Annuler la demande</button>
+          </div>
+        }
+        @if (item.can_leave_review) {
+          <div class="border-t border-outline-variant/30 pt-md flex flex-col gap-sm">
+            <h2 class="font-title font-bold">Laisser un avis</h2>
+            <label class="font-label-sm">Note
+              <select class="ml-sm h-10 px-sm rounded-lg" [(ngModel)]="rating">
+                <option [ngValue]="5">5</option>
+                <option [ngValue]="4">4</option>
+                <option [ngValue]="3">3</option>
+                <option [ngValue]="2">2</option>
+                <option [ngValue]="1">1</option>
+              </select>
+            </label>
+            <textarea class="min-h-24 p-md rounded-lg bg-surface-container-low" [(ngModel)]="comment" placeholder="Commentaire (facultatif)"></textarea>
+            <button type="button" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start" (click)="review()">Publier l’avis</button>
+          </div>
+        }
+        @if (item.review) {
+          <p class="font-body-sm">Votre avis : {{ item.review.rating }}/5 — {{ item.review.comment }}</p>
+        }
+      </div>
+    } @else if (error) {
+      <p class="text-error">{{ error }}</p>
+    } @else {
+      <p>Chargement…</p>
+    }
+  </div>
+</main>

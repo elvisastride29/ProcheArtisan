@@ -1,0 +1,40 @@
+<main class="flex-1 p-6 lg:p-8 pb-16 bg-slate-50">
+  <div class="max-w-7xl w-full mx-auto space-y-6">
+    <div>
+      <h1 class="text-2xl font-extrabold">Demandes reçues</h1>
+      <p class="text-sm text-slate-500 mt-1">Acceptez, refusez, terminez ou annulez depuis le détail.</p>
+    </div>
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <button type="button" class="bg-white p-5 rounded-xl text-left shadow-sm border border-slate-100" (click)="filter = 'pending'">
+        <span class="text-xs uppercase text-slate-400">En attente</span>
+        <p class="text-xl font-extrabold mt-1">{{ count('pending') }}</p>
+      </button>
+      <button type="button" class="bg-white p-5 rounded-xl text-left shadow-sm border border-slate-100" (click)="filter = 'accepted'">
+        <span class="text-xs uppercase text-slate-400">Acceptées</span>
+        <p class="text-xl font-extrabold mt-1">{{ count('accepted') }}</p>
+      </button>
+      <button type="button" class="bg-white p-5 rounded-xl text-left shadow-sm border border-slate-100" (click)="filter = 'completed'">
+        <span class="text-xs uppercase text-slate-400">Terminées</span>
+        <p class="text-xl font-extrabold mt-1">{{ count('completed') }}</p>
+      </button>
+      <button type="button" class="bg-white p-5 rounded-xl text-left shadow-sm border border-slate-100" (click)="filter = ''">
+        <span class="text-xs uppercase text-slate-400">Toutes</span>
+        <p class="text-xl font-extrabold mt-1">{{ all.length }}</p>
+      </button>
+    </section>
+    @for (r of requests; track r.id) {
+      <article class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold">{{ r.title }}</h3>
+          <p class="text-sm text-slate-500">{{ r.client_name_snapshot }} · {{ r.created_at | date:'d MMM y' }}</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-xs font-bold">{{ statusLabel(r.status) }}</span>
+          <a class="px-4 py-2 rounded-lg bg-brand-500 text-white text-sm font-semibold" [routerLink]="['/artisan/requests', r.id]">Détails</a>
+        </div>
+      </article>
+    } @empty {
+      <p class="text-slate-500">Aucune demande.</p>
+    }
+  </div>
+</main>

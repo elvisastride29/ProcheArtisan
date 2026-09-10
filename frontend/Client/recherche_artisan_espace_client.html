@@ -1,0 +1,962 @@
+<!DOCTYPE html><html class="h-full bg-[#f8f9ff]" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Résultats de recherche — ProcheArtisan Espace Client</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0d8a58',
+              50: '#eefdf5',
+              100: '#d7f9e6',
+              200: '#b1f2cf',
+              500: '#0d8a58',
+              600: '#0a7248',
+              700: '#085a3a',
+              900: '#042d1d',
+            },
+            slate: {
+              850: '#141d2e',
+              900: '#0f172a'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="h-full text-slate-800 antialiased flex flex-col bg-[#f8f9ff]">
+<!-- TOP UX CONTROLLER (Pour démonstration interactive Angular / Laravel) -->
+
+<!-- MAIN WRAPPER (LAYOUT CLIENT) -->
+<div class="flex-1 flex overflow-hidden">
+<!-- SIDEBAR GAUCHE -->
+<aside class="w-64 bg-white border-r border-slate-200 flex-shrink-0 flex flex-col justify-between hidden md:flex z-20">
+<div>
+<!-- Logo Header -->
+<div class="h-16 flex items-center px-6 border-b border-slate-100 gap-3">
+<div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white shadow-sm shadow-brand/20">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</div>
+<div>
+<span class="font-extrabold text-lg text-slate-900 tracking-tight flex items-center">
+              Proche<span class="text-brand">Artisan</span>
+</span>
+<span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block -mt-1">Espace Client</span>
+</div>
+</div>
+<!-- Navigation Menu -->
+<div class="p-4 space-y-6">
+<div>
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Navigation</div>
+<nav class="space-y-1">
+<!-- Tableau de bord -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/dashboard">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Tableau de bord</span>
+</a>
+<!-- Rechercher un artisan (Actif) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-brand bg-brand-50 border border-brand-100 transition shadow-sm" href="/client/search">
+<svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+<span class="">Rechercher un artisan</span>
+</a>
+<!-- Mes demandes -->
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/requests">
+<div class="flex items-center gap-3">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Mes demandes</span>
+</div>
+<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 text-brand-700">2</span>
+</a>
+<!-- Mes avis -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/reviews">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Mes avis</span>
+</a>
+<!-- Notifications -->
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/notifications">
+<div class="flex items-center gap-3">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Notifications</span>
+</div>
+<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-rose-100 text-rose-600">3</span>
+</a>
+</nav>
+</div>
+<!-- Section Compte -->
+<div class="pt-4 border-t border-slate-100">
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Compte &amp; Préférences</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/profile">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Mon profil</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/settings">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" href="/client/security">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Sécurité</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+<!-- Footer Sidebar / Déconnexion -->
+<div class="p-4 border-t border-slate-100">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-red-600 hover:bg-red-50 transition" href="/logout">
+<svg class="w-5 h-5 text-slate-400 group-hover:text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- ZONE DE CONTENU PRINCIPALE (ROUTER-OUTLET ANGULAR) -->
+<div class="flex-1 flex flex-col overflow-y-auto custom-scrollbar">
+<!-- TOP HEADER BAR -->
+<header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+<div class="flex items-center gap-4">
+<!-- Mobile menu toggle -->
+<button class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Fil d'ariane -->
+<nav class="flex items-center text-xs text-slate-500 gap-2">
+<a class="hover:text-slate-800" href="/client/dashboard">Accueil</a>
+<span class="text-slate-300">/</span>
+<a class="hover:text-slate-800" href="/client/search">Rechercher</a>
+<span class="text-slate-300">/</span>
+<span class="text-slate-900 font-semibold">Résultats de recherche</span>
+</nav>
+</div>
+<!-- Droite : Actions utilisateur -->
+<div class="flex items-center gap-4">
+<!-- Bouton Nouvelle demande -->
+<a class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-semibold shadow-sm transition" href="/client/requests/new">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+<span class="">Nouvelle demande</span>
+</a>
+<!-- Cloche notifications -->
+<button class="relative p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+</button>
+<!-- Profil Client Menu -->
+<div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+<div class="w-9 h-9 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center border border-slate-300 overflow-hidden">
+<span class="text-slate-800 font-bold">MH</span>
+</div>
+<div class="hidden lg:block text-left">
+<div class="text-xs font-bold text-slate-900 leading-tight">Marc Houssou</div>
+<div class="text-[11px] text-slate-500 leading-none">Cotonou, Bénin</div>
+</div>
+<svg class="w-4 h-4 text-slate-400 hidden lg:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</header>
+<!-- CONTENU INTERNE DE LA PAGE (PAGE-LEVEL WRAPPER) -->
+<main class="p-6 md:p-8 max-w-7xl mx-auto w-full space-y-6">
+<!-- EN-TÊTE DYNAMIQUE DE PAGE & RÉSUMÉ DE RECHERCHE -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Artisans disponibles</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">Bénin vérifié</span>
+</div>
+<p class="text-sm text-slate-500 mt-1">
+              Voici les artisans correspondant à votre recherche pour <span class="font-bold text-slate-800 bg-white px-2 py-0.5 rounded border border-slate-200 inline-block shadow-xs">Plombier à Abomey-Calavi</span>
+</p>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition" href="/client/search">
+<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M11 17l-5-5m0 0l5-5m-5 5h12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Modifier ma recherche</span>
+</a>
+</div>
+</div>
+<!-- BARRE DE RECHERCHE COMPACTE -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-3 shadow-sm">
+<form class="flex flex-col md:flex-row items-center gap-3" onsubmit="event.preventDefault();">
+<!-- Champ 1 : Métier / Service -->
+<div class="relative flex-1 w-full">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="w-full pl-9 pr-3 py-2 text-xs md:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand font-medium text-slate-800 transition" placeholder="Ex. Plombier, électricien..." type="text" value="Plombier">
+</div>
+<!-- Champ 2 : Localisation -->
+<div class="relative flex-1 w-full">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="w-full pl-9 pr-3 py-2 text-xs md:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand font-medium text-slate-800 transition" placeholder="Ex. Cotonou, Calavi..." type="text" value="Abomey-Calavi">
+</div>
+<!-- Bouton Rechercher -->
+<button class="w-full md:w-auto px-5 py-2 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs md:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition" type="submit">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+<span class="">Rechercher</span>
+</button>
+</form>
+</div>
+<!-- ZONE PRINCIPALE EN DEUX COLONNES (FILTRES 280px + LISTE DES RÉSULTATS) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- COLONNE GAUCHE : PANNEAU DE FILTRES (280px - lg:col-span-3 ou 4) -->
+<aside class="lg:col-span-3 space-y-4">
+<!-- Carte des Filtres -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-5 shadow-sm space-y-6">
+<!-- Header Filtres -->
+<div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="font-bold text-sm text-slate-900">Filtrer les résultats</span>
+</div>
+<span class="text-[11px] font-semibold px-2 py-0.5 bg-brand-50 text-brand-700 rounded-full border border-brand-100">3 actifs</span>
+</div>
+<!-- Filtre 1 : Métier -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-700 block uppercase tracking-wider">Métier</label>
+<select class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand/20 focus:border-brand focus:outline-none">
+<option selected="">Plombier sanitaire</option>
+<option>Électricien bâtiment</option>
+<option>Climaticien &amp; Froid</option>
+<option>Menuisier aluminium &amp; bois</option>
+<option>Peintre décorateur</option>
+<option>Carreleur</option>
+<option>Maçon gros œuvre</option>
+<option>Mécanicien auto</option>
+</select>
+</div>
+<!-- Filtre 2 : Service spécifique -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-700 block uppercase tracking-wider">Prestation spécifique</label>
+<div class="space-y-1.5 max-h-36 overflow-y-auto custom-scrollbar pr-1">
+<label class="flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 text-brand rounded border-slate-300 focus:ring-brand" type="checkbox">
+<span class="">Réparation de fuite</span>
+</label>
+<label class="flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 text-brand rounded border-slate-300 focus:ring-brand" type="checkbox">
+<span class="">Installation sanitaire</span>
+</label>
+<label class="flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 cursor-pointer">
+<input class="w-3.5 h-3.5 text-brand rounded border-slate-300 focus:ring-brand" type="checkbox">
+<span class="">Débouchage canalisation</span>
+</label>
+<label class="flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 cursor-pointer">
+<input class="w-3.5 h-3.5 text-brand rounded border-slate-300 focus:ring-brand" type="checkbox">
+<span class="">Chauffe-eau &amp; surpresseur</span>
+</label>
+</div>
+</div>
+<!-- Filtre 3 : Zone d'intervention -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-700 block uppercase tracking-wider">Zone d'intervention</label>
+<select class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand/20 focus:border-brand focus:outline-none">
+<option>Toutes les zones</option>
+<option selected="">Abomey-Calavi (Tous quartiers)</option>
+<option>Calavi Centre &amp; Arconville</option>
+<option>Godomey &amp; Togoudo</option>
+<option>Akassato &amp; Zinvié</option>
+<option>Cotonou (Littoral)</option>
+<option>Ouidah &amp; Environs</option>
+</select>
+</div>
+<!-- Filtre 4 : Note minimale -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-700 block uppercase tracking-wider">Note minimale</label>
+<div class="space-y-1.5">
+<label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+<input checked="" class="text-brand focus:ring-brand" name="rating" type="radio">
+<span class="flex items-center gap-1 font-semibold text-amber-500">★★★★☆ <span class="text-slate-700 font-normal">4.0 et plus</span></span>
+</label>
+<label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+<input class="text-brand focus:ring-brand" name="rating" type="radio">
+<span class="flex items-center gap-1 font-semibold text-amber-500">★★★☆☆ <span class="text-slate-700 font-normal">3.0 et plus</span></span>
+</label>
+<label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+<input class="text-brand focus:ring-brand" name="rating" type="radio">
+<span class="text-slate-600">Toutes les notes</span>
+</label>
+</div>
+</div>
+<!-- Filtre 5 : Artisans Vérifiés -->
+<div class="pt-3 border-t border-slate-100">
+<label class="flex items-start gap-2 text-xs text-slate-800 cursor-pointer">
+<input checked="" class="w-4 h-4 text-brand rounded border-slate-300 focus:ring-brand mt-0.5" type="checkbox">
+<div>
+<span class="font-bold text-slate-900 block">Artisans vérifiés uniquement</span>
+<span class="text-[11px] text-slate-500 block">Identité et qualifications contrôlées par ProcheArtisan.</span>
+</div>
+</label>
+</div>
+<!-- Filtre 6 : Disponibilité -->
+<div class="space-y-2 pt-3 border-t border-slate-100">
+<label class="text-xs font-bold text-slate-700 block uppercase tracking-wider">Disponibilité</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-1.5 px-3 rounded-lg border border-brand bg-brand-50 text-brand font-bold text-xs text-center">Disponible</button>
+<button class="py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-medium text-xs text-center hover:bg-slate-50">Tous</button>
+</div>
+</div>
+<!-- Bouton Réinitialiser les filtres -->
+<div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+<button class="text-xs text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Réinitialiser</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+                  Appliquer
+                </button>
+</div>
+</div>
+<!-- Bloc Réassurance Localité Bénin -->
+<div class="bg-gradient-to-br from-emerald-50 to-slate-50 border border-emerald-100 rounded-xl p-4 text-xs space-y-2">
+<div class="flex items-center gap-2 font-bold text-slate-800">
+<svg class="w-4 h-4 text-brand flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+<span class="">Engagement ProcheArtisan</span>
+</div>
+<p class="text-slate-600 leading-relaxed">
+                Tous les professionnels répertoriés sont soumis à une vérification préalable de pièce d'identité et de registre d'artisan au Bénin.
+              </p>
+</div>
+</aside>
+<!-- COLONNE DROITE : RÉSULTATS (lg:col-span-9) -->
+<div class="lg:col-span-9 space-y-4">
+<!-- BARRE DE TRI ET COMPTEUR -->
+<div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs" id="results-bar">
+<div class="flex items-center gap-2">
+<span class="font-extrabold text-sm text-slate-900" id="results-counter">24 artisans trouvés</span>
+<span class="text-slate-300">•</span>
+<span class="text-xs text-slate-500">Filtrés à Abomey-Calavi et Cotonou</span>
+</div>
+<!-- Tri discret -->
+<div class="flex items-center gap-2 text-xs">
+<span class="text-slate-500 font-medium">Trier par :</span>
+<select class="bg-slate-50 border border-slate-200 text-slate-800 font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand/20">
+<option selected="">Pertinence</option>
+<option>Mieux notés</option>
+<option>Plus récents</option>
+</select>
+</div>
+</div>
+<!-- CONTENEUR DES ÉTATS DYNAMIQUES -->
+<!-- ÉTAT 1 : LISTE NOMINALE DES ARTISANS -->
+<div class="space-y-4" id="state-nominal">
+<!-- CARTE ARTISAN 1 (Jean K.) -->
+<div class="bg-white rounded-xl border border-slate-200/90 hover:border-brand/40 p-5 shadow-2xs hover:shadow-md transition duration-200 relative group">
+<div class="flex flex-col sm:flex-row items-start gap-4">
+<!-- Photo & Indicateur de statut -->
+<div class="relative flex-shrink-0">
+<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center font-bold text-lg text-slate-600">
+<!-- Portrait Avatar -->
+<img alt="Jean K." class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full" title="Disponible pour intervention"></span>
+</div>
+<!-- Corps de la carte -->
+<div class="flex-1 min-w-0 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<!-- Nom & Badge Vérifié -->
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-base text-slate-900 group-hover:text-brand transition">Jean K.</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+<svg class="w-3 h-3 text-brand fill-current" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span class="">Vérifié</span>
+</span>
+<span class="text-xs text-slate-400">|</span>
+<span class="text-xs font-semibold text-slate-600">Plombier Sanitaire</span>
+</div>
+<!-- Évaluation & Localisation -->
+<div class="flex items-center gap-3 text-xs mt-1 text-slate-500 flex-wrap">
+<div class="flex items-center gap-1 font-bold text-slate-800">
+<span class="text-amber-400 text-sm">★</span>
+<span class="">4,8</span>
+<span class="text-slate-400 font-normal">(23 avis)</span>
+</div>
+<span class="text-slate-300">•</span>
+<div class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="font-medium">Abomey-Calavi &amp; Cotonou</span>
+</div>
+<span class="text-slate-300">•</span>
+<span class="text-emerald-600 font-medium">Intervient sous 2h</span>
+</div>
+</div>
+<!-- Icône Favoris (Cœur avec toggle) -->
+<button class="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition -mr-1" onclick="toggleFavorite(this)" title="Ajouter aux favoris">
+<svg class="w-5 h-5 heart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Description courte -->
+<p class="text-xs text-slate-600 leading-relaxed">
+                      Spécialisé dans l'installation sanitaire, l'entretien des réseaux d'eau et le dépannage d'urgence de fuites. Plus de 8 ans d'expérience sur Calavi et environs.
+                    </p>
+<!-- Services clés sous forme de badges + 3 autres -->
+<div class="flex items-center gap-2 pt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Installation sanitaire</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Réparation de fuite</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Dépannage</span>
+<span class="px-2 py-0.5 rounded bg-slate-50 text-slate-500 text-[11px] font-medium border border-slate-200/60">+ 3 autres</span>
+</div>
+</div>
+</div>
+<!-- Ligne d'actions inférieure -->
+<div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Devis préalable gratuit</span>
+</span>
+<span class="hidden sm:inline text-slate-300">•</span>
+<span class="hidden sm:inline">Tarification transparente</span>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<a class="flex-1 sm:flex-none text-center px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" href="/artisan/jean-k/request">
+                      Demander une prestation
+                    </a>
+<a class="flex-1 sm:flex-none text-center px-4 py-1.5 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5" href="/artisan/jean-k">
+<span class="">Voir le profil</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<!-- CARTE ARTISAN 2 (Alain Houssou) -->
+<div class="bg-white rounded-xl border border-slate-200/90 hover:border-brand/40 p-5 shadow-2xs hover:shadow-md transition duration-200 relative group">
+<div class="flex flex-col sm:flex-row items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center font-bold text-lg text-slate-600">
+<img alt="Alain Houssou" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full" title="Disponible"></span>
+</div>
+<div class="flex-1 min-w-0 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-base text-slate-900 group-hover:text-brand transition">Alain Houssou</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+<svg class="w-3 h-3 text-brand fill-current" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span class="">Vérifié</span>
+</span>
+<span class="text-xs text-slate-400">|</span>
+<span class="text-xs font-semibold text-slate-600">Plombier Chauffagiste &amp; Réseaux</span>
+</div>
+<div class="flex items-center gap-3 text-xs mt-1 text-slate-500 flex-wrap">
+<div class="flex items-center gap-1 font-bold text-slate-800">
+<span class="text-amber-400 text-sm">★</span>
+<span class="">4,9</span>
+<span class="text-slate-400 font-normal">(42 avis)</span>
+</div>
+<span class="text-slate-300">•</span>
+<div class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="font-medium">Abomey-Calavi (Godomey, Akassato)</span>
+</div>
+<span class="text-slate-300">•</span>
+<span class="text-emerald-600 font-medium">Disponible aujourd'hui</span>
+</div>
+</div>
+<!-- Bouton Favori (Actif pour l'exemple) -->
+<button class="p-2 rounded-lg text-rose-500 bg-rose-50 hover:bg-rose-100 transition -mr-1" onclick="toggleFavorite(this)" title="Retirer des favoris">
+<svg class="w-5 h-5 heart-icon fill-current text-rose-500" viewBox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+</button>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                      Installation de pompes immergées, tuyauterie cuivre et PVC pression, réparation de chauffe-eau solaire et dépannages sanitaires complets.
+                    </p>
+<div class="flex items-center gap-2 pt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Tuyauterie pression</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Surpresseur d'eau</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Débouchage</span>
+<span class="px-2 py-0.5 rounded bg-slate-50 text-slate-500 text-[11px] font-medium border border-slate-200/60">+ 5 autres</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Matériel certifié disponible</span>
+</span>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<a class="flex-1 sm:flex-none text-center px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" href="/artisan/alain-h/request">
+                      Demander une prestation
+                    </a>
+<a class="flex-1 sm:flex-none text-center px-4 py-1.5 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5" href="/artisan/alain-h">
+<span class="">Voir le profil</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<!-- CARTE ARTISAN 3 (Benoît Dossou) -->
+<div class="bg-white rounded-xl border border-slate-200/90 hover:border-brand/40 p-5 shadow-2xs hover:shadow-md transition duration-200 relative group">
+<div class="flex flex-col sm:flex-row items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center font-bold text-lg text-slate-600">
+<img alt="Benoît Dossou" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full" title="Disponible"></span>
+</div>
+<div class="flex-1 min-w-0 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-base text-slate-900 group-hover:text-brand transition">Benoît Dossou</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+<svg class="w-3 h-3 text-brand fill-current" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span class="">Vérifié</span>
+</span>
+<span class="text-xs text-slate-400">|</span>
+<span class="text-xs font-semibold text-slate-600">Plombier Polyvalent &amp; Assainissement</span>
+</div>
+<div class="flex items-center gap-3 text-xs mt-1 text-slate-500 flex-wrap">
+<div class="flex items-center gap-1 font-bold text-slate-800">
+<span class="text-amber-400 text-sm">★</span>
+<span class="">4,7</span>
+<span class="text-slate-400 font-normal">(18 avis)</span>
+</div>
+<span class="text-slate-300">•</span>
+<div class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="font-medium">Abomey-Calavi (Zogbadjè, IITA)</span>
+</div>
+</div>
+</div>
+<button class="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition -mr-1" onclick="toggleFavorite(this)" title="Ajouter aux favoris">
+<svg class="w-5 h-5 heart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                      Réfection totale des canalisations d'évacuation, pose d'éviers, WC, douches et filtres anti-calcaire. Artisan ponctuel et recommandé.
+                    </p>
+<div class="flex items-center gap-2 pt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Pose sanitaires</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Recherche de fuite</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Raccordement tout-à-l'égout</span>
+<span class="px-2 py-0.5 rounded bg-slate-50 text-slate-500 text-[11px] font-medium border border-slate-200/60">+ 2 autres</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Intervention garantie</span>
+</span>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<a class="flex-1 sm:flex-none text-center px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" href="/artisan/benoit-d/request">
+                      Demander une prestation
+                    </a>
+<a class="flex-1 sm:flex-none text-center px-4 py-1.5 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5" href="/artisan/benoit-d">
+<span class="">Voir le profil</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<!-- CARTE ARTISAN 4 (Mathieu Tossou) -->
+<div class="bg-white rounded-xl border border-slate-200/90 hover:border-brand/40 p-5 shadow-2xs hover:shadow-md transition duration-200 relative group">
+<div class="flex flex-col sm:flex-row items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center font-bold text-lg text-slate-600">
+<img alt="Mathieu Tossou" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full" title="Disponible"></span>
+</div>
+<div class="flex-1 min-w-0 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-base text-slate-900 group-hover:text-brand transition">Mathieu Tossou</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+<svg class="w-3 h-3 text-brand fill-current" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span class="">Vérifié</span>
+</span>
+<span class="text-xs text-slate-400">|</span>
+<span class="text-xs font-semibold text-slate-600">Plomberie &amp; Soudure de tuyaux</span>
+</div>
+<div class="flex items-center gap-3 text-xs mt-1 text-slate-500 flex-wrap">
+<div class="flex items-center gap-1 font-bold text-slate-800">
+<span class="text-amber-400 text-sm">★</span>
+<span class="">4,8</span>
+<span class="text-slate-400 font-normal">(15 avis)</span>
+</div>
+<span class="text-slate-300">•</span>
+<div class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="font-medium">Abomey-Calavi &amp; Akpakpa</span>
+</div>
+</div>
+</div>
+<button class="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition -mr-1" onclick="toggleFavorite(this)" title="Ajouter aux favoris">
+<svg class="w-5 h-5 heart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                      Dépannage d'urgence 7j/7 sur fuites enterrées et réseaux sanitaires. Diagnostic rapide avec outillage moderne.
+                    </p>
+<div class="flex items-center gap-2 pt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Soudure plomb/cuivre</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Dépannage 7j/7</span>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/60">Tuyauterie</span>
+<span class="px-2 py-0.5 rounded bg-slate-50 text-slate-500 text-[11px] font-medium border border-slate-200/60">+ 1 autre</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span class="flex items-center gap-1 text-slate-600">
+<svg class="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Intervention rapide</span>
+</span>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<a class="flex-1 sm:flex-none text-center px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" href="/artisan/mathieu-t/request">
+                      Demander une prestation
+                    </a>
+<a class="flex-1 sm:flex-none text-center px-4 py-1.5 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5" href="/artisan/mathieu-t">
+<span class="">Voir le profil</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<!-- PAGINATION CLAIRE & SOBRE -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-4 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6" id="pagination-block">
+<div class="text-xs text-slate-500">
+                  Affichage de <span class="font-bold text-slate-800">1 à 4</span> sur <span class="font-bold text-slate-800">24</span> artisans
+                </div>
+<div class="flex items-center gap-1 text-xs">
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-400 font-medium cursor-not-allowed flex items-center gap-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Précédent</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-brand text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-xs">2</button>
+<button class="w-8 h-8 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-xs">3</button>
+<button class="w-8 h-8 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-xs">4</button>
+<span class="px-1 text-slate-400">...</span>
+<button class="w-8 h-8 rounded-lg text-slate-600 hover:bg-slate-100 font-medium text-xs">8</button>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium flex items-center gap-1">
+<span class="">Suivant</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- ÉTAT 2 : PEU DE RÉSULTATS (2 artisans) -->
+<div class="space-y-4 hidden" id="state-few">
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-800 flex items-center gap-2">
+<svg class="w-4 h-4 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path>
+</svg>
+<span class="">Seulement 2 artisans correspondent exactement à vos filtres restreints. Les résultats sont affichés sans extrapolation artificielle.</span>
+</div>
+<!-- Carte Jean K. -->
+<div class="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs">
+<div class="flex items-start gap-4">
+<img alt="Jean K." class="w-16 h-16 rounded-xl object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-base text-slate-900">Jean K.</h3>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">Vérifié</span>
+<span class="text-xs text-slate-500 font-medium">Plombier Sanitaire • Abomey-Calavi</span>
+</div>
+<p class="text-xs text-slate-600 mt-1">Installation sanitaire, entretien des réseaux et dépannage fuite.</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-xs font-bold text-slate-800">★ 4,8 (23 avis)</span>
+<a class="px-4 py-1.5 rounded-lg bg-brand text-white text-xs font-bold" href="/artisan/jean-k">Voir le profil</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Carte Alain Houssou -->
+<div class="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs">
+<div class="flex items-start gap-4">
+<img alt="Alain Houssou" class="w-16 h-16 rounded-xl object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-base text-slate-900">Alain Houssou</h3>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">Vérifié</span>
+<span class="text-xs text-slate-500 font-medium">Plombier Chauffagiste • Abomey-Calavi</span>
+</div>
+<p class="text-xs text-slate-600 mt-1">Installation pompes, tuyauterie cuivre et dépannages sanitaires complets.</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-xs font-bold text-slate-800">★ 4,9 (42 avis)</span>
+<a class="px-4 py-1.5 rounded-lg bg-brand text-white text-xs font-bold" href="/artisan/alain-h">Voir le profil</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ÉTAT 3 : AUCUN RÉSULTAT (EMPTY STATE) -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 text-center shadow-sm hidden" id="state-empty">
+<div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-slate-900 mb-2">Aucun artisan ne correspond à votre recherche</h3>
+<p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
+                Essayez de modifier votre zone ou d'élargir vos critères de recherche en décochant certains filtres de spécialité.
+              </p>
+<div class="flex flex-wrap items-center justify-center gap-3">
+<a class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition" href="/client/search">
+                  Modifier ma recherche
+                </a>
+<button class="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" onclick="setUxState('nominal')">
+                  Réinitialiser les filtres
+                </button>
+</div>
+</div>
+<!-- ÉTAT 4 : SKELETON LOADING -->
+<div class="space-y-4 hidden" id="state-loading">
+<div class="bg-white rounded-xl border border-slate-200 p-5 animate-pulse space-y-4">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-xl bg-slate-200"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 bg-slate-200 rounded w-1/3"></div>
+<div class="h-3 bg-slate-200 rounded w-1/2"></div>
+<div class="h-3 bg-slate-200 rounded w-3/4"></div>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="h-5 bg-slate-200 rounded w-20"></div>
+<div class="h-5 bg-slate-200 rounded w-24"></div>
+<div class="h-5 bg-slate-200 rounded w-16"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 p-5 animate-pulse space-y-4">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-xl bg-slate-200"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 bg-slate-200 rounded w-1/3"></div>
+<div class="h-3 bg-slate-200 rounded w-1/2"></div>
+<div class="h-3 bg-slate-200 rounded w-3/4"></div>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="h-5 bg-slate-200 rounded w-20"></div>
+<div class="h-5 bg-slate-200 rounded w-24"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 p-5 animate-pulse space-y-4">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-xl bg-slate-200"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 bg-slate-200 rounded w-1/3"></div>
+<div class="h-3 bg-slate-200 rounded w-1/2"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ÉTAT 5 : ERREUR DE CHARGEMENT API -->
+<div class="bg-white rounded-2xl border border-rose-200 p-8 sm:p-12 text-center shadow-sm hidden" id="state-error">
+<div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 text-rose-500 border border-rose-100">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-slate-900 mb-2">Impossible de charger les artisans.</h3>
+<p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
+                Veuillez vérifier votre connexion puis réessayer. L'API Laravel n'a pas répondu dans le délai imparti.
+              </p>
+<button class="px-5 py-2 rounded-lg bg-brand hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition flex items-center gap-2 mx-auto" onclick="setUxState('nominal')">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Réessayer</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- SCRIPT DE GESTION DES ÉTATS ET INTERACTIONS UX -->
+<script>
+    function setUxState(state) {
+      // Masquer tous les conteneurs d'état
+      document.getElementById('state-nominal').classList.add('hidden');
+      document.getElementById('state-few').classList.add('hidden');
+      document.getElementById('state-empty').classList.add('hidden');
+      document.getElementById('state-loading').classList.add('hidden');
+      document.getElementById('state-error').classList.add('hidden');
+
+      // Réinitialiser les boutons de la barre supérieure
+      const buttons = ['nominal', 'few', 'empty', 'loading', 'error'];
+      buttons.forEach(btn => {
+        const el = document.getElementById('btn-' + btn);
+        if (el) {
+          el.className = 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 transition';
+        }
+      });
+
+      // Mettre en surbrillance le bouton actif
+      const activeBtn = document.getElementById('btn-' + state);
+      if (activeBtn) {
+        activeBtn.className = 'px-2.5 py-1 rounded bg-brand text-white font-medium hover:bg-brand-600 transition';
+      }
+
+      // Bar de résultats & Pagination visibilité
+      const resultsBar = document.getElementById('results-bar');
+      const counter = document.getElementById('results-counter');
+
+      if (state === 'nominal') {
+        document.getElementById('state-nominal').classList.remove('hidden');
+        resultsBar.classList.remove('hidden');
+        counter.textContent = '24 artisans trouvés';
+      } else if (state === 'few') {
+        document.getElementById('state-few').classList.remove('hidden');
+        resultsBar.classList.remove('hidden');
+        counter.textContent = '2 artisans trouvés';
+      } else if (state === 'empty') {
+        document.getElementById('state-empty').classList.remove('hidden');
+        resultsBar.classList.add('hidden');
+      } else if (state === 'loading') {
+        document.getElementById('state-loading').classList.remove('hidden');
+        resultsBar.classList.remove('hidden');
+        counter.textContent = 'Recherche en cours...';
+      } else if (state === 'error') {
+        document.getElementById('state-error').classList.remove('hidden');
+        resultsBar.classList.add('hidden');
+      }
+    }
+
+    function toggleFavorite(btn) {
+      const icon = btn.querySelector('.heart-icon');
+      const isFav = btn.classList.contains('text-rose-500');
+
+      if (isFav) {
+        // Devient non favori
+        btn.classList.remove('text-rose-500', 'bg-rose-50');
+        btn.classList.add('text-slate-400');
+        btn.title = "Ajouter aux favoris";
+        icon.setAttribute('fill', 'none');
+        icon.classList.remove('fill-current', 'text-rose-500');
+      } else {
+        // Devient favori
+        btn.classList.add('text-rose-500', 'bg-rose-50');
+        btn.classList.remove('text-slate-400');
+        btn.title = "Retirer des favoris";
+        icon.setAttribute('fill', 'currentColor');
+        icon.classList.add('fill-current', 'text-rose-500');
+      }
+    }
+  </script>
+
+
+
+
+</body></html>

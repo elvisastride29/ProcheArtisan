@@ -1,0 +1,22 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-3xl mx-auto flex flex-col gap-md">
+    <h1 class="font-headline-lg">Catégories</h1>
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    <form class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex flex-col gap-sm" (ngSubmit)="add()">
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="name" name="name" placeholder="Nom" />
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="description" name="desc" placeholder="Description (facultatif)" />
+      <button type="submit" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start">Ajouter</button>
+    </form>
+    @for (c of items; track c.id) {
+      <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex justify-between items-center gap-md">
+        <div>
+          <h2 class="font-title font-bold">{{ c.name }}</h2>
+          <p class="text-xs text-secondary">{{ c.slug }} · {{ c.is_active === false ? 'Inactive' : 'Active' }}</p>
+        </div>
+        <button type="button" class="font-label-sm text-primary font-bold" (click)="toggle(c)">
+          {{ c.is_active === false ? 'Activer' : 'Désactiver' }}
+        </button>
+      </article>
+    }
+  </div>
+</main>

@@ -1,0 +1,242 @@
+<main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<section class="relative w-full overflow-hidden bg-surface-container-low/60 pb-16 pt-10">
+<div class="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-primary-fixed/20 blur-3xl"></div>
+<div class="pointer-events-none absolute left-1/4 top-1/2 h-64 w-64 rounded-full bg-surface-variant/40 blur-2xl"></div>
+<div class="mx-auto w-full max-w-container-max px-gutter-desktop">
+<div class="flex flex-wrap items-center gap-xs py-2 text-on-surface-variant">
+<a class="font-body-sm text-body-sm transition-colors hover:text-primary"   routerLink="/">Accueil</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Contact</span>
+</div>
+<div class="mt-6 max-w-3xl">
+<div class="inline-flex items-center gap-xs rounded-full bg-primary-fixed/30 px-sm py-xxs text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">headset_mic</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Support Dédié Bénin</span>
+</div>
+<h1 class="mt-4 font-display text-display font-bold tracking-tight text-on-surface">
+          Contactez-nous
+        </h1>
+<p class="mt-3 font-body-lg text-body-lg text-secondary">
+          Une question, un besoin d'assistance ou une proposition de partenariat ? Notre équipe basée à Cotonou est à votre écoute.
+        </p>
+</div>
+<div class="mt-12 grid grid-cols-1 items-start gap-xl lg:grid-cols-12">
+<div class="lg:col-span-7">
+<div class="rounded-xl bg-surface-container-lowest p-8 shadow-sm transition-all duration-300">
+<div class="hidden mb-6 rounded-lg bg-surface-container-low p-4 shadow-sm" id="contactSuccessState">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">verified</span>
+<div class="flex flex-col">
+<p class="font-label-md text-label-md text-primary font-semibold">Message expédié avec succès</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                    Votre message a été transmis avec succès. Notre équipe vous répondra sous 24 heures ouvrées.
+                  </p>
+</div>
+</div>
+</div>
+<form class="flex flex-col gap-lg" id="contactForm">
+<div class="grid grid-cols-1 gap-md sm:grid-cols-2">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="full_name">
+                    Nom complet <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="pointer-events-none absolute left-3 top-3 material-symbols-outlined text-[20px] text-outline">person</span>
+<input class="h-[44px] w-full rounded-lg bg-surface-container-lowest pl-10 pr-3 font-body-md text-body-md text-on-surface shadow-sm transition-shadow focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" id="full_name" name="full_name" placeholder="Marc Houessou" required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="email_addr">
+                    Adresse e-mail <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="pointer-events-none absolute left-3 top-3 material-symbols-outlined text-[20px] text-outline">mail</span>
+<input class="h-[44px] w-full rounded-lg bg-surface-container-lowest pl-10 pr-3 font-body-md text-body-md text-on-surface shadow-sm transition-shadow focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" id="email_addr" name="email_addr" placeholder="marc.h&#64;gmail.com" required="" type="email"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-md sm:grid-cols-2">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="phone_num">
+                    Numéro de téléphone <span class="text-error">*</span>
+</label>
+<div class="flex rounded-lg shadow-sm">
+<div class="flex items-center gap-xs rounded-l-lg bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant select-none">
+<span class="font-bold text-primary">🇧🇯 +229</span>
+</div>
+<input class="h-[44px] w-full rounded-r-lg bg-surface-container-lowest px-3 font-body-md text-body-md text-on-surface transition-shadow focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" id="phone_num" name="phone_num" placeholder="97 00 00 00" required="" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="subject_matter">
+                    Sujet de votre message <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="h-[44px] w-full appearance-none rounded-lg bg-surface-container-lowest px-3 pr-9 font-body-md text-body-md text-on-surface shadow-sm transition-shadow focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)]" id="subject_matter" name="subject_matter" required="">
+<option disabled="" selected="" value="">Sélectionnez un sujet</option>
+<option value="particulier">Assistance particulier</option>
+<option value="artisan">Question abonnement artisan</option>
+<option value="signalement">Signaler un profil</option>
+<option value="partenariat">Partenariat institutionnel</option>
+<option value="autre">Autre</option>
+</select>
+<span class="pointer-events-none absolute right-3 top-3 material-symbols-outlined text-[20px] text-outline">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="user_message">
+                    Votre message <span class="text-error">*</span>
+</label>
+<span class="font-caption text-caption text-secondary">Min. 20 caractères</span>
+</div>
+<textarea class="w-full rounded-lg bg-surface-container-lowest p-3 font-body-md text-body-md text-on-surface shadow-sm transition-shadow focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" id="user_message" minlength="20" name="user_message" placeholder="Détaillez clairement votre situation ou votre requête pour nous aider à vous orienter au mieux..." required="" rows="5"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-md pt-2">
+<div class="flex items-center gap-xs text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">security</span>
+<span>Vos données sont strictement protégées.</span>
+</div>
+<button class="inline-flex h-[44px] w-full sm:w-auto items-center justify-center gap-xs rounded-lg bg-primary px-xl font-label-md text-label-md text-on-primary shadow-sm transition-all hover:bg-primary-container active:scale-[0.99]" type="submit">
+<span>Envoyer le message</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<div class="flex flex-col gap-lg lg:col-span-5">
+<div class="flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="bg-primary p-6 text-on-primary">
+<span class="font-caption text-caption uppercase tracking-wider opacity-80">Siège Opérationnel</span>
+<h2 class="mt-1 font-title text-title font-bold text-on-primary">Coordonnées directes</h2>
+<p class="mt-1 font-body-sm text-body-sm text-primary-fixed">
+                Échangez en direct avec nos coordinateurs d'assistance régionale.
+              </p>
+</div>
+<div class="flex flex-col gap-md p-6">
+<div class="flex items-start gap-md">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[22px]">location_on</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Adresse physique</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface mt-0.5">
+                    Haie Vive, Rue 340
+                  </p>
+<p class="font-body-sm text-body-sm text-secondary">Cotonou, République du Bénin</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[22px]">chat</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Téléphone / WhatsApp Support</span>
+<div class="mt-0.5 flex flex-wrap items-center gap-xs">
+<a class="font-body-md text-body-md font-semibold text-on-surface hover:text-primary transition-colors" href="tel:+22997000000">+229 97 00 00 00</a>
+<span class="text-outline">/</span>
+<a class="font-body-md text-body-md font-semibold text-on-surface hover:text-primary transition-colors" href="tel:+22995112233">+229 95 11 22 33</a>
+</div>
+<span class="mt-1 inline-flex items-center gap-xxs font-caption text-caption text-primary font-semibold">
+<span class="h-2 w-2 rounded-full bg-primary-container animate-pulse"></span>
+                    Support WhatsApp actif en continu
+                  </span>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[22px]">alternate_email</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-secondary">E-mail direct</span>
+<a class="font-body-md text-body-md font-semibold text-on-surface hover:text-primary transition-colors mt-0.5" href="mailto:contact&#64;procheartisan.bj">
+                    contact&#64;procheartisan.bj
+                  </a>
+<p class="font-body-sm text-body-sm text-secondary">Prise en charge officielle sous 24h</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[22px]">schedule</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Horaires d'ouverture</span>
+<p class="font-body-md text-body-md font-medium text-on-surface mt-0.5">
+                    Lundi - Vendredi : 8h00 — 18h30
+                  </p>
+<p class="font-body-sm text-body-sm text-secondary">
+                    Samedi : 9h00 — 14h00
+                  </p>
+</div>
+</div>
+</div>
+<div class="px-6 pb-6">
+<div class="relative flex h-36 w-full items-end overflow-hidden rounded-lg bg-cover bg-center p-3 shadow-inner" data-location="Haie Vive, Cotonou, Benin" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGBjw6hjWP-5CNftMi9Hiz8MkpUoUC2rh0njuRZ0i6vkCZlNUNAGsvM3U_--NHVcDNFyv53FcD8ukr8M3bq2frJhcxF9a39GrtDA8FqHFsJ83VtXvavw1rxL9UhTU_Qa4y8hVGqe4Rx1Nqypx5fL_9L3OSA4E0ELrby5Nf-3cpYfrbR_BnzG6Q1QofYKEyXVa7lJAnHwD3zfBtVj7bqfQghqKvAM06MPjhyGsxa2QlsvtUkYSIomJy')">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+<div class="relative z-10 flex w-full items-center justify-between text-on-tertiary">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">pin_drop</span>
+<span class="font-label-sm text-label-sm font-semibold">Cotonou Littoral</span>
+</div>
+<span class="font-caption text-caption rounded bg-surface-container-lowest/20 px-2 py-0.5 backdrop-blur-sm">Google Maps</span>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container p-6 shadow-sm">
+<div class="flex items-start gap-md">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary-container text-primary">
+<span class="material-symbols-outlined text-[26px]">help_outline</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title text-title font-bold text-on-surface">Questions fréquentes</h3>
+<p class="mt-1 font-body-sm text-body-sm text-secondary">
+                  Consultez notre base documentaire pour obtenir des réponses instantanées sur les démarches, la vérification et les inscriptions.
+                </p>
+<a class="mt-4 inline-flex items-center gap-xs font-label-md text-label-md font-semibold text-primary hover:text-primary-container transition-colors"   routerLink="/comment-ca-marche">
+<span>Accéder au Centre d'aide</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-16 bg-surface-container-lowest">
+<div class="mx-auto max-w-container-max px-gutter-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="flex items-center gap-md p-6 rounded-xl bg-surface-container-low">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title text-title font-semibold text-on-surface">Artisans Validés</h4>
+<p class="font-body-sm text-body-sm text-secondary">Contrôle physique des pièces d'identité et diplômes au Bénin.</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-6 rounded-xl bg-surface-container-low">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[24px]">handshake</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title text-title font-semibold text-on-surface">Sans Commission</h4>
+<p class="font-body-sm text-body-sm text-secondary">Contact direct, devis transparents et paiements en main propre.</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-6 rounded-xl bg-surface-container-low">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[24px]">quickreply</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title text-title font-semibold text-on-surface">Réactivité 24h</h4>
+<p class="font-body-sm text-body-sm text-secondary">Notre équipe de modération analyse et répond sous un jour ouvré.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main>

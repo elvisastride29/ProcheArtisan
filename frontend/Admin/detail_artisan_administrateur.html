@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-[#f8f9ff]" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Page Artisans — Espace Administrateur</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eefbf4',
+              100: '#d7f6e4',
+              200: '#b1edce',
+              500: '#0d8a58',
+              600: '#097046',
+              700: '#085a39',
+              800: '#07482f',
+              900: '#053926',
+            },
+            surface: {
+              DEFAULT: '#f8f9ff',
+              card: '#ffffff',
+              border: '#e2e8f0',
+              subtle: '#f1f5f9',
+            },
+            dark: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+              500: '#64748b',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="h-full antialiased text-dark-800 bg-[#f8f9ff] flex overflow-hidden">
+<!-- ================= SIDEBAR GAUCHE FIXE ================= -->
+<aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 h-full z-20 select-none hidden md:flex">
+<!-- Navigation Menu (Début direct sans l'en-tête supprimé conformément aux préférences utilisateur) -->
+<div class="flex-1 overflow-y-auto px-3.5 py-4 space-y-6">
+<!-- Section VUE D'ENSEMBLE -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Vue d'ensemble</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/dashboard">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-chart-pie w-4 text-center text-slate-400"></i>
+<span>Tableau de bord</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section UTILISATEURS (Actif: Artisans) -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Utilisateurs</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-semibold rounded-lg bg-brand-50 text-brand-700 transition-colors" href="/admin/artisans">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-user-gear w-4 text-center text-brand-600"></i>
+<span>Artisans</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-full border border-amber-200">12</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/clients">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-users w-4 text-center text-slate-400"></i>
+<span>Clients</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section CATALOGUE -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Catalogue</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/categories">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-layer-group w-4 text-center text-slate-400"></i>
+<span>Catégories</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/services">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-screwdriver-wrench w-4 text-center text-slate-400"></i>
+<span>Services</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section ACTIVITÉ -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Activité</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/requests">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-clipboard-list w-4 text-center text-slate-400"></i>
+<span>Demandes</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">342</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/reviews">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-star-half-stroke w-4 text-center text-slate-400"></i>
+<span>Avis</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-bold bg-rose-100 text-rose-700 rounded-full border border-rose-200">3</span>
+</a>
+</nav>
+</div>
+<!-- Section ABONNEMENTS -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Abonnements</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/subscriptions">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-id-card w-4 text-center text-slate-400"></i>
+<span>Abonnements</span>
+</span>
+<span class="px-2 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">1280</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/subscription-plans">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-tags w-4 text-center text-slate-400"></i>
+<span>Plans</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section ANALYSE & SYSTÈME -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Système &amp; Paramètres</div>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/statistics">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-chart-line w-4 text-center text-slate-400"></i>
+<span>Statistiques</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/notifications">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-bell w-4 text-center text-slate-400"></i>
+<span>Notifications</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/settings">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-sliders w-4 text-center text-slate-400"></i>
+<span>Paramètres</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Section COMPTE -->
+<div class="pt-2 border-t border-slate-100">
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Compte Super-Admin</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/profile">
+<i class="fa-solid fa-user-shield w-4 text-center text-slate-400"></i>
+<span>Mon profil</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-dark-900 transition-colors" href="/admin/security">
+<i class="fa-solid fa-lock w-4 text-center text-slate-400"></i>
+<span>Sécurité</span>
+</a>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-rose-600 hover:bg-rose-50 transition-colors text-left">
+<i class="fa-solid fa-arrow-right-from-bracket w-4 text-center text-rose-500"></i>
+<span>Déconnexion</span>
+</button>
+</nav>
+</div>
+</div>
+<!-- Pied de sidebar -->
+<div class="p-3 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500">
+<span class="flex items-center gap-1.5 font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        API Laravel Sanctum
+      </span>
+<span class="font-mono text-[11px] text-slate-400">v1.2.0</span>
+</div>
+</aside>
+<!-- ================= ZONE PRINCIPALE ================= -->
+<div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+<!-- HEADER ADMINISTRATIF -->
+<header class="h-16 bg-white border-b border-slate-200 shrink-0 px-4 sm:px-6 lg:px-8 flex items-center justify-between z-10">
+<!-- Titre & Route -->
+<div class="flex items-center gap-4"><button class="md:hidden p-2 -ml-2 text-slate-600 hover:text-dark-900 hover:bg-slate-100 rounded-lg"><i class="fa-solid fa-bars text-lg"></i></button><div><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-500"></span><span class="text-xs font-semibold text-brand-700 tracking-wider uppercase">Gestion du Répertoire Professionnel</span><span class="text-slate-300">/</span><span class="text-xs font-mono text-slate-400">/admin/artisans/ART-7410</span></div><h1 class="text-lg font-bold text-dark-900 leading-tight">Dossier Artisan · Jean K. Dossou</h1></div></div>
+<!-- Outils Header & Profil Super-Admin -->
+<div class="flex items-center gap-3 sm:gap-4">
+<!-- Indicateur santé API -->
+<div class="hidden xl:flex items-center gap-2 px-2.5 py-1 bg-slate-100 rounded-full text-xs font-medium text-slate-600 border border-slate-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Grand Nokoué : <strong>Opérationnel</strong></span>
+</div>
+<!-- Cloche de notification -->
+<button class="relative p-2 text-slate-500 hover:text-dark-900 hover:bg-slate-100 rounded-lg transition-colors" title="Notifications administratives">
+<i class="fa-regular fa-bell text-lg"></i>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+</button>
+<div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+<!-- Menu utilisateur administrateur -->
+<div class="flex items-center gap-3 pl-1">
+<img alt="Super-Admin" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyPsKaKl8g3lLuhimpOdAzKwhO75_7ayaPFfgZh2tBb0DGso68oMskcjSI5oaGQa5D4F8c73bGTNXnVe_IQp9RE86NNACWpdHgD7xXqsahNaBAUkwiGcXd9xpNwQwEPm3zGJCcrY7TUaqoWCt7vBKICyDtNIu2guAazgfCkmNUpSAIBMZji7JShNGY50WXEqdDPn3fPYMW1mArdzCznCqURZZjLLQ4rXk3pWnf73xoqku10kpf6LVM"/>
+<div class="hidden lg:block text-left">
+<div class="text-sm font-bold text-dark-900 leading-none">Marc Houessou</div>
+<div class="text-[11px] font-medium text-brand-600 mt-0.5">Super-Administrateur</div>
+</div>
+<i class="fa-solid fa-chevron-down text-xs text-slate-400 hidden lg:block ml-1"></i>
+</div>
+</div>
+</header>
+<!-- CONTENU SCROLLABLE -->
+<main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6"><!-- RETOUR & EN-TÊTE D'IDENTITÉ DE L'ARTISAN -->
+<div class="space-y-4">
+<!-- Bouton Retour -->
+<div>
+<a class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-brand-700 bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs transition-colors group" href="/admin/artisans">
+<i class="fa-solid fa-chevron-left text-[10px] text-slate-400 group-hover:-translate-x-0.5 transition-transform"></i>
+<span>← Retour aux artisans</span>
+</a>
+</div>
+<!-- Carte d'Identité administrative professionnelle -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<!-- Bloc Artisan Info -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+<div class="relative shrink-0">
+<img alt="Jean K. Dossou" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-2 ring-emerald-500/30 shadow-xs" src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ"/>
+<span class="absolute -bottom-1 -right-1 bg-brand-500 text-white p-1 rounded-lg text-xs shadow-xs" title="Artisan Vérifié DGI">
+<i class="fa-solid fa-circle-check text-xs"></i>
+</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2.5">
+<h2 class="text-xl sm:text-2xl font-extrabold text-dark-900 tracking-tight">Jean K. Dossou</h2>
+<span class="px-2.5 py-0.5 font-mono text-xs font-bold text-slate-500 bg-slate-100 rounded-md border border-slate-200">#ART-7410</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span> Actif
+            </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+<i class="fa-solid fa-file-shield text-brand-600"></i> Vérifié DGI / IFU
+            </span>
+</div>
+<p class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<span>Plombier Sanitaire &amp; Spécialiste Bâtiment</span>
+<span class="text-slate-300">•</span>
+<span class="text-xs font-medium text-slate-500">Catégorie : Plomberie &amp; Assainissement</span>
+</p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs text-slate-500">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-location-dot text-slate-400"></i>
+<strong>Abomey-Calavi</strong> (Godomey • Togoudo • Arconville)
+            </span>
+<span class="flex items-center gap-1.5 text-amber-600 font-semibold">
+<i class="fa-solid fa-star text-amber-500"></i> 4,9 <span class="text-slate-500 font-normal">(38 avis clients · 98% recommandation)</span>
+</span>
+<span class="flex items-center gap-1.5">
+<i class="fa-regular fa-calendar-check text-slate-400"></i> Inscrit le 14 Janvier 2026
+            </span>
+</div>
+</div>
+</div>
+<!-- Actions Administratives -->
+<div class="flex flex-wrap lg:flex-col xl:flex-row items-center gap-2 shrink-0 border-t lg:border-t-0 pt-4 lg:pt-0 border-slate-100">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-2xs transition-colors">
+<i class="fa-solid fa-pen-to-square text-slate-500"></i>
+<span>Modifier le profil</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-2xs transition-colors">
+<i class="fa-solid fa-file-arrow-down text-slate-500"></i>
+<span>Fiche dossier PDF</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors shadow-2xs" onclick="document.getElementById('modal-suspension').classList.toggle('hidden')">
+<i class="fa-solid fa-ban text-rose-600"></i>
+<span>Suspendre l'artisan</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- BARRE D'ONGLETS / NAVIGATION DU DOSSIER -->
+<div class="border-b border-slate-200 bg-white rounded-xl shadow-2xs px-2 sm:px-4 overflow-x-auto select-none">
+<nav class="flex space-x-1 sm:space-x-4 min-w-max text-xs font-semibold">
+<a class="border-b-2 border-brand-600 text-brand-700 py-3.5 px-3 flex items-center gap-2" href="#">
+<i class="fa-solid fa-layer-group text-brand-600"></i> Vue d’ensemble
+    </a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-id-card text-slate-400"></i> Profil professionnel
+    </a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-screwdriver-wrench text-slate-400"></i> Services
+      <span class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-100 text-slate-600">4</span>
+</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-regular fa-image text-slate-400"></i> Réalisations
+      <span class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-100 text-slate-600">6</span>
+</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-map-location-dot text-slate-400"></i> Zones (5)
+    </a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-clipboard-list text-slate-400"></i> Demandes
+      <span class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-100 text-slate-600">42</span>
+</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-star text-slate-400"></i> Avis clients
+      <span class="px-1.5 py-0.2 text-[10px] rounded-full bg-amber-100 text-amber-800">38</span>
+</a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-certificate text-slate-400"></i> Abonnement Pro
+    </a>
+<a class="border-b-2 border-transparent text-slate-500 hover:text-dark-900 hover:border-slate-300 py-3.5 px-3 flex items-center gap-2 transition-colors" href="#">
+<i class="fa-solid fa-clock-rotate-left text-slate-400"></i> Historique &amp; Audit
+    </a>
+</nav>
+</div>
+<!-- GRILLE PRINCIPALE DE SYNTHÈSE TRANSVERSALE (2 COLONNES) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- COLONNE GAUCHE (2/3) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- A. KPIs Compacts -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Services actifs</div>
+<div class="text-2xl font-extrabold text-dark-900">4</div>
+<div class="text-[11px] text-brand-700 font-medium mt-0.5">Plomberie &amp; gaz</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Réalisations</div>
+<div class="text-2xl font-extrabold text-dark-900">6</div>
+<div class="text-[11px] text-emerald-700 font-medium mt-0.5">100% vérifiées</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Demandes totales</div>
+<div class="text-2xl font-extrabold text-dark-900">42</div>
+<div class="text-[11px] text-slate-500 mt-0.5">38 terminées · 0 litige</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Note moyenne</div>
+<div class="text-2xl font-extrabold text-amber-600 flex items-center gap-1">4,9 <i class="fa-solid fa-star text-xs"></i></div>
+<div class="text-[11px] text-slate-500 mt-0.5">38 avis · 95% 5★</div>
+</div>
+</div>
+<!-- B. Carte Profil Professionnel Détaillé -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-address-card text-brand-600"></i> Profil Professionnel &amp; Références Légales
+        </h3>
+<a class="text-xs font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1" href="#">
+          Voir profil public en ligne <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+</a>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+        Maître artisan plombier certifié avec plus de 12 ans d'expérience dans l'installation sanitaire, l'adduction d'eau potable et la maintenance des réseaux hydrauliques résidentiels et industriels sur le Grand Nokoué (Cotonou, Calavi, Sèmè). Intervention d'urgence 7j/7 et travaux garantis.
+      </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Forme d'exercice</span>
+<span class="font-bold text-dark-900">Entreprise individuelle (RCCM Bénin)</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Numéro IFU DGI</span>
+<span class="font-mono font-bold text-dark-900">0202114889201</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Téléphone professionnel</span>
+<span class="font-mono font-bold text-dark-900">+229 96 11 88 40</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">E-mail professionnel</span>
+<span class="font-bold text-dark-900">jean.dossou@plomberie-benin.bj</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100 sm:col-span-2">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Adresse atelier / siège</span>
+<span class="font-semibold text-dark-900">Rue 412, Godomey Gare, Arrondissement de Godomey, Abomey-Calavi</span>
+</div>
+</div>
+</div>
+<!-- C. Services Proposés par l'Artisan -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-wrench text-brand-600"></i> Services déclarés actifs (4)
+        </h3>
+<a class="text-xs font-semibold text-brand-600 hover:text-brand-800" href="#">Voir tous les services (4) →</a>
+</div>
+<div class="divide-y divide-slate-100 text-xs">
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div>
+<div class="font-bold text-dark-900">Dépannage &amp; Recherche de Fuite d'eau</div>
+<div class="text-[11px] text-slate-500">Délai : Moins de 2h · Diagnostic complet caméra thermique</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-bold text-dark-900">15 000 — 25 000 FCFA</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">En ligne</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div>
+<div class="font-bold text-dark-900">Pose complète sanitaires &amp; Robinetterie moderne</div>
+<div class="text-[11px] text-slate-500">WC suspendus, lavabos, colonnes de douche italiennes</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-bold text-dark-900">Sur devis gratuit</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">En ligne</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div>
+<div class="font-bold text-dark-900">Débouchage express canalisations &amp; Fosses</div>
+<div class="text-[11px] text-slate-500">Hydrocurage haute pression résidentiel</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-bold text-dark-900">Dès 20 000 FCFA</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">En ligne</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div>
+<div class="font-bold text-dark-900">Installation &amp; Maintenance chauffe-eau solaire</div>
+<div class="text-[11px] text-slate-500">Raccordement thermique et ballon sous pression</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-bold text-dark-900">Sur devis</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">En ligne</span>
+</div>
+</div>
+</div>
+</div>
+<!-- D. Réalisations Récentes de Chantiers -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-regular fa-images text-brand-600"></i> Réalisations vérifiées sur chantiers (6)
+        </h3>
+<a class="text-xs font-semibold text-brand-600 hover:text-brand-800" href="#">Voir toutes les réalisations (6) →</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="group border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+<div class="h-28 overflow-hidden relative">
+<img alt="Rénovation salle de bain" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1ViQlpCdtU-QBRzirm2OKrV0S0DGrhA3bmTF-e-8CCv8LUd6ToUN-eEAvxACqtwiYPZG8OJF0c5wYlM83CuwlnnCx46RxS1-WPhRAH05Gpm2mzkhr2SLCDhSBe5X9-KmrTHB9alfhUuybvo7EXjerdQlYVKKIQzfWAdxfVu3ZgR74cOxeT5efPQkDho4ltO-3b0SW2FJimTDNBKPBgq8BTmGJyRuTGanjh3FNV7Lnz0Rxe4bJuQzjbk5A"/>
+<span class="absolute top-1.5 right-1.5 bg-dark-900/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded backdrop-blur-xs">Plomberie</span>
+</div>
+<div class="p-2.5">
+<div class="font-bold text-dark-900 text-xs truncate">Rénovation salle d'eau italienne</div>
+<div class="text-[10px] text-slate-500 flex items-center justify-between mt-1">
+<span>Villa Haie Vive · Sept 2026</span>
+<span class="text-emerald-600 font-semibold"><i class="fa-solid fa-check"></i> Vérifié</span>
+</div>
+</div>
+</div>
+<div class="group border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+<div class="h-28 overflow-hidden relative bg-slate-200 flex items-center justify-center">
+<img alt="Réseau cuivre" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1ViQlpCdtU-QBRzirm2OKrV0S0DGrhA3bmTF-e-8CCv8LUd6ToUN-eEAvxACqtwiYPZG8OJF0c5wYlM83CuwlnnCx46RxS1-WPhRAH05Gpm2mzkhr2SLCDhSBe5X9-KmrTHB9alfhUuybvo7EXjerdQlYVKKIQzfWAdxfVu3ZgR74cOxeT5efPQkDho4ltO-3b0SW2FJimTDNBKPBgq8BTmGJyRuTGanjh3FNV7Lnz0Rxe4bJuQzjbk5A"/>
+<span class="absolute top-1.5 right-1.5 bg-dark-900/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded backdrop-blur-xs">Tuyauterie</span>
+</div>
+<div class="p-2.5">
+<div class="font-bold text-dark-900 text-xs truncate">Réseau d'adduction cuivre R+2</div>
+<div class="text-[10px] text-slate-500 flex items-center justify-between mt-1">
+<span>Godomey Togoudo · Août 2026</span>
+<span class="text-emerald-600 font-semibold"><i class="fa-solid fa-check"></i> Vérifié</span>
+</div>
+</div>
+</div>
+<div class="group border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+<div class="h-28 overflow-hidden relative bg-slate-200 flex items-center justify-center">
+<img alt="Chauffe-eau solaire" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida/AEtjO1ViQlpCdtU-QBRzirm2OKrV0S0DGrhA3bmTF-e-8CCv8LUd6ToUN-eEAvxACqtwiYPZG8OJF0c5wYlM83CuwlnnCx46RxS1-WPhRAH05Gpm2mzkhr2SLCDhSBe5X9-KmrTHB9alfhUuybvo7EXjerdQlYVKKIQzfWAdxfVu3ZgR74cOxeT5efPQkDho4ltO-3b0SW2FJimTDNBKPBgq8BTmGJyRuTGanjh3FNV7Lnz0Rxe4bJuQzjbk5A"/>
+<span class="absolute top-1.5 right-1.5 bg-dark-900/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded backdrop-blur-xs">Énergie</span>
+</div>
+<div class="p-2.5">
+<div class="font-bold text-dark-900 text-xs truncate">Système chauffe-eau 300L</div>
+<div class="text-[10px] text-slate-500 flex items-center justify-between mt-1">
+<span>Calavi Arconville · Juin 2026</span>
+<span class="text-emerald-600 font-semibold"><i class="fa-solid fa-check"></i> Vérifié</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- E. Dernières Demandes de Prestation -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-clipboard-check text-brand-600"></i> Dernières demandes traitées (42 au total)
+        </h3>
+<a class="text-xs font-semibold text-brand-600 hover:text-brand-800" href="#">Voir l'ensemble des 42 demandes →</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="text-slate-400 font-bold border-b border-slate-100 text-[11px]">
+<th class="pb-2 font-medium">RÉFÉRENCE</th>
+<th class="pb-2 font-medium">CLIENT</th>
+<th class="pb-2 font-medium">PRESTATION</th>
+<th class="pb-2 font-medium">DATE</th>
+<th class="pb-2 font-medium text-right">STATUT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 font-medium">
+<tr>
+<td class="py-2.5 font-mono text-slate-500">#DEM-9821</td>
+<td class="py-2.5 text-dark-900">Amina D. <span class="text-[10px] text-slate-400">(Haie Vive)</span></td>
+<td class="py-2.5 text-slate-700">Remplacement mitigeur thermostatique</td>
+<td class="py-2.5 text-slate-500">14 Oct. 2026</td>
+<td class="py-2.5 text-right">
+<span class="px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded-full">En cours</span>
+</td>
+</tr>
+<tr>
+<td class="py-2.5 font-mono text-slate-500">#DEM-9740</td>
+<td class="py-2.5 text-dark-900">Cabinet Agossa <span class="text-[10px] text-slate-400">(Calavi)</span></td>
+<td class="py-2.5 text-slate-700">Réparation fuite canalisation principale</td>
+<td class="py-2.5 text-slate-500">10 Oct. 2026</td>
+<td class="py-2.5 text-right">
+<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Terminée</span>
+</td>
+</tr>
+<tr>
+<td class="py-2.5 font-mono text-slate-500">#DEM-9689</td>
+<td class="py-2.5 text-dark-900">Michel K. <span class="text-[10px] text-slate-400">(Godomey)</span></td>
+<td class="py-2.5 text-slate-700">Raccordement réseau eau potable</td>
+<td class="py-2.5 text-slate-500">02 Oct. 2026</td>
+<td class="py-2.5 text-right">
+<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Terminée</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- F. Derniers Avis Clients & Évaluations -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<div>
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-star text-amber-500"></i> Évaluations &amp; Retours d'expérience
+          </h3>
+<span class="text-xs text-slate-500">Score de 4,9 / 5 sur 38 avis vérifiés (0 signalement pour modération)</span>
+</div>
+<a class="text-xs font-semibold text-brand-600 hover:text-brand-800" href="#">Voir les 38 avis →</a>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 text-xs space-y-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-bold text-dark-900">Cabinet Notarial Agossa</span>
+<span class="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 font-semibold">Client vérifié</span>
+</div>
+<div class="flex items-center text-amber-500 text-[11px]">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+<span class="text-slate-400 text-[10px] ml-1.5">11 Oct. 2026</span>
+</div>
+</div>
+<p class="text-slate-600 italic">« Travail irréprochable et ponctuel. M. Dossou est intervenu en moins d'une heure pour juguler une fuite majeure dans nos bureaux. Chantier rendu très propre avec facture détaillée conforme au devis. »</p>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 text-xs space-y-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-bold text-dark-900">Dr. Romaric Houndo</span>
+<span class="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 font-semibold">Client vérifié</span>
+</div>
+<div class="flex items-center text-amber-500 text-[11px]">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+<span class="text-slate-400 text-[10px] ml-1.5">28 Sept. 2026</span>
+</div>
+</div>
+<p class="text-slate-600 italic">« Installation de chauffe-eau solaire impeccable. Matériel de qualité et explication claire du fonctionnement. Je recommande vivement cet artisan pour son sérieux. »</p>
+</div>
+</div>
+</div>
+</div>
+<!-- COLONNE DROITE (1/3) : SUPERVISION & CONTRÔLE ADMINISTRATIF -->
+<div class="space-y-6">
+<!-- A. Conformité Administrative & Justificatifs -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3.5">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-file-shield text-brand-600"></i> Contrôle &amp; Conformité
+        </h3>
+<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Conforme DGI</span>
+</div>
+<ul class="space-y-2.5 text-xs">
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Carte Nationale / CIP Bénin
+            </div>
+<div class="text-[10px] text-slate-500">N° CIP 1029384910 · Expire en 2032</div>
+</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Validé</span>
+</li>
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Attestation IFU DGI
+            </div>
+<div class="text-[10px] text-slate-500">IFU 0202114889201 certifié portail e-Services</div>
+</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Vérifié</span>
+</li>
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Diplôme / CQP Plomberie
+            </div>
+<div class="text-[10px] text-slate-500">Certificat de Qualification Professionnelle</div>
+</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Authentifié</span>
+</li>
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div>
+<div class="font-bold text-dark-900 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Identité Visuelle Atelier
+            </div>
+<div class="text-[10px] text-slate-500">Enseigne et véhicule géolocalisés</div>
+</div>
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Validé</span>
+</li>
+</ul>
+<button class="w-full py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center justify-center gap-2">
+<i class="fa-solid fa-folder-open text-slate-500"></i>
+<span>Consulter les pièces justificatives (3)</span>
+</button>
+</div>
+<!-- B. Carte Abonnement ProcheArtisan -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-credit-card text-brand-600"></i> Abonnement Plateforme Pro
+        </h3>
+<span class="px-2 py-0.5 text-[10px] font-bold bg-brand-100 text-brand-800 rounded-full">Forfait Annuel</span>
+</div>
+<div class="p-3 bg-brand-50/50 rounded-lg border border-brand-200/60 space-y-1.5 text-xs">
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Formule souscrite :</span>
+<span class="font-bold text-dark-900">Forfait Visibilité Pro</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Tarif annuel :</span>
+<span class="font-bold text-brand-800">50 000 FCFA / an</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Règlement :</span>
+<span class="font-medium text-slate-700">MTN Mobile Money</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Échéance actuelle :</span>
+<span class="font-semibold text-dark-900">14 Janvier 2027</span>
+</div>
+</div>
+<p class="text-[11px] text-slate-400 leading-tight italic">
+        * Étanchéité garantie : l'abonnement couvre strictement la visibilité sur ProcheArtisan, sans commission sur les prestations directes.
+      </p>
+<a class="block text-xs text-brand-600 font-semibold hover:text-brand-800 text-center pt-1" href="#">
+        Voir l'historique de facturation de l'abonnement →
+      </a>
+</div>
+<!-- C. Carte Zones Couvertes -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+<i class="fa-solid fa-map-pin text-brand-600"></i> Périmètre d'Intervention
+      </h3>
+<div class="text-xs space-y-2">
+<div>
+<span class="text-slate-500 block text-[11px] mb-1 font-semibold">Zone Principale :</span>
+<span class="inline-block px-2.5 py-1 bg-brand-50 text-brand-800 rounded-md font-bold border border-brand-200">Abomey-Calavi (Siège)</span>
+</div>
+<div>
+<span class="text-slate-500 block text-[11px] mb-1 font-semibold">Zones secondaires &amp; d'urgence :</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">Godomey</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">Togoudo</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">Arconville</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">Cotonou Haie Vive</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">Cotonou Akpakpa</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">Ouidah (Sur devis)</span>
+</div>
+</div>
+<div class="pt-2 text-[11px] text-slate-500 flex items-center gap-1.5 border-t border-slate-100">
+<i class="fa-solid fa-compass text-slate-400"></i> Rayon moyen d'action : <strong>25 km</strong> autour du siège
+        </div>
+</div>
+</div>
+<!-- D. Compte Utilisateur Système -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+<i class="fa-solid fa-user-lock text-brand-600"></i> Compte Utilisateur Système
+      </h3>
+<div class="space-y-1.5 text-xs">
+<div class="flex justify-between py-1 border-b border-slate-50">
+<span class="text-slate-400">ID Utilisateur :</span>
+<span class="font-mono font-bold text-dark-900">#USR-10842</span>
+</div>
+<div class="flex justify-between py-1 border-b border-slate-50">
+<span class="text-slate-400">E-mail login :</span>
+<span class="font-semibold text-dark-900">jean.dossou@plomberie-benin.bj</span>
+</div>
+<div class="flex justify-between py-1 border-b border-slate-50">
+<span class="text-slate-400">OTP Téléphone :</span>
+<span class="font-mono text-dark-900">+229 96 11 88 40</span>
+</div>
+<div class="flex justify-between py-1 border-b border-slate-50">
+<span class="text-slate-400">Dernière connexion :</span>
+<span class="font-medium text-dark-900">Aujourd'hui à 11:15</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="text-slate-400">Adresse IP :</span>
+<span class="font-mono text-slate-600 text-[11px]">154.68.22.14 (Cotonou)</span>
+</div>
+</div>
+</div>
+<!-- E. Journal d'Audit Administratif -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+<i class="fa-solid fa-timeline text-brand-600"></i> Traçabilité &amp; Journal d'Audit
+      </h3>
+<ol class="relative border-l border-slate-200 ml-2 space-y-3.5 text-xs">
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-white"></span>
+<div class="font-bold text-dark-900 text-[11px]">Profil mis à jour</div>
+<p class="text-slate-500 text-[10px]">18 Août 2026 à 16:30 · Zone Ouidah ajoutée</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-brand-500 ring-4 ring-white"></span>
+<div class="font-bold text-dark-900 text-[11px]">Abonnement Annuel activé</div>
+<p class="text-slate-500 text-[10px]">14 Janv. 2026 à 10:20 · MTN Mobile Money validé</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-white"></span>
+<div class="font-bold text-dark-900 text-[11px]">Dossier validé par Super-Admin</div>
+<p class="text-slate-500 text-[10px]">14 Janv. 2026 à 10:15 · Par Marc Houessou (CNI &amp; IFU conformes)</p>
+</li>
+<li class="ml-4">
+<span class="absolute -left-1.5 mt-1 w-3 h-3 rounded-full bg-slate-300 ring-4 ring-white"></span>
+<div class="font-bold text-dark-900 text-[11px]">Compte créé en ligne</div>
+<p class="text-slate-500 text-[10px]">14 Janv. 2026 à 09:42 · Portail inscription ProcheArtisan</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- MODALE ADMINISTRATIVE DE CONFIRMATION (Composant de gestion sensible) -->
+<div class="hidden fixed inset-0 z-50 overflow-y-auto bg-dark-900/60 backdrop-blur-xs flex items-center justify-center p-4" id="modal-suspension">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in duration-150">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+<i class="fa-solid fa-triangle-exclamation text-lg"></i>
+</div>
+<div class="space-y-1">
+<h3 class="text-base font-bold text-dark-900">Suspendre l'accès de l'artisan Jean K. Dossou ?</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+          Cette action administrative masquera immédiatement la fiche de l'artisan du répertoire public, suspendra la réception des demandes et bloquera ses accès à son espace Pro. Une notification e-mail/SMS explicative lui sera délivrée.
+        </p>
+</div>
+</div>
+<div class="space-y-2 text-xs">
+<label class="block font-bold text-dark-900">Motif obligatoire de la suspension :</label>
+<select class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-dark-800 font-medium focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+<option value="litige">Plainte client / Litige non résolu</option>
+<option value="tarifs">Non-respect de la grille tarifaire déclarée</option>
+<option value="pieces">Pièces administratives échues ou invalidées DGI</option>
+<option value="autre">Autre raison administrative motivée</option>
+</select>
+<textarea class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-dark-800 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500/30" placeholder="Précisez les faits, numéro de dossier ou date d'audience administrative..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+<button class="px-4 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors" onclick="document.getElementById('modal-suspension').classList.add('hidden')">
+        Annuler
+      </button>
+<button class="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors shadow-2xs" onclick="document.getElementById('modal-suspension').classList.add('hidden')">
+        Confirmer la suspension administrative
+      </button>
+</div>
+</div>
+</div>
+<!-- 5. BLOC TECHNIQUE ARCHITECTURE ANGULAR & API REST LARAVEL -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+<i class="fa-solid fa-code text-sm"></i>
+</div>
+<div>
+<h3 class="text-sm font-bold text-dark-900">Architecture Technique Angular 18+ &amp; Laravel Sanctum</h3>
+<p class="text-xs text-slate-500">Contrats de service REST, composants isolés et mécanismes de verrouillage RBAC.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-700 rounded-md">Route /admin/artisans/:id</span>
+<span class="px-2.5 py-1 text-[11px] font-bold bg-brand-100 text-brand-800 rounded-md">Sanctum RBAC Super-Admin</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2">
+<div class="font-bold text-dark-900 flex items-center gap-2">
+<i class="fa-solid fa-network-wired text-brand-600"></i>
+<span>Endpoints REST Spécifiques</span>
+</div>
+<div class="bg-dark-900 text-slate-200 p-2.5 rounded font-mono text-[11px] space-y-1">
+<div class="text-emerald-400">GET /api/admin/artisans/{id}</div>
+<div class="text-emerald-400">PATCH /api/admin/artisans/{id}/suspend</div>
+<div class="text-emerald-400">PATCH /api/admin/artisans/{id}/validate</div>
+<div class="text-emerald-400">PATCH /api/admin/artisans/{id}/reactivate</div>
+</div>
+<p class="text-[11px] text-slate-500">Contrôle par transactions Eloquent avec écriture immédiate dans le journal d'audit administratif.</p>
+</div>
+<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2">
+<div class="font-bold text-dark-900 flex items-center gap-2">
+<i class="fa-solid fa-cubes text-blue-600"></i>
+<span>Composants Standalone Angular</span>
+</div>
+<ul class="space-y-1 font-mono text-[11px] text-slate-700">
+<li>• <strong class="text-dark-900">AdminArtisanDetailComponent</strong></li>
+<li>• AdminArtisanIdentityCardComponent</li>
+<li>• AdminArtisanOverviewTabsComponent</li>
+<li>• AdminArtisanAuditLogComponent</li>
+</ul>
+<p class="text-[11px] text-slate-500">Résolveur Angular `ArtisanDetailResolver` pour précharger les données d'agrégation avant navigation.</p>
+</div>
+<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2">
+<div class="font-bold text-dark-900 flex items-center gap-2">
+<i class="fa-solid fa-shield-halved text-emerald-600"></i>
+<span>Sécurité &amp; Permissions RBAC</span>
+</div>
+<div class="space-y-1.5 text-[11px] text-slate-600">
+<div><strong class="text-dark-900">AdminGuard (CanActivateFn) :</strong> Blocage côté client si token expiré.</div>
+<div><strong class="text-dark-900">Laravel Middleware :</strong> <span class="font-mono bg-slate-200 px-1 py-0.5 rounded text-[10px]">auth:sanctum|role:super-admin</span>.</div>
+<div><strong class="text-dark-900">Protection CSRF &amp; Throttling :</strong> Limite de 60 req/min sur les actions de suspension et validation.</div>
+</div>
+</div>
+</div>
+</section></main>
+</div>
+</body>
+</html>

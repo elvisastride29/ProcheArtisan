@@ -1,0 +1,29 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-6xl mx-auto flex flex-col gap-md">
+    <div class="flex flex-wrap items-end justify-between gap-md">
+      <div>
+        <h1 class="font-headline-lg">{{ title() }}</h1>
+        <p class="text-secondary text-sm">Validation, suspension et restauration des dossiers.</p>
+      </div>
+      <div class="flex gap-sm font-label-sm">
+        <a class="px-sm py-xs rounded-lg bg-surface-container-high" routerLink="/admin/artisans">Tous</a>
+        <a class="px-sm py-xs rounded-lg bg-amber-100 text-amber-900" routerLink="/admin/artisans/pending">En attente</a>
+        <a class="px-sm py-xs rounded-lg bg-rose-50 text-rose-800" routerLink="/admin/artisans/suspended">Suspendus</a>
+      </div>
+    </div>
+    @for (a of items; track a.id) {
+      <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div>
+          <h2 class="font-title font-bold">{{ a.display_name }}</h2>
+          <p class="text-sm text-secondary">{{ a.user?.email }} · {{ a.category?.name }} · {{ label(a.verification_status) }}</p>
+          @if (!a.completeness.is_ready_for_validation) {
+            <p class="text-xs text-amber-800 mt-xxs">Dossier incomplet</p>
+          }
+        </div>
+        <a class="px-md py-xs rounded-lg bg-primary text-on-primary font-label-sm font-bold self-start" [routerLink]="['/admin/artisans', a.id]">Dossier</a>
+      </article>
+    } @empty {
+      <p class="text-secondary">Aucun artisan.</p>
+    }
+  </div>
+</main>

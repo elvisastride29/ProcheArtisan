@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Abonnements — Espace Administrateur | ProcheArtisan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#0d8a58',
+              hover: '#0a7047',
+              light: '#e6f4ee',
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              600: '#0d8a58',
+              700: '#0a7047',
+            },
+            secondary: {
+              DEFAULT: '#1e293b',
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for data tables and navigation */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-full font-sans text-slate-800 bg-slate-50 antialiased flex flex-col md:flex-row overflow-hidden">
+
+  <!-- ========================================================================= -->
+  <!-- SIDEBAR FIXE — ESPACE ADMINISTRATEUR (Identique aux autres pages admin)   -->
+  <!-- ========================================================================= -->
+  <aside class="w-full md:w-64 bg-white border-r border-slate-200 flex-shrink-0 flex flex-col h-auto md:h-full z-20">
+    <!-- Brand Logo header (sans texte ProcheArtisan ni Administration redondant) -->
+    <div class="h-16 flex items-center px-6 border-b border-slate-100 flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+          <i class="ph ph-wrench text-xl"></i>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900 block leading-tight">ProcheArtisan</span>
+          <span class="text-[10px] uppercase font-bold tracking-wider text-primary">Supervision</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Menu (Scrollable) -->
+    <div class="flex-1 overflow-y-auto px-4 py-4 space-y-6">
+      
+      <!-- Section Vue d'ensemble -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Vue d'ensemble</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-squares-four text-lg text-slate-400"></i>
+              <span>Tableau de bord</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Utilisateurs -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Utilisateurs</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <div class="flex items-center gap-3">
+                <i class="ph ph-users text-lg text-slate-400"></i>
+                <span>Artisans</span>
+              </div>
+              <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">128</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <div class="flex items-center gap-3">
+                <i class="ph ph-user text-lg text-slate-400"></i>
+                <span>Clients</span>
+              </div>
+              <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">540</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Catalogue -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Catalogue</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-folder-notch text-lg text-slate-400"></i>
+              <span>Catégories</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-briefcase text-lg text-slate-400"></i>
+              <span>Services</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Activité -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Activité</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <div class="flex items-center gap-3">
+                <i class="ph ph-file-text text-lg text-slate-400"></i>
+                <span>Demandes</span>
+              </div>
+              <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">8</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <div class="flex items-center gap-3">
+                <i class="ph ph-star text-lg text-slate-400"></i>
+                <span>Avis</span>
+              </div>
+              <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">3 sign.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Abonnements (ACTIF) -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Abonnements</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center justify-between px-3 py-2 text-sm font-semibold rounded-lg bg-primary text-white shadow-sm shadow-primary/20">
+              <div class="flex items-center gap-3">
+                <i class="ph ph-credit-card text-lg text-white"></i>
+                <span>Abonnements</span>
+              </div>
+              <span class="text-xs font-medium px-1.5 py-0.5 rounded bg-white/20 text-white">184</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-tag text-lg text-slate-400"></i>
+              <span>Plans</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Analyse -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Analyse</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-chart-line-up text-lg text-slate-400"></i>
+              <span>Statistiques</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Système -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Système</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-bell text-lg text-slate-400"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-gear text-lg text-slate-400"></i>
+              <span>Paramètres</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section Compte -->
+      <div>
+        <div class="px-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5">Compte</div>
+        <ul class="space-y-0.5">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-user-circle text-lg text-slate-400"></i>
+              <span>Mon profil</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <i class="ph ph-shield-check text-lg text-slate-400"></i>
+              <span>Sécurité</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-rose-600 rounded-lg hover:bg-rose-50 transition-colors">
+              <i class="ph ph-sign-out text-lg text-rose-500"></i>
+              <span>Déconnexion</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer Sidebar: Statut système local Bénin -->
+    <div class="p-3 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-medium text-slate-600">Système opérationnel</span>
+      </div>
+      <span class="text-[11px] text-slate-400 font-mono">Cotonou</span>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN CONTENT WRAPPER                                                      -->
+  <!-- ========================================================================= -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+
+    <!-- Top Header contextuel -->
+    <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between flex-shrink-0 z-10">
+      <div class="flex items-center gap-3">
+        <nav class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span class="uppercase tracking-wider text-[10px] text-slate-400">Abonnements</span>
+          <i class="ph ph-caret-right text-[10px] text-slate-300"></i>
+          <span class="font-bold text-slate-800">Supervision des abonnements</span>
+          <span class="hidden lg:inline-flex ml-2 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-mono font-normal">/admin/subscriptions</span>
+        </nav>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200/50">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          API Synced
+        </span>
+      </div>
+
+      <!-- Right Header Actions: Cloche notif + Profil Super-Admin -->
+      <div class="flex items-center gap-4">
+        <button class="relative p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors focus:outline-none" title="Notifications">
+          <i class="ph ph-bell text-xl"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+        </button>
+
+        <div class="h-8 w-px bg-slate-200"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+            MH
+          </div>
+          <div class="hidden sm:block text-left">
+            <div class="text-xs font-bold text-slate-900 leading-tight">Marc Houessou</div>
+            <div class="text-[11px] text-slate-500 font-medium">Super-Administrateur</div>
+          </div>
+          <i class="ph ph-caret-down text-xs text-slate-400"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content Area -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+      <!-- ===================================================================== -->
+      <!-- EN-TÊTE DE PAGE (Page Title & Exporter / Actions)                    -->
+      <!-- ===================================================================== -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+            <i class="ph ph-identification-card text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Abonnements</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-light text-primary border border-primary/20">
+                184 artisans souscrits
+              </span>
+            </div>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Suivez les abonnements des artisans professionnels et leur statut de visibilité sur la plateforme.
+            </p>
+          </div>
+        </div>
+
+        <!-- Boutons d'actions / simulation état d'API -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <div class="inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600">
+            <button class="px-3 py-1.5 rounded-md bg-white text-slate-900 font-semibold shadow-xs">Réel (184)</button>
+            <button class="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-900 transition-colors">Vide</button>
+            <button class="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-900 transition-colors">Erreur</button>
+          </div>
+          <button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all shadow-xs">
+            <i class="ph ph-download-simple text-sm text-slate-500"></i>
+            <span>Exporter CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- STATISTIQUES (KPIs Abonnements réels selon le backend)               -->
+      <!-- ===================================================================== -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        
+        <!-- Total Abonnements -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs hover:border-slate-300 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total abonnements</span>
+            <div class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
+              <i class="ph ph-stack text-sm"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">184</div>
+          <div class="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
+            <span class="text-emerald-600 font-semibold flex items-center gap-0.5">
+              <i class="ph ph-arrow-up-right"></i> +12%
+            </span>
+            <span>depuis le mois passé</span>
+          </div>
+        </div>
+
+        <!-- Abonnements Actifs -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs hover:border-slate-300 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Abonnements actifs</span>
+            <div class="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-primary">
+              <i class="ph ph-check-circle text-sm"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">152</div>
+          <div class="flex items-center gap-1.5 text-xs text-emerald-700 mt-1 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>82.6% du réseau artisan</span>
+          </div>
+        </div>
+
+        <!-- Expirant bientôt (≤ 15 jours) -->
+        <div class="bg-white rounded-xl p-4 border border-amber-200 bg-gradient-to-br from-white to-amber-50/30 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">Expirant bientôt</span>
+            <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i class="ph ph-clock-countdown text-sm"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-amber-900 tracking-tight">14</div>
+          <div class="text-xs text-amber-700 mt-1 font-medium flex items-center gap-1">
+            <i class="ph ph-warning-circle"></i>
+            <span>Renouvellement sous 15 jours</span>
+          </div>
+        </div>
+
+        <!-- Expirés -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs hover:border-slate-300 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Expirés / Échus</span>
+            <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+              <i class="ph ph-hourglass-high text-sm"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">18</div>
+          <div class="text-xs text-slate-500 mt-1">
+            <span>Visibilité réduite en recherche</span>
+          </div>
+        </div>
+
+        <!-- Revenus des Abonnements -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs hover:border-slate-300 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">MRR Abonnements</span>
+            <div class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i class="ph ph-coins text-sm"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">1 420 000 <span class="text-xs font-medium text-slate-400">FCFA</span></div>
+          <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+            <span class="text-emerald-600 font-semibold">+8.4%</span>
+            <span>cotisations mensuelles</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- BANDEAU D'AVERTISSEMENT RELATIONS MÉTIER                              -->
+      <!-- ===================================================================== -->
+      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex items-center justify-between gap-4 flex-wrap">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-primary flex items-center justify-center flex-shrink-0">
+            <i class="ph ph-shield-check text-xl"></i>
+          </div>
+          <div class="text-xs text-slate-600 leading-relaxed">
+            <span class="font-bold text-slate-800">Principe de neutralité ProcheArtisan :</span> L'abonnement concerne exclusivement la relation SaaS entre l'artisan et la plateforme (visibilité, badge certifié, quotas de fiches). Aucun paiement ni commission de prestation client-artisan n'est prélevé.
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="text-xs font-bold text-primary hover:text-primary-hover flex items-center gap-1">
+            <span>Consulter les plans tarifaires</span>
+            <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- BARRE DE RECHERCHE ET FILTRES DYNAMIQUES                              -->
+      <!-- ===================================================================== -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-3.5">
+        
+        <!-- Ligne 1: Recherche principale + Filtres déroulants -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          
+          <!-- Recherche multi-champs -->
+          <div class="lg:col-span-4 relative">
+            <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+            <input type="text" 
+                   placeholder="Rechercher un artisan, un email ou un abonnement..." 
+                   class="w-full pl-10 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+          </div>
+
+          <!-- Filtre Plan -->
+          <div class="lg:col-span-2">
+            <div class="relative">
+              <select class="w-full appearance-none pl-3 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all cursor-pointer">
+                <option value="">Tous les plans</option>
+                <option value="pro">Plan Pro (Annuel)</option>
+                <option value="standard">Plan Standard (Mensuel)</option>
+                <option value="decouverte">Plan Découverte (Essai)</option>
+                <option value="elite">Plan Élite Partenaire</option>
+              </select>
+              <i class="ph ph-caret-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- Filtre Statut -->
+          <div class="lg:col-span-2">
+            <div class="relative">
+              <select class="w-full appearance-none pl-3 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all cursor-pointer">
+                <option value="">Tous les statuts</option>
+                <option value="active">Actif</option>
+                <option value="pending">En attente</option>
+                <option value="expiring">Expire bientôt</option>
+                <option value="expired">Expiré</option>
+                <option value="cancelled">Annulé</option>
+              </select>
+              <i class="ph ph-caret-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- Filtre Échéance / Expiration -->
+          <div class="lg:col-span-2">
+            <div class="relative">
+              <select class="w-full appearance-none pl-3 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all cursor-pointer">
+                <option value="">Date d'expiration</option>
+                <option value="soon">Expire sous 15 jours</option>
+                <option value="month">Expire ce mois</option>
+                <option value="expired">Déjà expiré</option>
+                <option value="all">Toutes dates</option>
+              </select>
+              <i class="ph ph-calendar-blank absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- Bouton Réinitialiser & Tri -->
+          <div class="lg:col-span-2 flex items-center gap-2">
+            <button type="button" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors">
+              <i class="ph ph-arrow-counter-clockwise text-xs"></i>
+              <span>Réinitialiser</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Ligne 2: Chips filtres rapides et compteur de résultats -->
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-slate-400 font-medium text-[11px] uppercase tracking-wider">Filtres rapides :</span>
+            <button class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium hover:bg-emerald-100 transition-colors">
+              Actifs uniquement (152)
+            </button>
+            <button class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium hover:bg-amber-100 transition-colors">
+              ⚠️ Expire sous 15 jours (14)
+            </button>
+            <button class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+              Plan Pro (98)
+            </button>
+            <button class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+              Renouvellement auto désactivé (22)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-slate-500">
+            <span>Trier par :</span>
+            <select class="bg-transparent font-semibold text-slate-700 hover:text-slate-900 border-none focus:outline-none cursor-pointer pr-2">
+              <option>Date d'expiration (plus proche)</option>
+              <option>Date de souscription (récents)</option>
+              <option>Nom de l'artisan (A-Z)</option>
+              <option>Montant de cotisation</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- TABLEAU ADMINISTRATIF DES ABONNEMENTS (Desktop + Responsive Mobile)    -->
+      <!-- ===================================================================== -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        
+        <!-- Table Header contextuel -->
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between flex-wrap gap-4 bg-slate-50/50">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900 tracking-tight">Liste des abonnements artisans</h2>
+            <p class="text-xs text-slate-500 mt-0.5">184 dossiers d'adhésion enregistrés sur le serveur</p>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span>Affichage : <strong class="text-slate-800">1 à 6</strong> sur <strong>184</strong> abonnements</span>
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] text-slate-400">Lignes :</span>
+              <select class="bg-white border border-slate-200 rounded px-2 py-0.5 text-xs text-slate-700 font-semibold focus:outline-none focus:border-primary cursor-pointer">
+                <option>10</option>
+                <option>20</option>
+                <option>50</option>
+                <option>100</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Table view -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <th class="py-3 px-5">Réf. & Artisan</th>
+                <th class="py-3 px-4">Plan souscrit</th>
+                <th class="py-3 px-4">Période de validité</th>
+                <th class="py-3 px-4">Statut</th>
+                <th class="py-3 px-4">Renouvellement</th>
+                <th class="py-3 px-4 text-right">Cotisation</th>
+                <th class="py-3 px-5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-medium">
+
+              <!-- Ligne 1: Actif - Plan Pro Annuel -->
+              <tr class="hover:bg-slate-50/80 transition-colors group">
+                <td class="py-3.5 px-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center font-bold text-slate-700 overflow-hidden shadow-xs">
+                      <span class="text-xs">CM</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a href="#" class="font-bold text-slate-900 hover:text-primary transition-colors text-sm">Codjo Mensah</a>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">IFU Vérifié</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <span>Électricien bâtiment</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="font-mono text-slate-400">SUB-2026-089</span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    <span>Plan Pro Annuel</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Visibilité max + 10 zones</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-slate-800 font-semibold">Du 15 Janv. 2026</div>
+                  <div class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                    <span>Au</span>
+                    <strong class="text-slate-700">14 Janv. 2027</strong>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Actif
+                  </span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-1.5 text-slate-700">
+                    <i class="ph ph-repeat text-emerald-600 text-sm"></i>
+                    <span class="font-semibold">Automatique</span>
+                  </div>
+                  <span class="text-[10px] text-slate-400">MTN MoMo Business</span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-bold text-slate-900">120 000 FCFA</div>
+                  <span class="text-[10px] text-slate-400">facturé / an</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-slate-700 text-xs font-bold transition-all inline-flex items-center gap-1 shadow-xs">
+                      <span>Voir</span>
+                      <i class="ph ph-caret-right text-xs"></i>
+                    </a>
+                    <button class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Actions rapides">
+                      <i class="ph ph-dots-three-vertical text-base"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Ligne 2: Expire bientôt (≤ 15 jours) - Plan Standard -->
+              <tr class="hover:bg-amber-50/40 bg-amber-50/15 transition-colors group">
+                <td class="py-3.5 px-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center font-bold text-slate-700 overflow-hidden shadow-xs">
+                      <span class="text-xs">KB</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a href="#" class="font-bold text-slate-900 hover:text-primary transition-colors text-sm">Koffi Badou</a>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">IFU Vérifié</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <span>Plomberie sanitaire</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="font-mono text-slate-400">SUB-2026-054</span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <span>Plan Standard Mensuel</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Visibilité locale 3 zones</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-slate-800 font-semibold">Du 20 Avr. 2026</div>
+                  <div class="text-[11px] text-amber-700 font-bold flex items-center gap-1 mt-0.5">
+                    <i class="ph ph-clock text-xs"></i>
+                    <span>Expire le 20 Mai 2026 (dans 8j)</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    Expire bientôt
+                  </span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-1.5 text-slate-500">
+                    <i class="ph ph-hand text-slate-400 text-sm"></i>
+                    <span>Manuel</span>
+                  </div>
+                  <span class="text-[10px] text-amber-600 font-medium">Rappel SMS envoyé</span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-bold text-slate-900">12 000 FCFA</div>
+                  <span class="text-[10px] text-slate-400">mensuel</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-all inline-flex items-center gap-1 shadow-xs">
+                      <span>Voir</span>
+                      <i class="ph ph-caret-right text-xs"></i>
+                    </a>
+                    <button class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Actions rapides">
+                      <i class="ph ph-dots-three-vertical text-base"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Ligne 3: Actif - Plan Élite Partenaire -->
+              <tr class="hover:bg-slate-50/80 transition-colors group">
+                <td class="py-3.5 px-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center font-bold text-slate-700 overflow-hidden shadow-xs">
+                      <span class="text-xs">GA</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a href="#" class="font-bold text-slate-900 hover:text-primary transition-colors text-sm">Gildas Agbodjan</a>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">IFU Vérifié</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <span>Frigoriste & Climatisation</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="font-mono text-slate-400">SUB-2026-112</span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>Plan Élite Partenaire</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Badge Recommandé national</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-slate-800 font-semibold">Du 01 Mars 2026</div>
+                  <div class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                    <span>Au</span>
+                    <strong class="text-slate-700">28 Fév. 2027</strong>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Actif
+                  </span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-1.5 text-slate-700">
+                    <i class="ph ph-repeat text-emerald-600 text-sm"></i>
+                    <span class="font-semibold">Automatique</span>
+                  </div>
+                  <span class="text-[10px] text-slate-400">Moov Money Flooz</span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-bold text-slate-900">250 000 FCFA</div>
+                  <span class="text-[10px] text-slate-400">annuel</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-slate-700 text-xs font-bold transition-all inline-flex items-center gap-1 shadow-xs">
+                      <span>Voir</span>
+                      <i class="ph ph-caret-right text-xs"></i>
+                    </a>
+                    <button class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Actions rapides">
+                      <i class="ph ph-dots-three-vertical text-base"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Ligne 4: En attente d'activation -->
+              <tr class="hover:bg-slate-50/80 transition-colors group">
+                <td class="py-3.5 px-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center font-bold text-slate-700 overflow-hidden shadow-xs">
+                      <span class="text-xs">PH</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a href="#" class="font-bold text-slate-900 hover:text-primary transition-colors text-sm">Prosper Hounnou</a>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-100 text-slate-600">En cours audit</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <span>Carreleur & Mosaïste</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="font-mono text-slate-400">SUB-2026-178</span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span>Plan Standard Mensuel</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Souscription en ligne</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-slate-700 font-semibold">12 Mai 2026</div>
+                  <div class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                    <span>En attente validation</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    En attente
+                  </span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="text-slate-500 font-medium">Manuel</span>
+                  <div class="text-[10px] text-slate-400">Preuve virement reçue</div>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-bold text-slate-900">12 000 FCFA</div>
+                  <span class="text-[10px] text-slate-400">en attente validation</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-slate-700 text-xs font-bold transition-all inline-flex items-center gap-1 shadow-xs">
+                      <span>Voir</span>
+                      <i class="ph ph-caret-right text-xs"></i>
+                    </a>
+                    <button class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Actions rapides">
+                      <i class="ph ph-dots-three-vertical text-base"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Ligne 5: Expiré -->
+              <tr class="hover:bg-slate-50/80 transition-colors group bg-slate-50/30">
+                <td class="py-3.5 px-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-200 border border-slate-300 flex-shrink-0 flex items-center justify-center font-bold text-slate-500 overflow-hidden shadow-xs">
+                      <span class="text-xs">HZ</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a href="#" class="font-bold text-slate-700 hover:text-primary transition-colors text-sm">Honoré Zannou</a>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-200 text-slate-600">Profil inactif</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <span>Menuisier bois</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="font-mono text-slate-400">SUB-2025-042</span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-slate-600">Plan Standard Mensuel</div>
+                  <span class="text-[11px] text-slate-400">Échu le 30 Avril 2026</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-slate-500 font-semibold">Du 01 Avr. 2026</div>
+                  <div class="text-[11px] text-rose-600 font-medium flex items-center gap-1 mt-0.5">
+                    <span>Expiré depuis 12 jours</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                    Expiré
+                  </span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="text-slate-400">Non renouvelé</span>
+                  <div class="text-[10px] text-slate-400">2 relances effectuées</div>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-bold text-slate-500">12 000 FCFA</div>
+                  <span class="text-[10px] text-slate-400">non reconduit</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all inline-flex items-center gap-1 shadow-xs">
+                      <span>Voir</span>
+                      <i class="ph ph-caret-right text-xs"></i>
+                    </a>
+                    <button class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Actions rapides">
+                      <i class="ph ph-dots-three-vertical text-base"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Ligne 6: Annulé par l'artisan -->
+              <tr class="hover:bg-slate-50/80 transition-colors group">
+                <td class="py-3.5 px-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex-shrink-0 flex items-center justify-center font-bold text-slate-700 overflow-hidden shadow-xs">
+                      <span class="text-xs">BT</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a href="#" class="font-bold text-slate-700 hover:text-primary transition-colors text-sm">Bio Tamou</a>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/60">Cessation temporaire</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <span>Peintre en bâtiment</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="font-mono text-slate-400">SUB-2025-019</span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-slate-600">Plan Découverte (Essai)</div>
+                  <span class="text-[11px] text-slate-400">Résiliation demandée</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-slate-500 font-semibold">Du 10 Fév. 2026</div>
+                  <div class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                    <span>Clos le 15 Mars 2026</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                    Annulé
+                  </span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="text-rose-600 font-medium">Arrêté</span>
+                  <div class="text-[10px] text-slate-400">Motif : indisponibilité</div>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-bold text-slate-400">0 FCFA</div>
+                  <span class="text-[10px] text-slate-400">période d'essai</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all inline-flex items-center gap-1 shadow-xs">
+                      <span>Voir</span>
+                      <i class="ph ph-caret-right text-xs"></i>
+                    </a>
+                    <button class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Actions rapides">
+                      <i class="ph ph-dots-three-vertical text-base"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- PAGINATION SERVEUR (Contrôles paginés 1 à 6 sur 184)                 -->
+        <!-- =================================================================== -->
+        <div class="px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
+          <div class="text-xs text-slate-600">
+            Affichage de <span class="font-bold text-slate-900">1</span> à <span class="font-bold text-slate-900">6</span> sur <span class="font-bold text-slate-900">184</span> abonnements artisans
+          </div>
+
+          <div class="flex items-center gap-1.5 justify-center">
+            <button class="px-3 py-1.5 text-xs font-semibold text-slate-400 border border-slate-200 rounded-lg bg-white cursor-not-allowed flex items-center gap-1">
+              <i class="ph ph-caret-left"></i>
+              <span>Précédent</span>
+            </button>
+            <button class="px-3 py-1.5 text-xs font-bold text-white bg-primary rounded-lg shadow-xs">
+              1
+            </button>
+            <button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+              2
+            </button>
+            <button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+              3
+            </button>
+            <span class="px-1.5 text-xs text-slate-400">…</span>
+            <button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+              31
+            </button>
+            <button class="px-3 py-1.5 text-xs font-semibold text-slate-700 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 transition-colors flex items-center gap-1">
+              <span>Suivant</span>
+              <i class="ph ph-caret-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VOLET DE CONFORMITÉ & AUDIT SÉCURISÉ LARAVEL SANCTUM                 -->
+      <!-- ===================================================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        
+        <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i class="ph ph-shield-check text-lg"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">Contrôle d'accès RBAC Strict</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+              Vérification continue par middleware Laravel <code class="bg-slate-100 px-1 py-0.5 rounded text-[10px] font-mono text-slate-700">auth:sanctum | role:super-admin</code>. Seules les métriques métier d'adhésion sont exposées.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i class="ph ph-lock-key text-lg"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">Aucune donnée bancaire sensible</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+              Zéro numéro de carte ou code secret stocké. Intégration via webhooks certifiés agrégateurs Mobile Money locaux (MTN Bénin, Moov Africa).
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i class="ph ph-clipboard-text text-lg"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">Journalisation d'audit d'intégrité</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+              Chaque intervention manuelle (annulation, prolongation, changement de plan) est scellée dans la table <code class="bg-slate-100 px-1 py-0.5 rounded text-[10px] font-mono text-slate-700">activity_logs</code> avec horodatage UTC+1.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

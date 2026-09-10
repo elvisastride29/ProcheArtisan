@@ -1,0 +1,57 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="max-w-4xl mx-auto flex flex-col gap-lg">
+    <div>
+      <a class="font-label-sm text-primary" routerLink="/client/search">← Retour à la recherche</a>
+      <h1 class="font-headline-md text-headline-md mt-sm">Nouvelle demande de prestation</h1>
+      <p class="font-body-sm text-on-surface-variant">Mise en relation directe — aucun paiement sur la plateforme.</p>
+    </div>
+    @if (artisan) {
+      <div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm flex items-center justify-between gap-md">
+        <div>
+          <h2 class="font-title text-title font-bold">{{ artisan.display_name }}</h2>
+          <p class="font-body-sm text-on-surface-variant">{{ artisan.category?.name }}</p>
+        </div>
+        <a class="font-label-sm text-primary" [routerLink]="['/client/artisans', artisan.id]">Voir sa fiche</a>
+      </div>
+      <form class="flex flex-col gap-md" [formGroup]="form" (ngSubmit)="submit()">
+        <label class="flex flex-col gap-xxs font-label-sm">Service *
+          <select class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="service_id">
+            <option value="">Choisir un service</option>
+            @for (s of artisan.services; track s.id) {
+              @if (s.is_active) {
+                <option [value]="s.service.id">{{ s.service.name }}</option>
+              }
+            }
+          </select>
+        </label>
+        <label class="flex flex-col gap-xxs font-label-sm">Titre *
+          <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="title" placeholder="Ex. Réparation de fuite" />
+        </label>
+        <label class="flex flex-col gap-xxs font-label-sm">Description *
+          <textarea class="min-h-28 p-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="description"></textarea>
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xxs font-label-sm">Ville *
+            <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="city" />
+          </label>
+          <label class="flex flex-col gap-xxs font-label-sm">Quartier
+            <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="district" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xxs font-label-sm">Date souhaitée
+            <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" type="date" formControlName="preferred_date" />
+          </label>
+          <label class="flex flex-col gap-xxs font-label-sm">Heure
+            <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" type="time" formControlName="preferred_time" />
+          </label>
+        </div>
+        @if (error) { <p class="text-error font-body-sm">{{ error }}</p> }
+        <button class="h-12 rounded-lg bg-primary text-on-primary font-label-md" type="submit" [disabled]="loading">Envoyer ma demande</button>
+      </form>
+    } @else {
+      <p class="font-body-md">{{ error || 'Chargement…' }}</p>
+      <a class="text-primary" routerLink="/client/search">Choisir un artisan</a>
+    }
+  </div>
+</main>

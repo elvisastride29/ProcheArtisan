@@ -1,0 +1,45 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="max-w-7xl w-full mx-auto space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline-md text-headline-md">Mes demandes</h1>
+        <p class="font-body-sm text-on-surface-variant">Suivez l’état de vos demandes de prestation.</p>
+      </div>
+      <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-md" routerLink="/client/search">Trouver un artisan</a>
+    </div>
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <button type="button" class="bg-surface-container-lowest p-5 rounded-xl text-left shadow-sm" (click)="filter = 'pending'">
+        <span class="font-caption text-outline uppercase">En attente</span>
+        <p class="font-headline-sm mt-1">{{ count('pending') }}</p>
+      </button>
+      <button type="button" class="bg-surface-container-lowest p-5 rounded-xl text-left shadow-sm" (click)="filter = 'accepted'">
+        <span class="font-caption text-outline uppercase">Acceptées</span>
+        <p class="font-headline-sm mt-1">{{ count('accepted') }}</p>
+      </button>
+      <button type="button" class="bg-surface-container-lowest p-5 rounded-xl text-left shadow-sm" (click)="filter = 'completed'">
+        <span class="font-caption text-outline uppercase">Terminées</span>
+        <p class="font-headline-sm mt-1">{{ count('completed') }}</p>
+      </button>
+      <button type="button" class="bg-surface-container-lowest p-5 rounded-xl text-left shadow-sm" (click)="filter = ''">
+        <span class="font-caption text-outline uppercase">Toutes</span>
+        <p class="font-headline-sm mt-1">{{ all.length }}</p>
+      </button>
+    </section>
+    <div class="flex flex-col gap-sm">
+      @for (r of requests; track r.id) {
+        <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <h3 class="font-title text-title font-bold">{{ r.title }}</h3>
+            <p class="font-body-sm text-on-surface-variant">{{ r.artisan_profile?.display_name }} · {{ r.created_at | date:'d MMM y' }}</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="px-sm py-xxs rounded-full bg-surface-container font-caption font-bold">{{ statusLabel(r.status) }}</span>
+            <a class="px-md py-xs rounded-lg bg-primary text-on-primary font-label-sm" [routerLink]="['/client/requests', r.id]">Détails</a>
+          </div>
+        </article>
+      } @empty {
+        <p class="font-body-md text-on-surface-variant">Aucune demande.</p>
+      }
+    </div>
+  </div>
+</main>

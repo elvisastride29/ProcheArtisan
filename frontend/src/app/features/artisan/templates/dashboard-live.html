@@ -1,0 +1,77 @@
+<main class="flex-1 p-6 lg:p-8 pb-16 bg-slate-50">
+  <div class="flex flex-col w-full gap-8 max-w-7xl mx-auto">
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Bonjour, {{ firstName() }}</h1>
+        <p class="text-slate-500 mt-1">{{ verificationLabel() }}</p>
+      </div>
+      <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-500 text-white font-semibold text-sm" routerLink="/artisan/requests">Voir les demandes</a>
+    </header>
+    @if (missingProfile) {
+      <section class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+        <h2 class="font-bold text-amber-900">Complétez votre profil professionnel</h2>
+        <p class="text-sm text-amber-800 mt-1">Catégorie, au moins un service et une zone principale sont requis avant validation.</p>
+        <a class="inline-block mt-3 text-sm font-semibold text-brand-700" routerLink="/artisan/profile">Créer mon profil →</a>
+      </section>
+    }
+    @if (profile && !profile.completeness.is_ready_for_validation) {
+      <section class="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm">
+        <p class="font-semibold text-amber-900">Dossier incomplet</p>
+        <ul class="mt-2 list-disc pl-5 text-amber-800">
+          @if (!profile.completeness.has_active_service) { <li>Ajoutez au moins un service actif.</li> }
+          @if (!profile.completeness.has_primary_location) { <li>Définissez une zone d’intervention principale.</li> }
+        </ul>
+      </section>
+    }
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 rounded-xl bg-white shadow-sm border border-slate-100">
+        <span class="text-sm text-slate-500">Demandes en attente</span>
+        <p class="text-2xl font-extrabold text-slate-900 mt-2">{{ count('pending') }}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-white shadow-sm border border-slate-100">
+        <span class="text-sm text-slate-500">Acceptées</span>
+        <p class="text-2xl font-extrabold text-brand-600 mt-2">{{ count('accepted') }}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-white shadow-sm border border-slate-100">
+        <span class="text-sm text-slate-500">Terminées</span>
+        <p class="text-2xl font-extrabold text-slate-900 mt-2">{{ count('completed') }}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-white shadow-sm border border-slate-100">
+        <span class="text-sm text-slate-500">Avis reçus</span>
+        <p class="text-2xl font-extrabold text-slate-900 mt-2">{{ reviewsCount }}</p>
+      </div>
+    </section>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section class="lg:col-span-8 flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">Demandes récentes</h3>
+          <a class="text-sm font-semibold text-brand-600" routerLink="/artisan/requests">Tout voir</a>
+        </div>
+        @for (r of requests.slice(0, 5); track r.id) {
+          <article class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl bg-slate-50 gap-3">
+            <div>
+              <h4 class="font-semibold">{{ r.title }}</h4>
+              <span class="text-xs text-slate-500">{{ r.client_name_snapshot }} · {{ r.created_at | date:'d MMM y' }}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-xs font-bold border">{{ statusLabel(r.status) }}</span>
+              <a class="px-3 py-1.5 rounded-lg bg-brand-500 text-white text-sm font-semibold" [routerLink]="['/artisan/requests', r.id]">Détails</a>
+            </div>
+          </article>
+        } @empty {
+          <p class="text-slate-500">Aucune demande pour le moment.</p>
+        }
+      </section>
+      <section class="lg:col-span-4 flex flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
+        <h3 class="font-bold">Abonnement</h3>
+        @if (subscription) {
+          <p class="text-sm text-slate-600">{{ subscription.plan?.name }} · {{ subscription.status }}</p>
+          <p class="text-xs text-slate-400">Jusqu’au {{ subscription.ends_at | date:'d MMM y' }}</p>
+        } @else {
+          <p class="text-sm text-slate-500">Aucun abonnement actif.</p>
+        }
+        <a class="text-sm font-semibold text-brand-600" routerLink="/artisan/subscription">Gérer l’abonnement</a>
+      </section>
+    </div>
+  </div>
+</main>

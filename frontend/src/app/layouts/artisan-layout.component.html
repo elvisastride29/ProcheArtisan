@@ -1,0 +1,130 @@
+<div class="h-screen font-sans text-slate-800 antialiased bg-slate-50 flex overflow-hidden">
+  @if (menuOpen) {
+    <button type="button" class="fixed inset-0 bg-slate-900/40 z-20 lg:hidden" (click)="menuOpen = false" aria-label="Fermer le menu"></button>
+  }
+  <aside [class]="asideClass()">
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <div class="p-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+        <a class="flex items-center gap-3" routerLink="/artisan/dashboard" (click)="menuOpen = false">
+          <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white shadow-sm shadow-brand-500/20">
+            <span class="material-symbols-outlined text-[22px]">handyman</span>
+          </div>
+          <div>
+            <span class="text-lg font-bold tracking-tight text-slate-900 block leading-tight">ProcheArtisan</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-brand-600 border border-emerald-200">Espace artisan</span>
+          </div>
+        </a>
+      </div>
+      <nav class="p-4 space-y-6 text-sm">
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Activité</div>
+          <div class="space-y-1">
+            <a routerLink="/artisan/dashboard" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">grid_view</span>
+              <span>Tableau de bord</span>
+            </a>
+            <a routerLink="/artisan/profile" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">person</span>
+              <span>Mon profil professionnel</span>
+            </a>
+            <a routerLink="/artisan/services" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">home_repair_service</span>
+              <span>Mes services</span>
+            </a>
+            <a routerLink="/artisan/achievements" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">photo_library</span>
+              <span>Mes réalisations</span>
+            </a>
+            <a routerLink="/artisan/requests" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">assignment</span>Mes demandes</span>
+              @if (pendingRequests > 0) {
+                <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-brand-700">{{ pendingRequests }}</span>
+              }
+            </a>
+            <a routerLink="/artisan/reviews" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">star</span>
+              <span>Mes avis</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Mon activité</div>
+          <div class="space-y-1">
+            <a routerLink="/artisan/locations" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">location_on</span>
+              <span>Zones d'intervention</span>
+            </a>
+            <a routerLink="/artisan/notifications" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">notifications</span>Notifications</span>
+              @if (unread > 0) {
+                <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800">{{ unread }}</span>
+              }
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Abonnement</div>
+          <a routerLink="/artisan/subscription" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">credit_card</span>Mon abonnement</span>
+            @if (subActive) {
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-emerald-50 text-brand-600 border border-emerald-200">Actif</span>
+            }
+          </a>
+        </div>
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Compte</div>
+          <div class="space-y-1">
+            <a routerLink="/artisan/account" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">account_circle</span>
+              <span>Mon compte</span>
+            </a>
+            <a routerLink="/artisan/security" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">shield</span>
+              <span>Sécurité</span>
+            </a>
+            <a routerLink="/artisan/settings" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
+              <span class="material-symbols-outlined text-[20px]">settings</span>
+              <span>Paramètres</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-slate-100 shrink-0 bg-white">
+      <button type="button" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-600 hover:bg-rose-50 font-medium text-sm w-full" (click)="auth.logout()">
+        <span class="material-symbols-outlined text-[20px]">logout</span>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+  <div class="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
+    <header class="h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 z-20">
+      <div class="flex items-center gap-3">
+        <button type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" (click)="menuOpen = !menuOpen" aria-label="Menu principal">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <span class="text-sm font-semibold text-slate-500">Espace artisan</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a class="relative p-2 rounded-full hover:bg-slate-100 text-slate-500" routerLink="/artisan/notifications">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          @if (unread > 0) {
+            <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-white"></span>
+          }
+        </a>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm font-semibold">
+            {{ fullName().charAt(0) }}
+          </div>
+          <div class="hidden md:flex flex-col text-left">
+            <span class="text-sm font-semibold text-slate-900">{{ fullName() }}</span>
+            <span class="text-xs text-slate-400">Compte artisan</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="flex-1 overflow-y-auto">
+      <router-outlet />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-3xl mx-auto flex flex-col gap-md">
+    <h1 class="font-headline-lg">Paramètres globaux</h1>
+    <p class="text-sm text-secondary">Règles de la plateforme. Le rôle des utilisateurs n’est pas géré ici.</p>
+    @for (s of items; track s.key) {
+      <label class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex flex-col gap-xxs">
+        <span class="font-label-md font-bold">{{ s.key }}</span>
+        <span class="font-caption text-secondary">{{ s.description }}</span>
+        @if (s.type === 'boolean') {
+          <input type="checkbox" [(ngModel)]="drafts[s.key]" [ngModelOptions]="{standalone: true}" />
+        } @else {
+          <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="drafts[s.key]" [ngModelOptions]="{standalone: true}" />
+        }
+      </label>
+    }
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    @if (saved) { <p class="text-primary">{{ saved }}</p> }
+    <button type="button" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md self-start" (click)="save()">Enregistrer</button>
+    <a class="text-primary font-label-sm" routerLink="/admin/profile">Mon profil opérateur</a>
+  </div>
+</main>

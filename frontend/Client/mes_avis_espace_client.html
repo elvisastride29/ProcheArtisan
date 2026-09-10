@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mes avis — Espace Client ProcheArtisan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#001d31",
+            "on-secondary": "#ffffff",
+            "on-background": "#0b1c30",
+            "surface-container-high": "#dce9ff",
+            "tertiary-fixed": "#cce5ff",
+            "primary-container": "#008654",
+            "tertiary-container": "#007bb9",
+            "surface-dim": "#cbdbf5",
+            "on-error": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "on-error-container": "#93000a",
+            "background": "#f8f9ff",
+            "primary": "#006a42",
+            "brand-emerald": "#0d8a58",
+            "brand-dark": "#0b7349",
+            "brand-light": "#e8f5ee",
+            "on-primary-fixed": "#002111",
+            "tertiary-fixed-dim": "#93ccff",
+            "on-secondary-fixed-variant": "#3f465c",
+            "secondary": "#565e74",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "surface": "#f8f9ff",
+            "outline-variant": "#bdcabf",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary-container": "#f6fff5",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#5c647a",
+            "on-secondary-fixed": "#131b2e",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary": "#ffffff",
+            "outline": "#6e7a71",
+            "error": "#ba1a1a",
+            "tertiary": "#006194",
+            "on-tertiary-container": "#fdfcff",
+            "primary-fixed": "#8ef8bc",
+            "secondary-container": "#dae2fd",
+            "surface-tint": "#006d43",
+            "inverse-primary": "#71dba1",
+            "surface-bright": "#f8f9ff",
+            "on-primary-fixed-variant": "#005232",
+            "secondary-fixed-dim": "#bec6e0",
+            "primary-fixed-dim": "#71dba1",
+            "on-tertiary-fixed-variant": "#004b73",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#dae2fd",
+            "on-surface-variant": "#3e4941"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="h-screen overflow-hidden bg-[#f8f9ff] text-slate-800 antialiased flex">
+<!-- BACKDROP MOBILE -->
+<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+<!-- 1 & 2. SIDEBAR SANS DÉCALAGE EN BAS -->
+<aside class="fixed inset-y-0 left-0 z-50 w-[260px] h-screen bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:z-30 shrink-0 transition-transform duration-200 ease-in-out shadow-sm" id="app-sidebar">
+<!-- Header Sidebar -->
+<div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-[#0d8a58] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+<span class="material-symbols-outlined text-[22px]">handyman</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base tracking-tight text-slate-900 leading-tight">ProcheArtisan</span>
+<span class="text-[10px] font-bold text-[#0d8a58] uppercase tracking-wider">Espace Client</span>
+</div>
+</div>
+<button aria-label="Fermer le menu" class="lg:hidden p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors" onclick="toggleSidebar(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation scrollable au milieu -->
+<div class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+<!-- Section Menu Principal -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Menu Principal</span>
+<div class="pt-2 space-y-1">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-slate-500">grid_view</span>
+<span>Tableau de bord</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-slate-500">search</span>
+<span>Rechercher un artisan</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-slate-500">assignment</span>
+<span>Mes demandes</span>
+</div>
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#0d8a58] text-white">5</span>
+</a>
+<!-- Page Active : Mes avis -->
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#e8f5ee] text-[#0d8a58] font-semibold text-sm border-l-4 border-[#0d8a58] transition-colors shadow-xs" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-[#0d8a58]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>Mes avis</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#0d8a58]"></span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-slate-500">notifications</span>
+<span>Notifications</span>
+</div>
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-600">3</span>
+</a>
+</div>
+</div>
+<!-- Section Compte -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Compte</span>
+<div class="pt-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500">person</span>
+<span>Mon profil</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500">settings</span>
+<span>Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500">shield</span>
+<span>Sécurité</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Footer Sidebar fixe en bas (Déconnexion sans décalage) -->
+<div class="p-4 border-t border-slate-100 mt-auto shrink-0 bg-white">
+<button class="flex items-center gap-3 text-red-600 font-medium hover:text-red-700 py-2.5 px-3 rounded-lg hover:bg-red-50 w-full transition-colors text-sm text-left" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Déconnexion</span>
+</button>
+</div>
+</aside>
+<!-- 3 & 4. ZONE PRINCIPALE SCROLLABLE FLUIDE -->
+<div class="flex-1 h-screen overflow-y-auto flex flex-col bg-[#f8f9ff]">
+<!-- Sticky Top Header -->
+<header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between shadow-xs">
+<div class="flex items-center gap-4">
+<button aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" onclick="toggleSidebar(true)" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<!-- Fil d'ariane -->
+<nav aria-label="Fil d'ariane" class="flex items-center gap-2 text-sm text-slate-500">
+<a class="hover:text-[#0d8a58] transition-colors" href="#">Accueil</a>
+<span class="material-symbols-outlined text-[16px] text-slate-400">chevron_right</span>
+<span class="text-slate-600">Espace Client</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">chevron_right</span>
+<span class="font-semibold text-slate-900">Mes avis</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Bouton Nouvelle demande -->
+<button class="hidden sm:inline-flex items-center gap-2 bg-[#0d8a58] text-white px-4 py-2 rounded-lg font-medium hover:bg-[#0b7349] transition-colors shadow-sm text-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Nouvelle demande</span>
+</button>
+<!-- Cloche notification -->
+<div class="relative">
+<button aria-label="Voir notifications" class="p-2 rounded-full text-slate-600 hover:bg-slate-100 transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-white font-bold text-[10px] flex items-center justify-center">3</span>
+</div>
+<div class="h-6 w-px bg-slate-200"></div>
+<!-- Profil utilisateur -->
+<div class="flex items-center gap-3">
+<img alt="Marc Houssou" class="w-9 h-9 rounded-full object-cover border border-slate-200 shadow-xs" src="https://lh3.googleusercontent.com/aida/AEtjO1UwaZ1ce7rMhid741z4fMhdd2Mv9v-kHs9sdBa3nGrooEX1JsqMlXS6OsDiBA4-JPmkSCLyqweMf8rTTX5tUMExlxNfx37wp_S5iLavbPP9GKzMoHwdqnyClQLUXbEYKtG7p2PlmHZcs6fYfEZo-lXucMVx6H8iqX4Mm-LsgMm_7TnorAb4oxcT8jzBkP0zGjBabDxq00QcAatIcX3zFEUVAfcDQKWtrBAYdBlbvOkDj9OJWRZptchii44"/>
+<div class="hidden md:flex flex-col leading-tight text-left">
+<span class="font-semibold text-sm text-slate-900">Marc Houssou</span>
+<span class="text-xs text-slate-500">Cotonou, Bénin</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Contenu Principal (Max 7XL) -->
+<main class="p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8 flex-1">
+<!-- En-tête de page -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0d8a58] mb-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Rassurance &amp; Évaluations certifiées</span>
+</div>
+<h1 class="text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">Mes avis</h1>
+<p class="text-sm text-slate-500 mt-1 max-w-2xl">
+            Consultez les avis que vous avez laissés et partagez votre expérience sur vos prestations terminées.
+          </p>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors font-medium text-sm shadow-xs" href="#">
+<span class="material-symbols-outlined text-[18px] text-[#0d8a58]">search</span>
+<span>Trouver un artisan</span>
+</a>
+</div>
+</div>
+<!-- Section KPI Synthétique (3 cartes responsives) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- KPI 1 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between hover:shadow-sm transition-shadow">
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avis publiés</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold text-slate-900">4</span>
+<span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full">Moyenne 4.8 / 5</span>
+</div>
+<p class="text-xs text-slate-500 mt-1.5">Tous validés sur chantiers clôturés</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-emerald-50 text-[#0d8a58] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">reviews</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between hover:shadow-sm transition-shadow">
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400">En attente d'avis</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold text-amber-600" id="pending-kpi-count">1</span>
+<span class="text-xs text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded-full">Action requise</span>
+</div>
+<p class="text-xs text-slate-500 mt-1.5">1 prestation terminée à évaluer</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">pending_actions</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between hover:shadow-sm transition-shadow">
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Impact communauté</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold text-[#0d8a58]">142</span>
+<span class="text-xs text-slate-500 font-medium">clients aidés</span>
+</div>
+<p class="text-xs text-slate-500 mt-1.5">Par vos retours au Bénin</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-emerald-50 text-[#0d8a58] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">diversity_3</span>
+</div>
+</div>
+</div>
+<!-- Section « À évaluer » (Prestation récente terminée sans avis) -->
+<section class="bg-[#e8f5ee]/70 border border-emerald-200/80 rounded-2xl p-5 lg:p-6 space-y-4" id="pending-box">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-200/50 pb-3">
+<div class="flex items-center gap-2 text-[#0d8a58]">
+<span class="material-symbols-outlined text-[22px]">pending_actions</span>
+<h2 class="font-bold text-slate-900 text-base lg:text-lg">Prestation récemment terminée à évaluer</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 self-start sm:self-auto">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0d8a58]"></span>
+            Prestation achevée il y a 2 jours
+          </span>
+</div>
+<!-- Carte d'intervention Roger Dossou -->
+<div class="bg-white rounded-xl p-4 lg:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<img alt="Roger Dossou" class="w-14 h-14 rounded-xl object-cover border border-slate-100 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKSCH8fAJg6nW-DCzW8bJco0IyDW85fPqotUZRKeGjMg3jHxiwDUH7hKIthUSmT9d81Ht1RgVjw_EJDwwOGTXcGlFODcJpVa1ipZX_frLuoeIOQxO9xItqjHM_ZkHf2hv5VadEzqRDKtk9dw5Eqs3CNxG465CoyrDQ-zhXcgTyXbHvitwWXNUMErj0DCwghlEGho2j-muquxGNfDFGteFQYHKxuFS-o1LMU0kQ6bM-xStbi--F-2lI"/>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-slate-900 text-base">Roger Dossou</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#0d8a58] border border-emerald-100">
+<span class="material-symbols-outlined text-[13px]">verified</span> Vérifié
+                </span>
+<span class="text-xs text-slate-500">• Électricien certifié • Cotonou Akpakpa</span>
+</div>
+<p class="text-sm font-semibold text-slate-800">Pose de disjoncteur différentiel &amp; mise aux normes du tableau</p>
+<div class="flex items-center gap-3 text-xs text-slate-500 pt-0.5">
+<span>Réf. #DEM-2026-0839</span>
+<span>•</span>
+<span>Intervention du 8 sept. 2026</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end shrink-0 pt-2 md:pt-0">
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0d8a58] text-white font-medium hover:bg-[#0b7349] transition-all shadow-sm text-sm" onclick="openReviewModal('Roger Dossou', 'Électricien certifié', 'Pose de disjoncteur différentiel &amp; mise aux normes', '#DEM-2026-0839')" type="button">
+<span class="material-symbols-outlined text-[18px]">star_rate</span>
+<span>Laisser un avis maintenant</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section Filtres & Liste « Historique de vos avis » -->
+<div class="space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-lg font-bold text-slate-900">Historique de vos avis</h2>
+<p class="text-xs text-slate-500">Retrouvez les évaluations que vous avez partagées avec la communauté ProcheArtisan</p>
+</div>
+<!-- Filtres boutons et recherche -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<!-- Onglets notes -->
+<div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200 shrink-0">
+<button class="filter-tab-btn active px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all" onclick="filterByStars('all', this)">
+                Tous (4)
+              </button>
+<button class="filter-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all" onclick="filterByStars('5', this)">
+                5 étoiles (3)
+              </button>
+<button class="filter-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all" onclick="filterByStars('4', this)">
+                4 étoiles (1)
+              </button>
+</div>
+<!-- Recherche -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs pl-9 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0d8a58]/20 focus:border-[#0d8a58] transition-all" id="search-input" onkeyup="handleSearch()" placeholder="Artisan, métier, mot-clé..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Liste des 4 avis publiés -->
+<div class="space-y-4" id="reviews-list">
+<!-- Avis 1 : Roger Tossou (Plombier sanitaire) -->
+<article class="review-item bg-white p-5 lg:p-6 rounded-xl border border-slate-200 shadow-xs space-y-4 transition-all hover:border-slate-300" data-search="roger tossou plombier sanitaire cotonou fuite robinetterie evier" data-stars="5">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="flex items-start gap-3.5">
+<img alt="Roger Tossou" class="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTlypJrTaZ2jQgz1xmtmg_aKeYHa8Mz6r6MCObZGlk-mY-3Li3dff2P-X_6qvcsY3nrGwUCaYXA-kFC2fC3VBeuqfC73JySCyujWUcwZSV9DQdZHw2WvYMwoqzPbpAJM6mOSTGKQ8Y2_1rfSCGRV6-Z3atxQ-3ukTmBkVkzY6UpDQnDgz-0uAXpcYpwQac-3YgTjfqRuHg8pICsmOeeB0uxHIywVhlRg3AJdwx_hKLegnfMuA54T7J"/>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-slate-900 text-base">Roger Tossou</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#0d8a58] border border-emerald-100">
+<span class="material-symbols-outlined text-[13px]">verified</span> Vérifié
+                    </span>
+<span class="text-xs text-slate-500">Plombier sanitaire • Cotonou</span>
+</div>
+<p class="text-xs font-semibold text-slate-700 mt-1">Réparation urgente fuite sous évier et robinetterie</p>
+<span class="text-[11px] text-slate-400">Publié le 12 août 2026 • Prestation clôturée</span>
+</div>
+</div>
+<!-- Étoiles & note -->
+<div class="flex sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">5 / 5 — Parfait</span>
+</div>
+</div>
+<!-- Commentaire -->
+<div class="bg-slate-50/80 rounded-lg p-3.5 border border-slate-100">
+<p class="text-sm text-slate-700 leading-relaxed">
+                « Intervention rapide et soignée. Roger s'est déplacé en moins de 45 minutes pour stopper la fuite d'eau sous mon évier. Il a changé les joints défectueux et vérifié la pression générale. Très poli, matériel de rechange déjà disponible avec lui. »
+              </p>
+</div>
+<!-- Actions du bas -->
+<div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
+<div class="flex items-center gap-1.5 text-[#0d8a58] font-medium">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Avis vérifié ProcheArtisan</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-slate-800 transition-colors font-medium inline-flex items-center gap-1" onclick="editReviewPrompt('Roger Tossou')">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span>Modifier l'avis</span>
+</button>
+<button class="text-red-500 hover:text-red-700 transition-colors font-medium inline-flex items-center gap-1" onclick="deleteReviewItem(this)">
+<span class="material-symbols-outlined text-[15px]">delete</span>
+<span>Supprimer</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Avis 2 : Ben Kouassi (Frigoriste / Climatisation) -->
+<article class="review-item bg-white p-5 lg:p-6 rounded-xl border border-slate-200 shadow-xs space-y-4 transition-all hover:border-slate-300" data-search="ben kouassi frigoriste climatisation abomey calavi recharge gaz split" data-stars="5">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="flex items-start gap-3.5">
+<img alt="Ben Kouassi" class="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz_9LblfYkGRu1UOlJcVv4QiwCFSXuC-QBYJPGm43dBRlcOpT2fK40WjbIjmgLg4oNW7ZPgrprDUg0yqJzb2gdK4XM4SWGkaB4is2TmvVERgCHdn0HBybNXaNNjrGIM04EI81H7GnKjl2miAmQAfdZQLEAiJ7drmNxf6TyyZtiepeL1_NU9Js4k32asBOpgSe8BrCrhkYcSkf2Ip128p9Jh1olsyqkYA7tvV8BfhViAcoR1ppl5hxZ"/>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-slate-900 text-base">Ben Kouassi</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#0d8a58] border border-emerald-100">
+<span class="material-symbols-outlined text-[13px]">verified</span> Vérifié
+                    </span>
+<span class="text-xs text-slate-500">Frigoriste / Climatisation • Abomey-Calavi</span>
+</div>
+<p class="text-xs font-semibold text-slate-700 mt-1">Entretien complet split mural &amp; recharge gaz R410A</p>
+<span class="text-[11px] text-slate-400">Publié le 28 juillet 2026 • Prestation clôturée</span>
+</div>
+</div>
+<!-- Étoiles & note -->
+<div class="flex sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">5 / 5 — Excellent</span>
+</div>
+</div>
+<!-- Commentaire -->
+<div class="bg-slate-50/80 rounded-lg p-3.5 border border-slate-100">
+<p class="text-sm text-slate-700 leading-relaxed">
+                « Très pro, diagnostic précis dès son arrivée. Il a détecté la micro-fuite sur le circuit du split, réparé le collet et fait une recharge complète. Les mesures thermiques ont été faites avant son départ. Je ferai appel à lui sans hésiter. »
+              </p>
+</div>
+<!-- Actions du bas -->
+<div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
+<div class="flex items-center gap-1.5 text-[#0d8a58] font-medium">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Avis vérifié ProcheArtisan</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-slate-800 transition-colors font-medium inline-flex items-center gap-1" onclick="editReviewPrompt('Ben Kouassi')">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span>Modifier l'avis</span>
+</button>
+<button class="text-red-500 hover:text-red-700 transition-colors font-medium inline-flex items-center gap-1" onclick="deleteReviewItem(this)">
+<span class="material-symbols-outlined text-[15px]">delete</span>
+<span>Supprimer</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Avis 3 : Didier Agossa (Menuisier) -->
+<article class="review-item bg-white p-5 lg:p-6 rounded-xl border border-slate-200 shadow-xs space-y-4 transition-all hover:border-slate-300" data-search="didier agossa menuisier bois aluminium cotonou meuble tv placard" data-stars="4">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="flex items-start gap-3.5">
+<img alt="Didier Agossa" class="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdaHqtpFN56-SKBBXfE_4iHAEL_O4PJ5CrlCIuvSn1hNMUIY89io2CHgsFp1vZEFFXTagnE7xTteCrS4vel4p8st0Alyt7c2uuoFcZBMZK8SWq24rJRM6ZtS4DqxWI49KgoUJ9nQ8t8pWS-7pEWaB0-8YW2thanXWOFCybVY9bHLjLUGBapY_Vko-CKo7y1BxfWnuOHInGe9oEJBnUyMqxTLXOUoYF40G0AS7fjTgFvm52JiPZ_rYo"/>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-slate-900 text-base">Didier Agossa</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#0d8a58] border border-emerald-100">
+<span class="material-symbols-outlined text-[13px]">verified</span> Vérifié
+                    </span>
+<span class="text-xs text-slate-500">Menuisier • Cotonou</span>
+</div>
+<p class="text-xs font-semibold text-slate-700 mt-1">Fabrication et pose de meuble TV sur mesure &amp; étagères murales</p>
+<span class="text-[11px] text-slate-400">Publié le 15 juin 2026 • Prestation clôturée</span>
+</div>
+</div>
+<!-- Étoiles & note -->
+<div class="flex sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-slate-300">star</span>
+</div>
+<span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">4 / 5 — Très bon</span>
+</div>
+</div>
+<!-- Commentaire -->
+<div class="bg-slate-50/80 rounded-lg p-3.5 border border-slate-100">
+<p class="text-sm text-slate-700 leading-relaxed">
+                « Travail bien fait pour le meuble TV et les finitions bois sont soignées. Juste une journée de décalage sur la date de livraison finale mais Didier m'avait prévenu avec honnêteté. Au final, le rendu s'intègre parfaitement dans mon salon. »
+              </p>
+</div>
+<!-- Actions du bas -->
+<div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
+<div class="flex items-center gap-1.5 text-[#0d8a58] font-medium">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Avis vérifié ProcheArtisan</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-slate-800 transition-colors font-medium inline-flex items-center gap-1" onclick="editReviewPrompt('Didier Agossa')">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span>Modifier l'avis</span>
+</button>
+<button class="text-red-500 hover:text-red-700 transition-colors font-medium inline-flex items-center gap-1" onclick="deleteReviewItem(this)">
+<span class="material-symbols-outlined text-[15px]">delete</span>
+<span>Supprimer</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Avis 4 : Paulin Mensah (Peintre en bâtiment) -->
+<article class="review-item bg-white p-5 lg:p-6 rounded-xl border border-slate-200 shadow-xs space-y-4 transition-all hover:border-slate-300" data-search="paulin mensah peintre en batiment porto novo peinture interieure enduit" data-stars="5">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="flex items-start gap-3.5">
+<img alt="Paulin Mensah" class="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr4yyTueLA1Ks8q4uJ2w474O-3__jDce-EbYCJyd21SlJzNZ5XnrKCZJJEE7mSGFrlVUeyjUdjKmfCmM9zjdxFeJxTgurZZV0eQVKrGa7NTLF7n1Pnqr3BpKdT2_kFrD83OLo3oFStZPBXv0W6VXxN7drKGn8vA_I_KtabFWwivtgsGTWrWvXd10KtnFT5ZTTl4WL-QzNAyiokEZcrgQnL79P_xf8BE86gMbtdzQS_QVY9HUpSldYn"/>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-bold text-slate-900 text-base">Paulin Mensah</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#0d8a58] border border-emerald-100">
+<span class="material-symbols-outlined text-[13px]">verified</span> Vérifié
+                    </span>
+<span class="text-xs text-slate-500">Peintre en bâtiment • Porto-Novo</span>
+</div>
+<p class="text-xs font-semibold text-slate-700 mt-1">Peinture satinée murs intérieurs &amp; reprise des enduits</p>
+<span class="text-[11px] text-slate-400">Publié le 2 mai 2026 • Prestation clôturée</span>
+</div>
+</div>
+<!-- Étoiles & note -->
+<div class="flex sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">5 / 5 — Impeccable</span>
+</div>
+</div>
+<!-- Commentaire -->
+<div class="bg-slate-50/80 rounded-lg p-3.5 border border-slate-100">
+<p class="text-sm text-slate-700 leading-relaxed">
+                « Ponctuel, chantier rendu impeccable. Paulin protège méthodiquement les sols et les plinthes avant de peindre. Lissage très propre sans coulures, et bonne humeur constante. Je le recommande vivement à mes proches. »
+              </p>
+</div>
+<!-- Actions du bas -->
+<div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
+<div class="flex items-center gap-1.5 text-[#0d8a58] font-medium">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Avis vérifié ProcheArtisan</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-slate-800 transition-colors font-medium inline-flex items-center gap-1" onclick="editReviewPrompt('Paulin Mensah')">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span>Modifier l'avis</span>
+</button>
+<button class="text-red-500 hover:text-red-700 transition-colors font-medium inline-flex items-center gap-1" onclick="deleteReviewItem(this)">
+<span class="material-symbols-outlined text-[15px]">delete</span>
+<span>Supprimer</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- État aucun résultat après recherche -->
+<div class="hidden bg-white p-8 rounded-xl border border-slate-200 text-center space-y-2" id="empty-search-state">
+<span class="material-symbols-outlined text-4xl text-slate-300">search_off</span>
+<h3 class="font-bold text-slate-800 text-base">Aucun avis trouvé</h3>
+<p class="text-xs text-slate-500 max-w-sm mx-auto">Aucun avis ne correspond à vos filtres ou mots-clés actuels. Essayez un autre terme de recherche.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- MODAL INTERACTIVE DE NOTATION / FORMULAIRE D'AVIS -->
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs" id="review-modal">
+<div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+<div>
+<h3 class="font-bold text-slate-900 text-lg">Évaluer votre artisan</h3>
+<p class="text-xs text-slate-500">Votre évaluation aide la communauté au Bénin à faire le bon choix.</p>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" onclick="closeReviewModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-6 overflow-y-auto space-y-5">
+<!-- Résumé artisan -->
+<div class="bg-emerald-50/70 border border-emerald-200/70 p-3.5 rounded-xl flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-[#0d8a58] text-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">build</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900 text-sm" id="modal-artisan-name">Roger Dossou</span>
+<span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Artisan Certifié</span>
+</div>
+<p class="text-xs text-slate-600 truncate mt-0.5" id="modal-service-title">Pose de disjoncteur différentiel &amp; mise aux normes</p>
+<p class="text-[11px] text-slate-400" id="modal-service-ref">Réf. #DEM-2026-0839</p>
+</div>
+</div>
+<!-- Étoiles de notation -->
+<div class="space-y-2 text-center sm:text-left">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-700 block">
+            Votre note globale <span class="text-red-500">*</span>
+</label>
+<div class="flex items-center justify-center sm:justify-start gap-1" id="star-picker">
+<button class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" onclick="setModalRating(1)" type="button">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" onclick="setModalRating(2)" type="button">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" onclick="setModalRating(3)" type="button">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" onclick="setModalRating(4)" type="button">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" onclick="setModalRating(5)" type="button">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded inline-block" id="rating-label-display">5 / 5 — Prestation excellente</span>
+</div>
+<!-- Zone de texte commentaire -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-700" for="review-textarea">Votre avis détaillé <span class="text-red-500">*</span></label>
+<span class="text-[11px] text-slate-400" id="char-counter">0 / 400</span>
+</div>
+<textarea class="w-full text-xs text-slate-800 placeholder-slate-400 p-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0d8a58]/20 focus:border-[#0d8a58] transition-all" id="review-textarea" maxlength="400" oninput="updateCharCount(this)" placeholder="Expliquez ce qui s'est bien passé : ponctualité, conformité du devis, propreté du chantier..." rows="4"></textarea>
+</div>
+<!-- Reassurance badge -->
+<div class="p-3 bg-slate-50 rounded-lg flex items-center gap-2 text-xs text-slate-500 border border-slate-100">
+<span class="material-symbols-outlined text-[#0d8a58] text-[18px] shrink-0">verified_user</span>
+<span>Avis rattaché à une intervention vérifiée et signé numériquement.</span>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-3.5 border-t border-slate-100 flex items-center justify-end gap-3 bg-slate-50/50">
+<button class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors" onclick="closeReviewModal()" type="button">
+          Annuler
+        </button>
+<button class="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold bg-[#0d8a58] text-white rounded-lg hover:bg-[#0b7349] transition-colors shadow-sm" onclick="submitModalReview()" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Publier mon avis</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg border border-slate-800 animate-in fade-in slide-in-from-bottom-4 duration-200" id="toast-success">
+<span class="material-symbols-outlined text-emerald-400 text-[22px]">check_circle</span>
+<div>
+<p class="text-xs font-bold text-white">Merci pour votre retour !</p>
+<p class="text-[11px] text-slate-300">Votre avis est désormais en ligne et vérifié.</p>
+</div>
+</div>
+<!-- JAVASCRIPT LOGIC -->
+<script>
+    // GESTION SIDEBAR MOBILE
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // MODAL DE NOTATION
+    let currentRating = 5;
+    const ratingLabels = {
+      1: "1 / 5 — Insatisfaisant",
+      2: "2 / 5 — Passable",
+      3: "3 / 5 — Correct",
+      4: "4 / 5 — Très bien",
+      5: "5 / 5 — Prestation excellente"
+    };
+
+    function openReviewModal(name, trade, service, ref) {
+      document.getElementById('modal-artisan-name').textContent = name;
+      document.getElementById('modal-service-title').textContent = service;
+      document.getElementById('modal-service-ref').textContent = 'Réf. ' + ref;
+      setModalRating(5);
+      document.getElementById('review-textarea').value = '';
+      document.getElementById('char-counter').textContent = '0 / 400';
+      document.getElementById('review-modal').classList.remove('hidden');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('review-modal').classList.add('hidden');
+    }
+
+    function setModalRating(val) {
+      currentRating = val;
+      const buttons = document.querySelectorAll('#star-picker .star-btn');
+      buttons.forEach((btn, idx) => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (idx < val) {
+          btn.classList.add('text-amber-400');
+          btn.classList.remove('text-slate-300');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.classList.remove('text-amber-400');
+          btn.classList.add('text-slate-300');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+      document.getElementById('rating-label-display').textContent = ratingLabels[val] || (val + " / 5");
+    }
+
+    function updateCharCount(el) {
+      document.getElementById('char-counter').textContent = `${el.value.length} / 400`;
+    }
+
+    function submitModalReview() {
+      closeReviewModal();
+      // Retirer la carte "À évaluer" pour dynamiser
+      const pendingBox = document.getElementById('pending-box');
+      if (pendingBox) {
+        pendingBox.style.display = 'none';
+      }
+      const kpiCount = document.getElementById('pending-kpi-count');
+      if (kpiCount) kpiCount.textContent = '0';
+
+      // Afficher toast
+      const toast = document.getElementById('toast-success');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    // ACTIONS ÉDITION / SUPPRESSION
+    function editReviewPrompt(artisanName) {
+      openReviewModal(artisanName, 'Artisan Partenaire', 'Intervention évaluée', '#DEM-2026');
+    }
+
+    function deleteReviewItem(btn) {
+      if (confirm("Êtes-vous sûr de vouloir supprimer cet avis vérifié ?")) {
+        const article = btn.closest('article');
+        if (article) {
+          article.remove();
+        }
+      }
+    }
+
+    // FILTRES PAR ÉTOILE & RECHERCHE
+    let activeStarFilter = 'all';
+
+    function filterByStars(star, el) {
+      activeStarFilter = star;
+      document.querySelectorAll('.filter-tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-white', 'text-slate-900', 'shadow-xs', 'font-semibold');
+        btn.classList.add('text-slate-600', 'font-medium');
+      });
+      el.classList.add('active', 'bg-white', 'text-slate-900', 'shadow-xs', 'font-semibold');
+      el.classList.remove('text-slate-600', 'font-medium');
+      applyCombinedFilter();
+    }
+
+    function handleSearch() {
+      applyCombinedFilter();
+    }
+
+    function applyCombinedFilter() {
+      const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+      const items = document.querySelectorAll('#reviews-list .review-item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const itemStars = item.getAttribute('data-stars');
+        const itemSearch = item.getAttribute('data-search') || '';
+        const itemText = item.innerText.toLowerCase();
+
+        const matchesStars = (activeStarFilter === 'all') || (itemStars === activeStarFilter);
+        const matchesSearch = (searchVal === '') || itemSearch.includes(searchVal) || itemText.includes(searchVal);
+
+        if (matchesStars && matchesSearch) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      const emptyState = document.getElementById('empty-search-state');
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

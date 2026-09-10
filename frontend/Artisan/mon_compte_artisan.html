@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#f8f9ff]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Mon compte — Espace Artisan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#0d8a58',
+              hover: '#0a7047',
+              light: '#e6f7f0',
+              border: '#b4e5d1'
+            },
+            dark: {
+              DEFAULT: '#0f172a',
+              muted: '#475569',
+              subtle: '#64748b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden text-slate-800 bg-[#f8f9ff]">
+
+  <!-- SIDEBAR FIXE IDENTIQUE AUX PAGES DE L'ESPACE ARTISAN -->
+  <aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col shrink-0 z-30 h-full">
+    <!-- Header Sidebar (Logo seul épuré conforme aux retours précédents) -->
+    <div class="h-20 flex items-center px-6 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-slate-900">ProcheArtisan</span>
+      </div>
+    </div>
+
+    <!-- Navigation List avec Scroll autonome si nécessaire -->
+    <div class="flex-1 overflow-y-auto py-6 px-4 space-y-7 text-sm">
+      
+      <!-- Section ACTIVITÉ -->
+      <div>
+        <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Activité</p>
+        <nav class="space-y-1">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <span>Mon profil professionnel</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            <span>Mes services</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span>Mes réalisations</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <span>Mes demandes</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-primary/10 text-primary">3</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+            <span>Mes avis</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section MON ACTIVITÉ -->
+      <div>
+        <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Mon activité</p>
+        <nav class="space-y-1">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <span>Zones d'intervention</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+              <span>Notifications</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-600">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section ABONNEMENT -->
+      <div>
+        <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Abonnement</p>
+        <nav class="space-y-1">
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+              <span>Mon abonnement</span>
+            </div>
+            <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Actif</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section COMPTE (Actif ici sur "Mon compte") -->
+      <div>
+        <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Compte</p>
+        <nav class="space-y-1">
+          <!-- Mon compte : ACTIVE ITEM -->
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white font-semibold shadow-sm shadow-primary/20">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>Mon compte</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <span>Sécurité</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <span>Paramètres</span>
+          </a>
+        </nav>
+      </div>
+
+    </div>
+
+    <!-- Pied de Sidebar : Déconnexion -->
+    <div class="p-4 border-t border-slate-100">
+      <button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors font-medium text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENEUR PRINCIPAL (HEADER + MAIN CONTENT SCROLLABLE) -->
+  <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+    <!-- HEADER SUPÉRIEUR ALIGNÉ AVEC LES AUTRES PAGES -->
+    <header class="h-20 bg-white border-b border-slate-200/80 px-8 flex items-center justify-between shrink-0 z-20">
+      <div class="flex items-center gap-4">
+        <!-- Menu mobile hamburger (visible sur petits écrans) -->
+        <button class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <h1 class="text-xl font-bold text-slate-900">Mon compte</h1>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+          Profil vérifié
+        </span>
+      </div>
+
+      <!-- Éléments droits du header : notifications & profil artisan -->
+      <div class="flex items-center gap-5">
+        <!-- Cloche de notifications synchronisée -->
+        <a href="#" class="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+          <span class="absolute top-1 right-1 w-4 h-4 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center">3</span>
+        </a>
+
+        <!-- Profil connecté (Artisan Jean K. Dossou) -->
+        <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+          <img src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ" alt="Jean K. Dossou" class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-500/20">
+          <div class="hidden sm:block text-left">
+            <p class="text-sm font-bold text-slate-900 leading-tight">Jean K. Dossou</p>
+            <p class="text-xs text-slate-500 font-medium">Plomberie & Sanitaire</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ZONE PRINCIPALE DE CONTENU DÉFILABLE EN CONTINU -->
+    <main class="flex-1 overflow-y-auto px-6 sm:px-10 py-8 space-y-8 bg-[#f8f9ff]">
+
+      <!-- FIL D'ARIANE & EN-TÊTE DE PAGE -->
+      <div>
+        <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-2">
+          <span class="hover:text-slate-800 transition-colors">Espace Artisan</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          <span class="text-slate-900 font-semibold">Mon compte</span>
+        </nav>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mon compte</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Gérez les informations liées à votre compte utilisateur et vos coordonnées de contact.</p>
+          </div>
+
+          <!-- Notification discrète d'état de sauvegarde simulée -->
+          <div id="save-toast" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium shadow-sm">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Vos informations ont été mises à jour.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANDEAU RAPPEL MÉTIER / DIFFÉRENCIATION DES ESPACES -->
+      <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 flex items-start gap-3.5">
+        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <div class="text-xs text-blue-900 leading-relaxed">
+          <span class="font-bold text-blue-950">Séparation de vos espaces de gestion :</span> Cette page est dédiée exclusivement à votre compte personnel et vos accès. Pour mettre à jour votre bio commerciale, vos compétences et zones d'intervention destinées aux clients, rendez-vous dans <a href="#" class="font-semibold underline hover:text-blue-800">Mon profil professionnel</a>. Pour vos mots de passe, accédez à <a href="#" class="font-semibold underline hover:text-blue-800">Sécurité</a>.
+        </div>
+      </div>
+
+      <!-- 1. CARTE IDENTITÉ DU COMPTE (ArtisanIdentityCardComponent) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left w-full sm:w-auto">
+            <!-- Photo Avatar avec options d'upload -->
+            <div class="relative group shrink-0">
+              <img id="avatar-preview" src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ" alt="Jean K. Dossou" class="w-24 h-24 rounded-2xl object-cover ring-4 ring-slate-100 border border-slate-200 shadow-sm">
+              <label for="avatar-upload" class="absolute -bottom-2 -right-2 w-8 h-8 bg-white text-slate-700 rounded-xl border border-slate-200 shadow-md flex items-center justify-center hover:bg-slate-50 cursor-pointer transition-all hover:scale-105" title="Modifier la photo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </label>
+              <input type="file" id="avatar-upload" class="hidden" accept="image/png, image/jpeg, image/webp" onchange="previewAvatar(event)">
+            </div>
+
+            <!-- Nom, Rôle, Statuts -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                <h3 class="text-xl font-bold text-slate-900">Jean K. Dossou</h3>
+                <!-- Badge Rôle -->
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                  Rôle : Artisan
+                </span>
+                <!-- Badge Statut Réel issu de Laravel -->
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Compte Actif
+                </span>
+              </div>
+              <p class="text-sm text-slate-500 font-medium">jean.dossou@procheartisan.bj • +229 97 00 12 34</p>
+              <p class="text-xs text-slate-400">Photo synchronisée avec votre profil public artisan.</p>
+            </div>
+          </div>
+
+          <!-- Actions Photo -->
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+            <label for="avatar-upload" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+              <span>Changer la photo</span>
+            </label>
+            <button onclick="deletePhoto()" class="px-3 py-2 text-xs font-semibold rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors" title="Supprimer la photo">
+              Supprimer
+            </button>
+          </div>
+        </div>
+
+        <!-- Coordonnées rapides & Vérification immédiate -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
+          <!-- Vérification Email -->
+          <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/60 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-medium">Adresse e-mail du compte</p>
+                <p class="text-sm font-semibold text-slate-800">jean.dossou@procheartisan.bj</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              Vérifiée
+            </span>
+          </div>
+
+          <!-- Vérification Téléphone -->
+          <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/60 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-medium">Numéro de téléphone mobile</p>
+                <p class="text-sm font-semibold text-slate-800">+229 97 00 12 34</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              Vérifié
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRILLE CENTRALE : FORMULAIRE INFORMATIONS PERSONNELLES & INFOS COMPTE -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- 2. FORMULAIRE INFORMATIONS PERSONNELLES (Col 1-2) -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Informations personnelles</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Ces informations servent à identifier votre compte utilisateur et à vous contacter pour le suivi de votre abonnement et de vos demandes.</p>
+          </div>
+
+          <form id="account-form" onsubmit="saveAccountInfo(event)" class="space-y-5">
+            <!-- Ligne 1 : Prénom et Nom -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="firstname" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Prénom <span class="text-red-500">*</span></label>
+                <input type="text" id="firstname" value="Jean" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm font-medium text-slate-900 transition-all outline-none">
+              </div>
+              <div class="space-y-1.5">
+                <label for="lastname" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Nom <span class="text-red-500">*</span></label>
+                <input type="text" id="lastname" value="Dossou" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm font-medium text-slate-900 transition-all outline-none">
+              </div>
+            </div>
+
+            <!-- Ligne 2 : Email -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Adresse e-mail <span class="text-red-500">*</span></label>
+                <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                  Email vérifié
+                </span>
+              </div>
+              <input type="email" id="email" value="jean.dossou@procheartisan.bj" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm font-medium text-slate-900 transition-all outline-none">
+              <p class="text-[11px] text-slate-400">Votre adresse e-mail principale de connexion sécurisée Laravel Sanctum.</p>
+            </div>
+
+            <!-- Ligne 3 : Téléphone avec Indicatif Bénin +229 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Téléphone mobile <span class="text-red-500">*</span></label>
+                <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                  Numéro vérifié
+                </span>
+              </div>
+              <div class="flex items-center rounded-xl border border-slate-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all overflow-hidden">
+                <span class="px-3.5 py-2.5 bg-slate-50 border-r border-slate-200 text-xs font-bold text-slate-600 select-none flex items-center gap-1.5">
+                  <span class="text-base">🇧🇯</span> +229
+                </span>
+                <input type="tel" id="phone" value="97 00 12 34" required class="w-full px-4 py-2.5 text-sm font-medium text-slate-900 outline-none">
+              </div>
+              <p class="text-[11px] text-slate-400">Utilisé pour les alertes SMS et la vérification OTP de votre compte au Bénin.</p>
+            </div>
+
+            <!-- Pied de formulaire avec bouton d'enregistrement -->
+            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p class="text-xs text-slate-400 order-2 sm:order-1">Tous les champs marqués d'une astérisque (*) sont obligatoires.</p>
+              <button type="submit" id="save-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-primary text-white hover:bg-primary-hover font-semibold text-sm shadow-sm shadow-primary/25 transition-all flex items-center justify-center gap-2 order-1 sm:order-2">
+                <svg id="save-spinner" class="hidden animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Enregistrer les modifications</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4. INFORMATIONS DU COMPTE (Informations en lecture seule de l'API Laravel) (Col 3) -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 space-y-5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Informations du compte</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Données techniques fournies par l'API REST.</p>
+            </div>
+
+            <div class="space-y-3.5 text-xs">
+              <!-- Type de compte -->
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500 font-medium">Type de compte</span>
+                <span class="font-bold text-slate-800">Artisan professionnel</span>
+              </div>
+
+              <!-- Date de création -->
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500 font-medium">Membre depuis</span>
+                <span class="font-semibold text-slate-800">15 Juillet 2024</span>
+              </div>
+
+              <!-- Statut -->
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500 font-medium">Statut du compte</span>
+                <span class="inline-flex items-center gap-1 font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Actif
+                </span>
+              </div>
+
+              <!-- Dernière connexion (Laravel Sanctum) -->
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <span class="text-slate-500 font-medium">Dernière connexion</span>
+                <span class="font-medium text-slate-700">Aujourd'hui à 09:42</span>
+              </div>
+
+              <!-- Identifiant UUID interne -->
+              <div class="flex items-center justify-between py-2">
+                <span class="text-slate-500 font-medium">Identifiant unique</span>
+                <span class="font-mono text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">#ART-84920</span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500 leading-relaxed">
+              <span class="font-semibold text-slate-700">Information :</span> Ces métadonnées sont générées et validées par le serveur de sécurité Laravel. Elles ne sont pas modifiables manuellement.
+            </div>
+          </div>
+
+          <!-- CARTE SESSIONS & CONNEXIONS RAPIDES -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 space-y-4">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Session active</h4>
+            <div class="flex items-start gap-3 text-xs">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="18" height="12" x="3" y="4" rx="2"></rect><line x1="2" x2="22" y1="20" y2="20"></line></svg>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">Chrome sur macOS • Cotonou, BJ</p>
+                <p class="text-slate-500 mt-0.5">Session actuelle • IP : 197.234.218.xx</p>
+                <a href="#" class="text-primary font-semibold hover:underline mt-1 inline-block">Gérer dans Sécurité →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 5. LIENS VERS LES AUTRES PARAMÈTRES (Gérer votre compte) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-5">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Gérer votre compte</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Accédez directement aux sections spécialisées de votre espace artisan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Carte Sécurité -->
+          <a href="#" class="group p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50/70 transition-all flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-primary/10 group-hover:text-primary flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">Sécurité</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Modifiez votre mot de passe et gérez vos sessions actives.</p>
+            </div>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>Configurer</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+          </a>
+
+          <!-- Carte Paramètres -->
+          <a href="#" class="group p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50/70 transition-all flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-primary/10 group-hover:text-primary flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">Paramètres</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Gérez vos préférences de notifications, alertes et langue.</p>
+            </div>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>Gérer</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+          </a>
+
+          <!-- Carte Mon profil professionnel -->
+          <a href="#" class="group p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50/70 transition-all flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-primary/10 group-hover:text-primary flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">Mon profil pro</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Gérez les descriptions, métiers et informations visibles par les clients.</p>
+            </div>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>Consulter</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+          </a>
+
+          <!-- Carte Mon abonnement -->
+          <a href="#" class="group p-4 rounded-xl border border-slate-200 hover:border-primary/50 hover:bg-slate-50/70 transition-all flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-primary/10 group-hover:text-primary flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">Mon abonnement</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">Plan Pro (5 000 FCFA/mois), factures et justificatifs comptables.</p>
+            </div>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>Voir le plan</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 & 7. ACTIONS DU COMPTE : DÉCONNEXION ET ZONE DE DANGER (SUPPRESSION) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 6. DÉCONNEXION DE L'APPAREIL -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-slate-900 font-bold">
+              <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+              <h4>Déconnexion de l'appareil</h4>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Vous pouvez vous déconnecter de votre compte sur cet appareil. Votre session sera fermée côté serveur via Laravel Sanctum.
+            </p>
+          </div>
+          <div>
+            <button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-xs transition-colors">
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. ZONE DE DANGER : SUPPRESSION DU COMPTE -->
+        <div class="bg-red-50/50 rounded-2xl border border-red-200/80 shadow-sm p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-red-700 font-bold">
+              <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              <h4>Zone de danger : Supprimer mon compte</h4>
+            </div>
+            <p class="text-xs text-red-700/80 leading-relaxed">
+              La suppression de votre compte est une action définitive. Vos données professionnelles seront révoquées conformément aux obligations légales de ProcheArtisan.
+            </p>
+          </div>
+          <div>
+            <button onclick="document.getElementById('delete-modal').classList.remove('hidden')" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs shadow-sm shadow-red-600/20 transition-colors">
+              Supprimer mon compte
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SPÉCIFICATIONS TECHNIQUES API LARAVEL SANCTUM (Volet pliable replié) -->
+      <div class="border border-slate-200 bg-white rounded-2xl p-5">
+        <details class="group">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-slate-700 uppercase tracking-wide">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+              <span>Spécifications de Sécurité API & Backend Laravel Sanctum (Route /artisan/account)</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7 7"></path></svg>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600 space-y-3 font-mono">
+            <p><strong class="font-sans text-slate-800">Contrôleur API :</strong> <span class="bg-slate-100 px-1.5 py-0.5 rounded">App\Http\Controllers\Api\AccountController</span></p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2 rounded bg-slate-50 border border-slate-200">
+                <span class="text-emerald-700 font-bold">GET</span> /api/me → Lecture des coordonnées et profil utilisateur
+              </div>
+              <div class="p-2 rounded bg-slate-50 border border-slate-200">
+                <span class="text-blue-700 font-bold">PUT</span> /api/me → Mise à jour nom, prénom, email, téléphone
+              </div>
+              <div class="p-2 rounded bg-slate-50 border border-slate-200">
+                <span class="text-purple-700 font-bold">POST</span> /api/me/photo → Upload multipart (source unique)
+              </div>
+              <div class="p-2 rounded bg-slate-50 border border-slate-200">
+                <span class="text-amber-700 font-bold">POST</span> /api/logout → Révocation du token Sanctum actuel
+              </div>
+              <div class="p-2 rounded bg-red-50 border border-red-200">
+                <span class="text-red-700 font-bold">DELETE</span> /api/me → Clôture définitive du compte artisan
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MODALE 1 : CONFIRMATION DÉCONNEXION ================= -->
+  <div id="logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Se déconnecter ?</h3>
+          <p class="text-xs text-slate-500">Confirmation de fermeture de session</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Vous devrez vous reconnecter avec vos identifiants pour accéder à votre espace artisan ProcheArtisan sur cet appareil.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="document.getElementById('logout-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+          Annuler
+        </button>
+        <button onclick="simulateLogout()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm">
+          Se déconnecter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODALE 2 : CONFIRMATION SUPPRESSION DU COMPTE ================= -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Supprimer définitivement votre compte ?</h3>
+          <p class="text-xs text-red-600 font-semibold">Action irréversible</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Cette action entraînera la désactivation complète de votre compte artisan, la résiliation de votre abonnement actif et le retrait de votre fiche professionnelle des résultats de recherche.
+      </p>
+      <div class="p-3 bg-red-50 rounded-xl border border-red-200 text-xs text-red-800">
+        Veuillez taper <strong>SUPPRIMER</strong> pour confirmer l'action côté serveur.
+        <input type="text" id="confirm-input" placeholder="SUPPRIMER" class="mt-2 w-full px-3 py-1.5 rounded-lg border border-red-300 text-xs outline-none bg-white font-mono">
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="document.getElementById('delete-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+          Annuler
+        </button>
+        <button onclick="simulateDeleteAccount()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 text-white hover:bg-red-700 transition-colors shadow-sm">
+          Confirmer la suppression
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC POUR INTERACTIVITÉ & RETOURS VISUELS -->
+  <script>
+    function previewAvatar(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('avatar-preview').src = e.target.result;
+          showToast('Photo de profil mise à jour.');
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function deletePhoto() {
+      if (confirm('Voulez-vous supprimer votre photo de profil ?')) {
+        document.getElementById('avatar-preview').src = 'https://ui-avatars.com/api/?name=Jean+Dossou&background=0d8a58&color=fff&size=128';
+        showToast('Photo de profil supprimée.');
+      }
+    }
+
+    function saveAccountInfo(event) {
+      event.preventDefault();
+      const btn = document.getElementById('save-btn');
+      const spinner = document.getElementById('save-spinner');
+      
+      // Simulation appel API PUT /api/me
+      spinner.classList.remove('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-80');
+
+      setTimeout(() => {
+        spinner.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-80');
+        showToast('Vos informations ont été mises à jour.');
+      }, 700);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('save-toast');
+      toast.querySelector('span').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 4000);
+    }
+
+    function simulateLogout() {
+      document.getElementById('logout-modal').classList.add('hidden');
+      showToast('Déconnexion en cours via Sanctum...');
+    }
+
+    function simulateDeleteAccount() {
+      const val = document.getElementById('confirm-input').value;
+      if (val === 'SUPPRIMER') {
+        document.getElementById('delete-modal').classList.add('hidden');
+        alert('Compte clôturé avec succès. Redirection vers la page d\'accueil.');
+      } else {
+        alert('Veuillez saisir exactement le mot SUPPRIMER.');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-3xl mx-auto flex flex-col gap-md">
+    <h1 class="font-headline-lg">Plans d’abonnement</h1>
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    <form class="bg-surface-container-lowest p-md rounded-xl shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-sm" (ngSubmit)="add()">
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="name" name="name" placeholder="Nom" />
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="slug" name="slug" placeholder="slug" />
+      <input type="number" class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="price_amount" name="price" placeholder="Prix" />
+      <input class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="currency" name="cur" />
+      <input type="number" class="h-11 px-md rounded-lg bg-surface-container-low" [(ngModel)]="duration_days" name="days" />
+      <input class="h-11 px-md rounded-lg bg-surface-container-low sm:col-span-2" [(ngModel)]="description" name="desc" placeholder="Description" />
+      <button type="submit" class="h-11 px-lg rounded-lg bg-primary text-on-primary font-label-md sm:col-span-2 self-start">Créer</button>
+    </form>
+    @for (p of items; track p.id) {
+      <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex justify-between items-center">
+        <div>
+          <h2 class="font-title font-bold">{{ p.name }}</h2>
+          <p class="text-sm text-secondary">{{ p.price_amount }} {{ p.currency }} / {{ p.duration_days }} j · {{ p.is_active ? 'En vente' : 'Retiré' }}</p>
+        </div>
+        @if (p.is_active) {
+          <button type="button" class="font-label-sm text-error font-bold" (click)="deactivate(p)">Retirer</button>
+        }
+      </article>
+    }
+  </div>
+</main>

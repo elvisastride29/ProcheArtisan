@@ -1,0 +1,26 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  @if (artisan) {
+    <article class="max-w-4xl mx-auto bg-surface-container-lowest rounded-2xl p-xl shadow-sm flex flex-col gap-lg">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg">{{ artisan.display_name }}</h1>
+          <p class="font-title text-secondary">{{ artisan.category?.name }}</p>
+          <p class="font-body-sm text-on-surface-variant mt-xs">{{ artisan.primary_location?.city }} {{ artisan.primary_location?.district }}</p>
+          <p class="font-label-md mt-xs">★ {{ artisan.rating_average }} · {{ artisan.reviews_count }} avis</p>
+        </div>
+        <button type="button" class="h-11 px-xl rounded-lg bg-primary text-on-primary font-label-md" (click)="ask()">Demander une prestation</button>
+      </div>
+      @if (artisan.description) {
+        <p class="font-body-md text-on-surface-variant">{{ artisan.description }}</p>
+      }
+      @if (artisan.can_contact && artisan.contact_phone) {
+        <a class="font-label-md text-primary" [href]="'tel:' + artisan.contact_phone">Contacter : {{ artisan.contact_phone }}</a>
+      }
+      <a class="font-label-sm text-outline" routerLink="/client/search">Retour à la recherche</a>
+    </article>
+  } @else if (error) {
+    <p class="p-xl text-error">{{ error }}</p>
+  } @else {
+    <p class="p-xl">Chargement du profil…</p>
+  }
+</main>

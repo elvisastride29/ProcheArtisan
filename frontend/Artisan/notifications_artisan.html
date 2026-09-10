@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Espace Artisan | ProcheArtisan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0d8a58',
+              hover: '#0a6c45',
+              subtle: '#e6f4ed',
+              dark: '#06422b',
+            },
+            surface: {
+              DEFAULT: '#f8f9ff',
+              dim: '#cbdbf5',
+              card: '#ffffff',
+            },
+            navy: {
+              DEFAULT: '#0f172a',
+              muted: '#334155',
+              light: '#64748b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8f9ff;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden text-slate-800 antialiased bg-[#f8f9ff]">
+
+  <!-- SIDEBAR FIXE -->
+  <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 h-full z-20">
+    <div>
+      <!-- Logo brand mark unique sans redondance textuelle -->
+      <div class="h-16 flex items-center px-6 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-700 flex items-center justify-center text-white font-bold shadow-sm">
+            <i class="fa-solid fa-screwdriver-wrench text-base"></i>
+          </div>
+          <span class="font-bold text-slate-900 tracking-tight text-lg">ProcheArtisan</span>
+        </div>
+      </div>
+
+      <!-- Navigation links -->
+      <div class="px-4 py-4 space-y-6 overflow-y-auto">
+        <!-- Section ACTIVITÉ -->
+        <div>
+          <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Activité</p>
+          <nav class="space-y-1">
+            <a href="/artisan/dashboard" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-regular fa-chart-bar text-slate-400 w-4 text-center"></i>
+              <span>Tableau de bord</span>
+            </a>
+            <a href="/artisan/profile" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-regular fa-id-badge text-slate-400 w-4 text-center"></i>
+              <span>Mon profil professionnel</span>
+            </a>
+            <a href="/artisan/services" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-solid fa-list-check text-slate-400 w-4 text-center"></i>
+              <span>Mes services</span>
+            </a>
+            <a href="/artisan/achievements" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-regular fa-images text-slate-400 w-4 text-center"></i>
+              <span>Mes réalisations</span>
+            </a>
+            <a href="/artisan/requests" class="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-envelope text-slate-400 w-4 text-center"></i>
+                <span>Mes demandes</span>
+              </div>
+              <span class="bg-emerald-700 text-white text-xs font-semibold px-2 py-0.5 rounded-full">3</span>
+            </a>
+            <a href="/artisan/reviews" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-regular fa-star text-slate-400 w-4 text-center"></i>
+              <span>Mes avis</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Section MON ACTIVITÉ -->
+        <div>
+          <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Mon activité</p>
+          <nav class="space-y-1">
+            <a href="/artisan/locations" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-solid fa-map-location-dot text-slate-400 w-4 text-center"></i>
+              <span>Zones d'intervention</span>
+            </a>
+            <!-- LIEN NOTIFICATIONS ACTIF -->
+            <a href="/artisan/notifications" class="flex items-center justify-between px-3 py-2 text-sm font-semibold text-white bg-emerald-700 rounded-lg shadow-sm">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-bell w-4 text-center"></i>
+                <span>Notifications</span>
+              </div>
+              <span class="bg-white text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full" id="sidebar-unread-badge">3</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Section ABONNEMENT -->
+        <div>
+          <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Abonnement</p>
+          <nav class="space-y-1">
+            <a href="/artisan/subscription" class="flex items-center justify-between px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-credit-card text-slate-400 w-4 text-center"></i>
+                <span>Mon abonnement</span>
+              </div>
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2 py-0.5 rounded-full">Actif</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Section COMPTE -->
+        <div>
+          <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Compte</p>
+          <nav class="space-y-1">
+            <a href="/artisan/account" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-regular fa-user text-slate-400 w-4 text-center"></i>
+              <span>Mon compte</span>
+            </a>
+            <a href="/artisan/security" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-solid fa-shield-halved text-slate-400 w-4 text-center"></i>
+              <span>Sécurité</span>
+            </a>
+            <a href="/artisan/settings" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+              <i class="fa-solid fa-gear text-slate-400 w-4 text-center"></i>
+              <span>Paramètres</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Déconnexion en bas du sidebar -->
+    <div class="p-4 border-t border-slate-100">
+      <a href="/logout" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-red-600 rounded-lg hover:bg-red-50 transition-colors">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL AVEC HEADER FIXE ET SCROLL VERTICAL AUTONOME -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    
+    <!-- HEADER SUPERIEUR FIXE -->
+    <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shrink-0 z-10">
+      <div class="flex items-center gap-3">
+        <h1 class="text-base font-bold text-slate-900">Notifications</h1>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <i class="fa-solid fa-circle-check text-[10px]"></i>
+          Profil vérifié
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Cloche de notification avec compteur non lu synchronisé -->
+        <a href="/artisan/notifications" class="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-colors" title="Notifications">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span id="header-unread-count" class="absolute top-1 right-1 w-5 h-5 bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center rounded-full ring-2 ring-white">
+            3
+          </span>
+        </a>
+
+        <!-- Séparateur vertical -->
+        <div class="h-6 w-px bg-slate-200"></div>
+
+        <!-- Profil Artisan connecté -->
+        <div class="flex items-center gap-3 pl-1">
+          <div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden ring-1 ring-slate-300">
+            <img src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ" alt="Jean K. Dossou" class="w-full h-full object-cover">
+          </div>
+          <div class="text-left hidden sm:block">
+            <p class="text-sm font-bold text-slate-900 leading-tight">Jean K. Dossou</p>
+            <p class="text-xs text-slate-500 font-medium">Plomberie & Sanitaire</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ZONE DE TRAVAIL SCROLLABLE (CONTENU DÉFILABLE) -->
+    <main class="flex-1 overflow-y-auto px-8 py-8 custom-scrollbar">
+      <div class="max-w-5xl mx-auto space-y-6">
+
+        <!-- FIL D'ARIANE ET EN-TETE DE PAGE -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-1">
+              <span>Espace Artisan</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+              <span class="text-slate-800 font-semibold">Notifications</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Notifications</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Retrouvez ici les informations importantes concernant votre activité et vos chantiers.</p>
+          </div>
+
+          <!-- Action Tout marquer comme lu -->
+          <div class="flex items-center gap-3">
+            <button id="btn-mark-all-read" onclick="markAllAsRead()" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors shadow-xs">
+              <i class="fa-solid fa-check-double text-xs text-emerald-700"></i>
+              <span>Tout marquer comme lu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BANDEAU D'INFORMATION SUR LE CYCLE DE VIE DES NOTIFICATIONS -->
+        <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-4 flex items-start gap-3.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-circle-info text-sm"></i>
+          </div>
+          <div class="text-xs text-blue-900 leading-relaxed">
+            <p class="font-bold text-blue-950 mb-0.5">Notifications d'activité en temps réel & Synchronisation Laravel Sanctum</p>
+            <p class="text-blue-800">Les notifications sont générées automatiquement par le moteur d'événements de ProcheArtisan. Elles vous alertent immédiatement lors de nouvelles demandes, d'avis déposés, des alertes d'abonnement ou de changements sur votre profil artisan.</p>
+          </div>
+        </div>
+
+        <!-- FILTRES DE NAVIGATION PAR STATUT ET PAR TYPE -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-4">
+          <!-- Filtres principaux par statut de lecture -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="flex items-center gap-2" id="status-filters">
+              <button onclick="filterByStatus('all')" id="filter-status-all" class="status-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-700 text-white shadow-xs">
+                Toutes <span class="ml-1 px-1.5 py-0.2 text-[11px] bg-white/20 rounded-full font-medium" id="count-all">6</span>
+              </button>
+              <button onclick="filterByStatus('unread')" id="filter-status-unread" class="status-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                Non lues <span class="ml-1 px-1.5 py-0.2 text-[11px] bg-emerald-100 text-emerald-800 rounded-full font-bold" id="count-unread">3</span>
+              </button>
+              <button onclick="filterByStatus('read')" id="filter-status-read" class="status-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                Lues <span class="ml-1 px-1.5 py-0.2 text-[11px] bg-slate-100 text-slate-600 rounded-full font-medium" id="count-read">3</span>
+              </button>
+            </div>
+
+            <!-- Indicateur dynamique d'état -->
+            <div class="text-xs text-slate-500 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="unread-status-indicator">3 notifications non lues</span>
+            </div>
+          </div>
+
+          <!-- Filtres secondaires par type métier -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-slate-400 mr-1">Filtrer par catégorie :</span>
+            <button onclick="filterByType('all')" class="type-tag px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors" data-type="all">
+              Toutes
+            </button>
+            <button onclick="filterByType('request')" class="type-tag px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-type="request">
+              <i class="fa-regular fa-envelope text-[11px] mr-1 text-slate-400"></i>Demandes (3)
+            </button>
+            <button onclick="filterByType('review')" class="type-tag px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-type="review">
+              <i class="fa-regular fa-star text-[11px] mr-1 text-amber-500"></i>Avis (1)
+            </button>
+            <button onclick="filterByType('subscription')" class="type-tag px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-type="subscription">
+              <i class="fa-regular fa-credit-card text-[11px] mr-1 text-indigo-500"></i>Abonnement (1)
+            </button>
+            <button onclick="filterByType('account')" class="type-tag px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors" data-type="account">
+              <i class="fa-solid fa-shield-halved text-[11px] mr-1 text-emerald-600"></i>Profil & Sécurité (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- LISTE PRINCIPALE DES NOTIFICATIONS -->
+        <div id="notifications-container" class="space-y-3">
+
+          <!-- NOTIFICATION 1 : NON LUE - Nouvelle demande de prestation (service_request_received) -->
+          <div class="notification-item unread bg-white rounded-xl border border-emerald-200/90 shadow-xs hover:border-emerald-300 transition-all p-4 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-id="1" data-status="unread" data-type="request">
+            <div class="flex items-start gap-4">
+              <!-- Icône de type avec fond thématique -->
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 shadow-2xs">
+                <i class="fa-solid fa-toolbox text-base"></i>
+              </div>
+
+              <!-- Corps de la notification -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">Nouvelle demande reçue</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-700 text-white">
+                    Non lue
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">• Il y a 25 minutes</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-snug">
+                  <strong class="text-slate-900 font-semibold">Jean Dupont</strong> vous a envoyé une demande de dépannage urgent pour <span class="italic">« Fuite canalisation principale sous évier »</span> à Abomey-Calavi (Godomey).
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-xs text-slate-500">
+                  <span class="flex items-center gap-1 font-medium"><i class="fa-regular fa-folder text-slate-400"></i> Réf : #REQ-2026-089</span>
+                  <span>•</span>
+                  <span class="text-emerald-700 font-semibold">Délai souhaité : Dans la journée</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions contextuelles à droite -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="toggleRead(1)" class="btn-toggle-read p-2 text-slate-400 hover:text-emerald-700 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5" title="Marquer comme lu">
+                <i class="fa-regular fa-circle-check text-base"></i>
+                <span class="hidden md:inline">Marquer lu</span>
+              </button>
+              <a href="/artisan/requests/REQ-2026-089" class="px-3 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs">
+                <span>Voir la demande</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 2 : NON LUE - Nouvel avis client (review_received) -->
+          <div class="notification-item unread bg-white rounded-xl border border-emerald-200/90 shadow-xs hover:border-emerald-300 transition-all p-4 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-id="2" data-status="unread" data-type="review">
+            <div class="flex items-start gap-4">
+              <!-- Icône Étoile pour avis -->
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 shadow-2xs">
+                <i class="fa-solid fa-star text-base"></i>
+              </div>
+
+              <!-- Corps de la notification -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">Nouvel avis certifié 5 étoiles</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-700 text-white">
+                    Non lue
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">• Il y a 2 heures</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-snug">
+                  <strong class="text-slate-900 font-semibold">Arnaud Sossou</strong> a publié une évaluation 5/5 avec commentaire : <span class="italic text-slate-600">« Travail soigné et ponctualité exemplaire sur la rénovation de salle de bain à Haie Vive. »</span>
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-xs text-slate-500">
+                  <div class="flex text-amber-500 text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <span class="text-slate-400">•</span>
+                  <span class="text-emerald-700 font-medium"><i class="fa-solid fa-shield-check mr-1"></i>Prestation validée</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions contextuelles à droite -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="toggleRead(2)" class="btn-toggle-read p-2 text-slate-400 hover:text-emerald-700 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5" title="Marquer comme lu">
+                <i class="fa-regular fa-circle-check text-base"></i>
+                <span class="hidden md:inline">Marquer lu</span>
+              </button>
+              <a href="/artisan/reviews" class="px-3 py-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs">
+                <span>Consulter l'avis</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 3 : NON LUE - Alerte abonnement (subscription_expiring) -->
+          <div class="notification-item unread bg-white rounded-xl border border-emerald-200/90 shadow-xs hover:border-emerald-300 transition-all p-4 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-id="3" data-status="unread" data-type="subscription">
+            <div class="flex items-start gap-4">
+              <!-- Icône Abonnement -->
+              <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0 shadow-2xs">
+                <i class="fa-solid fa-credit-card text-base"></i>
+              </div>
+
+              <!-- Corps de la notification -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">Prochain renouvellement d'abonnement</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-700 text-white">
+                    Non lue
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">• Hier à 16:45</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-snug">
+                  Votre formule <strong class="text-slate-900 font-semibold">Plan Professionnel (5 000 FCFA / mois)</strong> sera reconduite automatiquement le <strong class="text-slate-900">15 Octobre 2026</strong> via MTN Mobile Money.
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-xs text-slate-500">
+                  <span>Période : Mensuelle</span>
+                  <span>•</span>
+                  <span class="text-emerald-700 font-medium">Reçu fiscal téléchargeable</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions contextuelles à droite -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="toggleRead(3)" class="btn-toggle-read p-2 text-slate-400 hover:text-emerald-700 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5" title="Marquer comme lu">
+                <i class="fa-regular fa-circle-check text-base"></i>
+                <span class="hidden md:inline">Marquer lu</span>
+              </button>
+              <a href="/artisan/subscription" class="px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+                <span>Gérer l'abonnement</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 4 : LUE - Prestation terminée et validée (service_request_completed) -->
+          <div class="notification-item read bg-white/70 rounded-xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all p-4 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-90" data-id="4" data-status="read" data-type="request">
+            <div class="flex items-start gap-4">
+              <!-- Icône Validation -->
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-base"></i>
+              </div>
+
+              <!-- Corps de la notification -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-semibold text-slate-800">Prestation clôturée avec succès</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600">
+                    Lue
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">• 12 Octobre 2026 à 10:15</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-snug">
+                  Le client <strong class="text-slate-800 font-medium">Marc Agbodjan</strong> a confirmé la fin des travaux pour l'installation d'un chauffe-eau solaire à Cotonou (Akpakpa).
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-xs text-slate-400">
+                  <span>Réf : #REQ-2026-074</span>
+                  <span>•</span>
+                  <span>Clôturé par le client</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions contextuelles à droite -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="toggleRead(4)" class="btn-toggle-read p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5" title="Marquer comme non lu">
+                <i class="fa-regular fa-envelope text-base"></i>
+                <span class="hidden md:inline">Marquer non lu</span>
+              </button>
+              <a href="/artisan/requests/REQ-2026-074" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+                <span>Consulter</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 5 : LUE - Profil vérifié par l'administration ProcheArtisan (profile_status) -->
+          <div class="notification-item read bg-white/70 rounded-xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all p-4 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-90" data-id="5" data-status="read" data-type="account">
+            <div class="flex items-start gap-4">
+              <!-- Icône Badge Vérification -->
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-certificate text-base"></i>
+              </div>
+
+              <!-- Corps de la notification -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-semibold text-slate-800">Badge « Artisan Vérifié » renouvelé</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600">
+                    Lue
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">• 10 Octobre 2026 à 09:30</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-snug">
+                  L'équipe de modération de ProcheArtisan a validé vos justificatifs professionnels (attestation et registre). Votre visibilité prioritaire reste active sur vos zones d'intervention.
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-xs text-slate-400">
+                  <span>Conformité APDP Bénin</span>
+                  <span>•</span>
+                  <span>Certifié pour 12 mois</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions contextuelles à droite -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="toggleRead(5)" class="btn-toggle-read p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5" title="Marquer comme non lu">
+                <i class="fa-regular fa-envelope text-base"></i>
+                <span class="hidden md:inline">Marquer non lu</span>
+              </button>
+              <a href="/artisan/profile" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+                <span>Voir mon profil</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 6 : LUE - Annulation d'une demande par le client (service_request_cancelled) -->
+          <div class="notification-item read bg-white/70 rounded-xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all p-4 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-90" data-id="6" data-status="read" data-type="request">
+            <div class="flex items-start gap-4">
+              <!-- Icône Annulation neutre -->
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-ban text-base"></i>
+              </div>
+
+              <!-- Corps de la notification -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-semibold text-slate-800">Demande annulée par le client</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600">
+                    Lue
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">• 08 Octobre 2026 à 14:20</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-snug">
+                  La demande concernant <span class="italic">« Remplacement robinetterie baignoire »</span> a été annulée par le client. Motif précisé : <span class="italic text-slate-500">« Projet reporté »</span>.
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-xs text-slate-400">
+                  <span>Réf : #REQ-2026-068</span>
+                  <span>•</span>
+                  <span>Aucun impact sur votre note</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions contextuelles à droite -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="toggleRead(6)" class="btn-toggle-read p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5" title="Marquer comme non lu">
+                <i class="fa-regular fa-envelope text-base"></i>
+                <span class="hidden md:inline">Marquer non lu</span>
+              </button>
+              <a href="/artisan/requests" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+                <span>Historique demandes</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ETAT VIDE (VIDE MASQUÉ PAR DÉFAUT, S'AFFICHE SI AUCUN ELEMENT APRÈS FILTRE) -->
+        <div id="empty-state" class="hidden bg-white rounded-xl border border-slate-200 p-12 text-center shadow-xs">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+            <i class="fa-solid fa-check text-2xl"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-1" id="empty-state-title">Vous êtes à jour</h3>
+          <p class="text-sm text-slate-500 max-w-md mx-auto" id="empty-state-desc">Vous n'avez aucune notification non lue pour le moment. Toutes vos informations importantes ont été consultées.</p>
+        </div>
+
+        <!-- BLOC ACCORDÉON : SPÉCIFICATIONS TECHNIQUES ANGULAR & LARAVEL SANCTUM -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-xs">
+          <button onclick="toggleTechSpecs()" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-mono text-sm font-bold">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Spécifications d'Intégration API REST & Sécurité Sanctum</h4>
+                <p class="text-xs text-slate-500">Endpoints Laravel 11, pagination, comptage asynchrone et isolation multi-tenant</p>
+              </div>
+            </div>
+            <i id="tech-specs-chevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
+          </button>
+
+          <div id="tech-specs-content" class="hidden px-6 py-5 border-t border-slate-100 bg-slate-50/50 space-y-4 text-xs font-mono text-slate-600">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900 text-xs font-mono">GET /api/artisan/notifications</p>
+                <p class="text-slate-600 text-xs">Retourne la liste paginée des notifications de l'artisan connecté avec filtres <code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-800">status</code> (all, unread, read) et <code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-800">type</code>.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900 text-xs font-mono">GET /api/artisan/notifications/unread-count</p>
+                <p class="text-slate-600 text-xs">Fournit le compteur strict utilisé par le badge du header supérieur et du sidebar sans recharger le payload complet.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900 text-xs font-mono">PATCH /api/artisan/notifications/{id}/read</p>
+                <p class="text-slate-600 text-xs">Marque une notification unitaire comme consultée (<code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-800">read_at = now()</code>) avec vérification de propriété côté Laravel Sanctum.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900 text-xs font-mono">PATCH /api/artisan/notifications/read-all</p>
+                <p class="text-slate-600 text-xs">Met à jour en bloc l'ensemble des notifications non lues associées à l'artisan avec émission d'événement de synchronisation.</p>
+              </div>
+            </div>
+            <div class="p-3 bg-emerald-50/80 rounded-lg border border-emerald-200 text-emerald-900 font-sans text-xs">
+              <strong>Garantie de Sécurité Backend :</strong> Toutes les requêtes sont authentifiées via Sanctum. Les politiques d'autorisation (NotificationPolicy) garantissent qu'aucun artisan ne peut consulter ou altérer une notification n'appartenant pas à son <code class="font-mono">user_id</code>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- SCRIPT VANILLA JS POUR INTERACTIVITÉ FLUIDE SANS DÉPENDANCES LOURDES -->
+  <script>
+    let currentStatus = 'all';
+    let currentType = 'all';
+
+    function updateCounts() {
+      const allItems = document.querySelectorAll('.notification-item');
+      const unreadItems = document.querySelectorAll('.notification-item[data-status="unread"]');
+      const readItems = document.querySelectorAll('.notification-item[data-status="read"]');
+
+      const countAll = allItems.length;
+      const countUnread = unreadItems.length;
+      const countRead = readItems.length;
+
+      document.getElementById('count-all').innerText = countAll;
+      document.getElementById('count-unread').innerText = countUnread;
+      document.getElementById('count-read').innerText = countRead;
+
+      // Compteurs header et sidebar
+      const headerBadge = document.getElementById('header-unread-count');
+      const sidebarBadge = document.getElementById('sidebar-unread-badge');
+      const indicator = document.getElementById('unread-status-indicator');
+      const btnMarkAll = document.getElementById('btn-mark-all-read');
+
+      if (countUnread > 0) {
+        if (headerBadge) {
+          headerBadge.innerText = countUnread;
+          headerBadge.classList.remove('hidden');
+        }
+        if (sidebarBadge) {
+          sidebarBadge.innerText = countUnread;
+          sidebarBadge.classList.remove('hidden');
+        }
+        if (indicator) indicator.innerText = `${countUnread} notification${countUnread > 1 ? 's non lues' : ' non lue'}`;
+        if (btnMarkAll) btnMarkAll.classList.remove('opacity-50', 'pointer-events-none');
+      } else {
+        if (headerBadge) headerBadge.classList.add('hidden');
+        if (sidebarBadge) sidebarBadge.classList.add('hidden');
+        if (indicator) indicator.innerText = 'Toutes les notifications sont lues';
+        if (btnMarkAll) btnMarkAll.classList.add('opacity-50', 'pointer-events-none');
+      }
+    }
+
+    function filterByStatus(status) {
+      currentStatus = status;
+      
+      // Mise à jour visuelle des onglets
+      document.querySelectorAll('.status-tab').forEach(btn => {
+        btn.className = 'status-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+      });
+      const activeBtn = document.getElementById('filter-status-' + status);
+      if (activeBtn) {
+        activeBtn.className = 'status-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-700 text-white shadow-xs';
+      }
+
+      applyFilters();
+    }
+
+    function filterByType(type) {
+      currentType = type;
+
+      // Mise à jour visuelle des boutons catégorie
+      document.querySelectorAll('.type-tag').forEach(btn => {
+        if (btn.getAttribute('data-type') === type) {
+          btn.classList.remove('text-slate-600', 'bg-slate-100');
+          btn.classList.add('bg-slate-800', 'text-white');
+        } else {
+          btn.classList.remove('bg-slate-800', 'text-white');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const items = document.querySelectorAll('.notification-item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const itemStatus = item.getAttribute('data-status');
+        const itemType = item.getAttribute('data-type');
+
+        const matchesStatus = (currentStatus === 'all') || (itemStatus === currentStatus);
+        const matchesType = (currentType === 'all') || (itemType === currentType);
+
+        if (matchesStatus && matchesType) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      const emptyState = document.getElementById('empty-state');
+      const emptyTitle = document.getElementById('empty-state-title');
+      const emptyDesc = document.getElementById('empty-state-desc');
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        if (currentStatus === 'unread') {
+          emptyTitle.innerText = "Aucune notification non lue";
+          emptyDesc.innerText = "Toutes vos notifications de cette catégorie ont été consultées.";
+        } else {
+          emptyTitle.innerText = "Aucune notification trouvée";
+          emptyDesc.innerText = "Il n'y a aucun événement correspondant aux filtres sélectionnés.";
+        }
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    function toggleRead(id) {
+      const item = document.querySelector(`.notification-item[data-id="${id}"]`);
+      if (!item) return;
+
+      const current = item.getAttribute('data-status');
+      if (current === 'unread') {
+        item.setAttribute('data-status', 'read');
+        item.classList.remove('unread', 'bg-white', 'border-emerald-200/90');
+        item.classList.add('read', 'bg-white/70', 'border-slate-200/80', 'opacity-90');
+
+        // Met à jour le badge intérieur
+        const badge = item.querySelector('span.bg-emerald-700');
+        if (badge) {
+          badge.className = 'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600';
+          badge.innerText = 'Lue';
+        }
+
+        // Met à jour le bouton d'action
+        const btn = item.querySelector('.btn-toggle-read');
+        if (btn) {
+          btn.innerHTML = '<i class="fa-regular fa-envelope text-base"></i><span class="hidden md:inline">Marquer non lu</span>';
+          btn.title = "Marquer comme non lu";
+        }
+      } else {
+        item.setAttribute('data-status', 'unread');
+        item.classList.remove('read', 'bg-white/70', 'border-slate-200/80', 'opacity-90');
+        item.classList.add('unread', 'bg-white', 'border-emerald-200/90');
+
+        const badge = item.querySelector('span.bg-slate-100');
+        if (badge) {
+          badge.className = 'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-700 text-white';
+          badge.innerText = 'Non lue';
+        }
+
+        const btn = item.querySelector('.btn-toggle-read');
+        if (btn) {
+          btn.innerHTML = '<i class="fa-regular fa-circle-check text-base"></i><span class="hidden md:inline">Marquer lu</span>';
+          btn.title = "Marquer comme lu";
+        }
+      }
+
+      updateCounts();
+      applyFilters();
+    }
+
+    function markAllAsRead() {
+      const unreadItems = document.querySelectorAll('.notification-item[data-status="unread"]');
+      unreadItems.forEach(item => {
+        const id = item.getAttribute('data-id');
+        toggleRead(id);
+      });
+    }
+
+    function toggleTechSpecs() {
+      const content = document.getElementById('tech-specs-content');
+      const chevron = document.getElementById('tech-specs-chevron');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCounts();
+    });
+  </script>
+</body>
+</html>

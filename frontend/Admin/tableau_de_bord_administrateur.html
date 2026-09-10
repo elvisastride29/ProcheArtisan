@@ -1,0 +1,915 @@
+<!DOCTYPE html><html lang="fr" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-container": "#fdfcff", "on-tertiary-fixed": "#001d31", "inverse-on-surface": "#eaf1ff", "tertiary-container": "#007bb9", "primary-fixed-dim": "#71dba1", "inverse-surface": "#213145", "secondary-fixed-dim": "#bec6e0", "on-secondary-fixed-variant": "#3f465c", "tertiary-fixed": "#cce5ff", "on-error": "#ffffff", "surface-variant": "#d3e4fe", "surface-container-high": "#dce9ff", "surface-container": "#e5eeff", "outline": "#6e7a71", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "surface-tint": "#006d43", "on-error-container": "#93000a", "tertiary": "#006194", "secondary-container": "#dae2fd", "on-tertiary-fixed-variant": "#004b73", "on-primary-fixed-variant": "#005232", "on-surface": "#0b1c30", "secondary-fixed": "#dae2fd", "primary": "#006a42", "on-primary-container": "#f6fff5", "surface-container-low": "#eff4ff", "outline-variant": "#bdcabf", "secondary": "#565e74", "tertiary-fixed-dim": "#93ccff", "on-background": "#0b1c30", "error": "#ba1a1a", "surface-bright": "#f8f9ff", "error-container": "#ffdad6", "surface": "#f8f9ff", "primary-container": "#008654", "surface-container-highest": "#d3e4fe", "background": "#f8f9ff", "on-tertiary": "#ffffff", "on-primary-fixed": "#002111", "on-secondary-container": "#5c647a", "primary-fixed": "#8ef8bc", "surface-dim": "#cbdbf5", "on-surface-variant": "#3e4941", "on-secondary": "#ffffff", "inverse-primary": "#71dba1", "on-secondary-fixed": "#131b2e" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "xl": "2rem", "lg": "1.5rem", "xxs": "0.25rem", "gutter-desktop": "1.5rem", "sm": "0.75rem", "3xl": "4rem", "2xl": "3rem", "md": "1rem", "container-max": "80rem", "gutter-mobile": "1rem", "xs": "0.5rem" }, "fontFamily": { "headline-lg": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "title": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "caption": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "title": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "display-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}], "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}] } } } }</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="p-md"><nav class="flex flex-col gap-xs" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="mt-xs mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Vue d'ensemble</div><a aria-current="page" class="flex items-center justify-between px-sm py-xs transition-colors bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="tableau-de-bord" href="/admin/dashboard"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">dashboard</span><span class="font-label-md text-label-md">Tableau de bord</span></div></a><div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Utilisateurs</div><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="artisans" href="/admin/artisans"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">engineering</span><span class="font-label-md text-label-md">Artisans</span></div><span class="px-xs py-xxs rounded-full bg-amber-100 text-amber-900 font-caption text-caption font-bold">12</span></a><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="clients" href="/admin/clients"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">group</span><span class="font-label-md text-label-md">Clients</span></div></a><div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Catalogue</div><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="categories" href="/admin/categories"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">category</span><span class="font-label-md text-label-md">Catégories</span></div></a><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="services" href="/admin/services"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">handyman</span><span class="font-label-md text-label-md">Services</span></div></a><div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Activité</div><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="demandes" href="/admin/requests"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">assignment</span><span class="font-label-md text-label-md">Demandes</span></div><span class="px-xs py-xxs rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption font-semibold">342</span></a><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="avis" href="/admin/reviews"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">star</span><span class="font-label-md text-label-md">Avis</span></div><span class="px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-semibold">3</span></a><div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Abonnements</div><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="abonnements" href="/admin/subscriptions"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">card_membership</span><span class="font-label-md text-label-md">Abonnements</span></div><span class="px-xs py-xxs rounded-full bg-surface-container-highest text-on-surface font-caption text-caption font-semibold">1 280</span></a><div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Système &amp; Paramètres</div><a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="parametres" href="/admin/settings"><div class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">settings</span><span class="font-label-md text-label-md">Paramètres</span></div></a></nav></div><div class="p-md border-t border-outline-variant/30 flex flex-col gap-xs"><div class="px-xs font-caption text-caption text-secondary uppercase tracking-wider">Compte Super-Admin</div><a class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-lg">account_circle</span><span class="font-label-md text-label-md">Mon profil</span></a><a class="flex items-center gap-xs px-sm py-xs rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="deconnexion" href="#"><span class="material-symbols-outlined text-lg">logout</span><span class="font-label-md text-label-md">Déconnexion</span></a></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl border-b border-surface-container-high/60 shadow-[0_1px_8px_rgba(0,0,0,0.03)] z-40 flex items-center justify-between px-lg"><div class="flex items-center gap-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-sm text-secondary pointer-events-none text-lg">search</span><input class="h-10 pl-xl pr-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary font-body-sm text-body-sm w-80 border border-transparent focus:border-primary" placeholder="Rechercher artisan, client, prestation, reçu..." type="search"></div><div class="hidden xl:flex items-center gap-xs px-sm py-xxs rounded-full bg-primary-container/10 text-on-surface-variant font-label-sm text-label-sm border border-primary/20"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="">Système opérationnel (Cotonou / Bénin)</span></div></div><div class="flex items-center gap-md"><div class="flex items-center gap-xxs text-secondary font-caption text-caption border-r border-outline-variant/30 pr-md hidden md:flex"><span class="material-symbols-outlined text-sm text-primary">sync</span><span class="">Dernière synchro : <strong>il y a 2 min</strong> (API Sanctum)</span></div><button class="relative p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Notifications"><span class="material-symbols-outlined">notifications</span><span class="absolute top-xs right-xs w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-sm pl-xs"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface leading-tight font-bold">Marc Houessou</div><div class="font-caption text-caption text-secondary leading-tight">Super-Admin ProcheArtisan</div></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/30 shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ"></div></div></header><main class="w-full pt-16 px-lg pb-xl bg-surface flex-1"><div class="flex flex-col w-full max-w-7xl mx-auto">
+<!-- 1. HEADER DU DASHBOARD -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-md mt-lg mb-lg pb-sm border-b border-surface-container-high">
+<div>
+<div class="flex items-center gap-xs text-secondary font-caption text-caption mb-xxs">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="uppercase tracking-widest font-bold text-primary">Supervision &amp; Pilotage Opérationnel</span>
+<span class="text-secondary/60">·</span>
+<span class="text-secondary">Route : <code class="font-mono text-primary font-semibold">/admin/dashboard</code></span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Tableau de bord</h1>
+<p class="font-body-md text-body-md text-secondary mt-xxs">Suivez l'activité et l'état de la plateforme ProcheArtisan.</p>
+</div>
+<div class="flex flex-wrap items-center gap-xs">
+<div class="inline-flex items-center gap-xxs px-xs py-xxs rounded-lg bg-surface-container-lowest text-secondary font-caption text-caption border border-outline-variant/30 shadow-sm">
+<span class="material-symbols-outlined text-xs text-primary">schedule</span>
+<span class="">Dernière synchronisation : <strong class="text-on-surface">il y a 2 min</strong> (API Sanctum)</span>
+</div>
+<div class="relative inline-flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-xxs shadow-sm">
+<button class="px-sm py-xxs rounded-md bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-xs">Derniers 30 jours</button>
+<button class="px-sm py-xxs rounded-md text-secondary hover:text-on-surface font-label-sm text-label-sm font-medium transition-colors">7 jours</button>
+<button class="px-sm py-xxs rounded-md text-secondary hover:text-on-surface font-label-sm text-label-sm font-medium transition-colors">Aujourd'hui</button>
+</div>
+<button class="inline-flex items-center gap-xs px-md py-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-all shadow-sm" onclick="triggerExportToast()">
+<span class="material-symbols-outlined text-base">file_download</span>
+<span class="">Exporter</span>
+</button>
+</div>
+</div>
+<!-- 2. RACCOURCIS ADMIN / ACTIONS RAPIDES -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-surface-container-high mb-xl">
+<div class="flex items-center justify-between mb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-lg">bolt</span>
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider text-xs">Raccourcis Admin &amp; Actions Rapides</span>
+</div>
+<span class="font-caption text-caption text-secondary">Accès direct aux modules de gestion</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-xs">
+<a class="flex items-center gap-xs p-xs rounded-lg bg-surface-container-low hover:bg-amber-50 hover:border-amber-300 border border-transparent transition-all group" href="/admin/artisans">
+<div class="p-xs rounded bg-amber-100 text-amber-900 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-on-surface truncate">Valider artisan</span>
+<span class="font-caption text-caption text-amber-700 font-semibold">12 en attente</span>
+</div>
+</a>
+<a class="flex items-center gap-xs p-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-transparent transition-all group" href="/admin/categories">
+<div class="p-xs rounded bg-primary-container/15 text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-on-surface truncate">Ajouter catégorie</span>
+<span class="font-caption text-caption text-secondary">Catalogue</span>
+</div>
+</a>
+<a class="flex items-center gap-xs p-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-transparent transition-all group" href="/admin/services">
+<div class="p-xs rounded bg-primary-container/15 text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-lg">post_add</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-on-surface truncate">Ajouter service</span>
+<span class="font-caption text-caption text-secondary">Prestations</span>
+</div>
+</a>
+<a class="flex items-center gap-xs p-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-transparent transition-all group" href="/admin/requests">
+<div class="p-xs rounded bg-secondary-container text-on-secondary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-on-surface truncate">Voir demandes</span>
+<span class="font-caption text-caption text-secondary">342 en cours</span>
+</div>
+</a>
+<a class="flex items-center gap-xs p-xs rounded-lg bg-surface-container-low hover:bg-error-container/40 border border-transparent transition-all group" href="/admin/reviews">
+<div class="p-xs rounded bg-error-container text-on-error-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-lg">gavel</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-on-surface truncate">Modérer avis</span>
+<span class="font-caption text-caption text-error font-semibold">3 signalements</span>
+</div>
+</a>
+<a class="flex items-center gap-xs p-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-transparent transition-all group" href="/admin/subscriptions">
+<div class="p-xs rounded bg-tertiary-container/15 text-tertiary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-lg">card_membership</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm font-bold text-on-surface truncate">Abonnements</span>
+<span class="font-caption text-caption text-secondary">1 280 actifs</span>
+</div>
+</a>
+</div>
+</div>
+<!-- 3. STATISTIQUES PRINCIPALES (4 GRANDES CARTES KPI CLIQUABLES AVEC LIENS) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md mb-xl">
+  <!-- KPI 1 : Artisans Inscrits -->
+  <div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-md lg:p-lg shadow-sm hover:shadow-md border border-surface-container-high transition-all duration-300 flex flex-col justify-between">
+    <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/5 pointer-events-none group-hover:scale-110 transition-transform"></div>
+    <div>
+      <div class="flex items-center justify-between gap-xs mb-xs">
+        <span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Artisans Inscrits</span>
+        <span class="p-xs rounded-lg bg-primary-container/15 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors flex items-center justify-center shrink-0 shadow-xs">
+          <span class="material-symbols-outlined text-lg">engineering</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-baseline gap-xs my-xs">
+        <span class="font-headline-lg text-headline-lg sm:text-display text-on-surface font-extrabold tracking-tight leading-none">1 420</span>
+        <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-primary-container/15 text-primary font-caption text-caption font-bold">
+          <span class="material-symbols-outlined text-xs">trending_up</span>+18 ce mois
+        </span>
+      </div>
+      <p class="font-caption text-caption text-secondary/80 line-clamp-1 mb-sm">Professionnels certifiés DGI / IFU Bénin</p>
+    </div>
+    <div class="pt-sm mt-auto border-t border-surface-container-high/60 flex items-center justify-between text-caption text-secondary font-medium">
+      <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-amber-100 text-amber-900 font-bold">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>12 en attente
+      </span>
+      <a class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-primary font-bold hover:underline group-hover:translate-x-0.5 transition-transform" href="/admin/artisans">
+        <span class="">Gérer</span>
+        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- KPI 2 : Clients Enregistrés -->
+  <div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-md lg:p-lg shadow-sm hover:shadow-md border border-surface-container-high transition-all duration-300 flex flex-col justify-between">
+    <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary-container/20 pointer-events-none group-hover:scale-110 transition-transform"></div>
+    <div>
+      <div class="flex items-center justify-between gap-xs mb-xs">
+        <span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Clients Enregistrés</span>
+        <span class="p-xs rounded-lg bg-secondary-container text-on-secondary-container group-hover:bg-secondary group-hover:text-on-secondary transition-colors flex items-center justify-center shrink-0 shadow-xs">
+          <span class="material-symbols-outlined text-lg">groups</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-baseline gap-xs my-xs">
+        <span class="font-headline-lg text-headline-lg sm:text-display text-on-surface font-extrabold tracking-tight leading-none">8 650</span>
+        <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-primary-container/15 text-primary font-caption text-caption font-bold">
+          <span class="material-symbols-outlined text-xs">trending_up</span>+142 ce mois
+        </span>
+      </div>
+      <p class="font-caption text-caption text-secondary/80 line-clamp-1 mb-sm">Particuliers &amp; gestionnaires immobiliers</p>
+    </div>
+    <div class="pt-sm mt-auto border-t border-surface-container-high/60 flex items-center justify-between text-caption text-secondary font-medium">
+      <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-secondary-container/30 text-on-secondary-container font-bold">
+        <span class="material-symbols-outlined text-xs text-primary">verified</span>3 840 actifs (&lt;90j)
+      </span>
+      <a class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-primary font-bold hover:underline group-hover:translate-x-0.5 transition-transform" href="/admin/clients">
+        <span class="">Voir base</span>
+        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- KPI 3 : Demandes en Cours -->
+  <div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-md lg:p-lg shadow-sm hover:shadow-md border border-surface-container-high transition-all duration-300 flex flex-col justify-between">
+    <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-tertiary-container/15 pointer-events-none group-hover:scale-110 transition-transform"></div>
+    <div>
+      <div class="flex items-center justify-between gap-xs mb-xs">
+        <span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Demandes en Cours</span>
+        <span class="p-xs rounded-lg bg-tertiary-container/20 text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors flex items-center justify-center shrink-0 shadow-xs">
+          <span class="material-symbols-outlined text-lg">handyman</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-baseline gap-xs my-xs">
+        <span class="font-headline-lg text-headline-lg sm:text-display text-on-surface font-extrabold tracking-tight leading-none">342</span>
+        <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-tertiary-container/15 text-tertiary font-caption text-caption font-bold">
+          <span class="material-symbols-outlined text-xs">task_alt</span>88.6% concrétisation
+        </span>
+      </div>
+      <p class="font-caption text-caption text-secondary/80 line-clamp-1 mb-sm">Dépannages, plomberie, électricité, chantiers</p>
+    </div>
+    <div class="pt-sm mt-auto border-t border-surface-container-high/60 flex items-center justify-between text-caption text-secondary font-medium">
+      <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-secondary-container text-on-secondary-container font-bold">
+        <span class="material-symbols-outlined text-xs">pace</span>186 en intervention
+      </span>
+      <a class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-primary font-bold hover:underline group-hover:translate-x-0.5 transition-transform" href="/admin/requests">
+        <span class="">Détails</span>
+        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- KPI 4 : Abonnements Actifs -->
+  <div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-md lg:p-lg shadow-sm hover:shadow-md border border-surface-container-high transition-all duration-300 flex flex-col justify-between">
+    <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary-container/15 pointer-events-none group-hover:scale-110 transition-transform"></div>
+    <div>
+      <div class="flex items-center justify-between gap-xs mb-xs">
+        <span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Abonnements Actifs</span>
+        <span class="p-xs rounded-lg bg-primary-container text-on-primary group-hover:bg-primary transition-colors flex items-center justify-center shrink-0 shadow-xs">
+          <span class="material-symbols-outlined text-lg">card_membership</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-baseline gap-xs my-xs">
+        <span class="font-headline-lg text-headline-lg sm:text-display text-on-surface font-extrabold tracking-tight leading-none">1 280</span>
+        <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-primary-container/15 text-primary font-caption text-caption font-bold">
+          <span class="material-symbols-outlined text-xs">autorenew</span>93.4% renouvellement
+        </span>
+      </div>
+      <p class="font-caption text-caption text-secondary/80 line-clamp-1 mb-sm">Forfait présence &amp; visibilité artisans</p>
+    </div>
+    <div class="pt-sm mt-auto border-t border-surface-container-high/60 flex items-center justify-between text-caption text-secondary font-medium">
+      <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-surface-container-highest text-on-surface font-bold">
+        <span class="material-symbols-outlined text-xs text-primary">payments</span>5 000 FCFA/mois
+      </span>
+      <a class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-primary font-bold hover:underline group-hover:translate-x-0.5 transition-transform" href="/admin/subscriptions">
+        <span class="">Abonnements</span>
+        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- 4. SECTION PRIORITAIRE « À TRAITER » (Alertes & Arbitrages d'action immédiate) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg mb-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm mb-md pb-sm border-b border-surface-container-high">
+<div class="flex items-center gap-xs">
+<span class="p-xs rounded-lg bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-xl">warning</span>
+</span>
+<div>
+<h2 class="font-title text-title text-on-surface font-bold">Section Prioritaire : « À Traiter d'Urgence »</h2>
+<p class="font-caption text-caption text-secondary">Arbitrages et validations bloquants nécessitant l'intervention immédiate d'un administrateur.</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-xxs px-sm py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-bold">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span> 33 actions en suspens
+    </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-md">
+<!-- Carte Alerte 1 : 12 artisans CNI/IFU -->
+<div class="p-md rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xs">
+<span class="inline-flex items-center gap-xxs px-xs py-xxs rounded bg-amber-100 text-amber-900 font-caption text-caption font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">badge</span> Agréments
+          </span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-amber-900">12</span>
+</div>
+<h3 class="font-label-md text-label-md font-bold text-on-surface mb-xxs">Artisans en attente de vérification</h3>
+<p class="font-caption text-caption text-secondary mb-md">Dossiers complets avec pièces CNI et IFU Bénin prêts pour agrément officiel.</p>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-xs px-sm py-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm font-bold transition-colors shadow-xs" href="/admin/artisans?filter=pending">
+<span class="material-symbols-outlined text-sm">checklist</span>
+<span class="">Examiner les 12 dossiers</span>
+</a>
+</div>
+<!-- Carte Alerte 2 : 3 avis signalés -->
+<div class="p-md rounded-xl bg-rose-50/70 border border-rose-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xs">
+<span class="inline-flex items-center gap-xxs px-xs py-xxs rounded bg-error-container text-on-error-container font-caption text-caption font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">report</span> Modération
+          </span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-error">3</span>
+</div>
+<h3 class="font-label-md text-label-md font-bold text-on-surface mb-xxs">Avis signalés par des utilisateurs</h3>
+<p class="font-caption text-caption text-secondary mb-md">Signalements pour contestation tarifaire hors devis ou propos abusifs.</p>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-xs px-sm py-xs rounded-lg bg-error hover:bg-red-700 text-on-error font-label-sm text-label-sm font-bold transition-colors shadow-xs" href="/admin/reviews?filter=flagged">
+<span class="material-symbols-outlined text-sm">gavel</span>
+<span class="">Modérer les avis</span>
+</a>
+</div>
+<!-- Carte Alerte 3 : 4 litiges retards/devis -->
+<div class="p-md rounded-xl bg-orange-50/70 border border-orange-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xs">
+<span class="inline-flex items-center gap-xxs px-xs py-xxs rounded bg-orange-100 text-orange-900 font-caption text-caption font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">gavel</span> Demandes
+          </span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-orange-900">4</span>
+</div>
+<h3 class="font-label-md text-label-md font-bold text-on-surface mb-xxs">Demandes avec litige ou retard</h3>
+<p class="font-caption text-caption text-secondary mb-md">Devis contestés ou dépassement de délai de prise en charge signalé.</p>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-xs px-sm py-xs rounded-lg bg-on-surface hover:bg-black text-on-primary font-label-sm text-label-sm font-bold transition-colors shadow-xs" href="/admin/requests?filter=dispute">
+<span class="material-symbols-outlined text-sm">balance</span>
+<span class="">Arbitrer les litiges</span>
+</a>
+</div>
+<!-- Carte Alerte 4 : 14 abonnements expirant < 48h -->
+<div class="p-md rounded-xl bg-sky-50/70 border border-sky-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xs">
+<span class="inline-flex items-center gap-xxs px-xs py-xxs rounded bg-secondary-container text-on-secondary-container font-caption text-caption font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">hourglass_bottom</span> Relances
+          </span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-tertiary">14</span>
+</div>
+<h3 class="font-label-md text-label-md font-bold text-on-surface mb-xxs">Abonnements expirant sous 48h</h3>
+<p class="font-caption text-caption text-secondary mb-md">Artisans devant régulariser leur forfait mensuel MTN/Moov Money.</p>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-xs px-sm py-xs rounded-lg bg-tertiary hover:bg-tertiary-container text-on-tertiary font-label-sm text-label-sm font-bold transition-colors shadow-xs" href="/admin/subscriptions?filter=expiring">
+<span class="material-symbols-outlined text-sm">contact_phone</span>
+<span class="">Consulter &amp; Relancer</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. DEMANDES DE PRESTATION (SYNTHÈSE PAR STATUT) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg mb-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm mb-md">
+<div>
+<div class="flex items-center gap-xs">
+<span class="p-xxs rounded bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-lg">assignment_turned_in</span>
+</span>
+<h2 class="font-title text-title text-on-surface font-bold">Demandes de Prestation — Synthèse par Statut</h2>
+</div>
+<p class="font-caption text-caption text-secondary">Ventilation globale des 342 demandes en cours et archivées sur le cycle de traitement.</p>
+</div>
+<a class="inline-flex items-center gap-xxs font-label-sm text-label-sm font-bold text-primary hover:underline" href="/admin/requests">
+<span class="">Voir toutes les demandes</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Barre de distribution globale empilée -->
+<div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden flex mb-lg shadow-inner">
+<div class="bg-amber-400 h-full" style="width: 14%;" title="En attente: 14%"></div>
+<div class="bg-primary h-full" style="width: 54%;" title="Acceptées / En cours: 54%"></div>
+<div class="bg-emerald-600 h-full" style="width: 19%;" title="Terminées avec succès: 19%"></div>
+<div class="bg-secondary h-full" style="width: 6.5%;" title="Refusées: 6.5%"></div>
+<div class="bg-error h-full" style="width: 6.5%;" title="Annulées / Litiges: 6.5%"></div>
+</div>
+<!-- Grille détaillée par statut avec indicateurs et progression -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-sm">
+<!-- Statut 1 -->
+<div class="p-sm rounded-lg bg-surface-container-low border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xxs">
+<span class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-amber-800 font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> En attente d'artisan
+          </span>
+<span class="font-caption text-caption text-secondary font-bold">14%</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface">48</div>
+</div>
+<div class="mt-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-amber-400 h-full rounded-full" style="width: 14%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary mt-xxs block">Délai moy. acceptation : 18 min</span>
+</div>
+</div>
+<!-- Statut 2 -->
+<div class="p-sm rounded-lg bg-surface-container-low border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xxs">
+<span class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-primary font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Acceptées / En cours
+          </span>
+<span class="font-caption text-caption text-secondary font-bold">54%</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface">186</div>
+</div>
+<div class="mt-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 54%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary mt-xxs block">Intervention sur site</span>
+</div>
+</div>
+<!-- Statut 3 -->
+<div class="p-sm rounded-lg bg-surface-container-low border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xxs">
+<span class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-emerald-800 font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Terminées avec succès
+          </span>
+<span class="font-caption text-caption text-secondary font-bold">19%</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface">64</div>
+</div>
+<div class="mt-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-emerald-600 h-full rounded-full" style="width: 19%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary mt-xxs block">Clôturées &amp; notées</span>
+</div>
+</div>
+<!-- Statut 4 -->
+<div class="p-sm rounded-lg bg-surface-container-low border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xxs">
+<span class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-secondary font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span> Refusées
+          </span>
+<span class="font-caption text-caption text-secondary font-bold">6.5%</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface">22</div>
+</div>
+<div class="mt-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 6.5%;"></div>
+</div>
+<span class="font-caption text-caption text-secondary mt-xxs block">Indisponibilité artisan</span>
+</div>
+</div>
+<!-- Statut 5 -->
+<div class="p-sm rounded-lg bg-surface-container-low border border-surface-container-high flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-xxs">
+<span class="inline-flex items-center gap-xxs font-label-sm text-label-sm text-error font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span> Annulées / Litiges
+          </span>
+<span class="font-caption text-caption text-secondary font-bold">6.5%</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface">22</div>
+</div>
+<div class="mt-xs">
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 6.5%;"></div>
+</div>
+<span class="font-caption text-caption text-error font-medium mt-xxs block">4 sous arbitrage actif</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. ARTISANS & CLIENTS (CARTES COMPARATIVES) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg mb-xl">
+<!-- Carte Artisans -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-xs">
+<span class="p-xs rounded-lg bg-primary-container/15 text-primary">
+<span class="material-symbols-outlined text-xl">engineering</span>
+</span>
+<div>
+<h2 class="font-title text-title text-on-surface font-bold">Répertoire Artisans</h2>
+<p class="font-caption text-caption text-secondary">Répartition des statuts d'agrément et d'activité</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-caption text-caption text-secondary uppercase font-semibold">Total</span>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface leading-tight">1 420</div>
+</div>
+</div>
+<!-- Barre de ratio des artisans -->
+<div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden flex my-md">
+<div class="bg-primary h-full" style="width: 92.6%;" title="Vérifiés: 92.6%"></div>
+<div class="bg-amber-400 h-full" style="width: 0.8%;" title="En attente: 0.8%"></div>
+<div class="bg-error h-full" style="width: 6.6%;" title="Suspendus: 6.6%"></div>
+</div>
+<!-- Métriques détaillées -->
+<div class="grid grid-cols-3 gap-xs text-center py-xs bg-surface-container-low rounded-lg mb-md">
+<div class="p-xs">
+<div class="font-caption text-caption text-secondary">Vérifiés &amp; Actifs</div>
+<div class="font-label-md text-label-md font-extrabold text-primary">1 315</div>
+<span class="font-caption text-caption text-secondary/80">92.6% du réseau</span>
+</div>
+<div class="p-xs border-x border-outline-variant/30">
+<div class="font-caption text-caption text-secondary">En attente</div>
+<div class="font-label-md text-label-md font-extrabold text-amber-700">12</div>
+<span class="font-caption text-caption text-amber-600 font-medium">À valider</span>
+</div>
+<div class="p-xs">
+<div class="font-caption text-caption text-secondary">Suspendus</div>
+<div class="font-label-md text-label-md font-extrabold text-error">93</div>
+<span class="font-caption text-caption text-secondary/80">Infractions/Retards</span>
+</div>
+</div>
+<p class="font-caption text-caption text-secondary mb-md">
+        Les artisans vérifiés disposent d'un numéro IFU validé par la DGI Bénin et d'un certificat d'agrément technique.
+      </p>
+</div>
+<div class="pt-sm border-t border-surface-container-high flex items-center justify-between">
+<span class="font-caption text-caption text-secondary">Dernier agrément : il y a 34 min</span>
+<a class="inline-flex items-center gap-xs px-md py-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm font-bold transition-colors shadow-xs" href="/admin/artisans">
+<span class="material-symbols-outlined text-sm">manage_accounts</span>
+<span class="">Gérer les artisans</span>
+</a>
+</div>
+</div>
+<!-- Carte Clients -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-xs">
+<span class="p-xs rounded-lg bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-xl">groups</span>
+</span>
+<div>
+<h2 class="font-title text-title text-on-surface font-bold">Base Clients</h2>
+<p class="font-caption text-caption text-secondary">Comptes particuliers &amp; gestionnaires de biens</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-caption text-caption text-secondary uppercase font-semibold">Total</span>
+<div class="font-headline-sm text-headline-sm font-extrabold text-on-surface leading-tight">8 650</div>
+</div>
+</div>
+<!-- Barre de ratio des clients -->
+<div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden flex my-md">
+<div class="bg-tertiary h-full" style="width: 44.4%;" title="Actifs (&lt;90j): 44.4%"></div>
+<div class="bg-surface-variant h-full" style="width: 55.6%;" title="Inactifs / Occasionnels: 55.6%"></div>
+</div>
+<!-- Métriques détaillées -->
+<div class="grid grid-cols-3 gap-xs text-center py-xs bg-surface-container-low rounded-lg mb-md">
+<div class="p-xs">
+<div class="font-caption text-caption text-secondary">Nouveaux ce mois</div>
+<div class="font-label-md text-label-md font-extrabold text-primary">+142</div>
+<span class="font-caption text-caption text-secondary/80">Croissance +8.2%</span>
+</div>
+<div class="p-xs border-x border-outline-variant/30">
+<div class="font-caption text-caption text-secondary">Clients actifs</div>
+<div class="font-label-md text-label-md font-extrabold text-tertiary">3 840</div>
+<span class="font-caption text-caption text-secondary/80">Commandes &lt; 90j</span>
+</div>
+<div class="p-xs">
+<div class="font-caption text-caption text-secondary">Récurrence</div>
+<div class="font-label-md text-label-md font-extrabold text-on-surface">2.4 comm.</div>
+<span class="font-caption text-caption text-secondary/80">Moyenne annuelle</span>
+</div>
+</div>
+<p class="font-caption text-caption text-secondary mb-md">
+        Authentification 100% via OTP SMS et tokens Laravel Sanctum. Zone prioritaire : Cotonou &amp; Grand Nokoué.
+      </p>
+</div>
+<div class="pt-sm border-t border-surface-container-high flex items-center justify-between">
+<span class="font-caption text-caption text-secondary">Taux d'attrition estimé : 4.1%</span>
+<a class="inline-flex items-center gap-xs px-md py-xs rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-sm text-label-sm font-bold transition-colors shadow-xs" href="/admin/clients">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="">Gérer les clients</span>
+</a>
+</div>
+</div>
+</div>
+<!-- 7. ABONNEMENTS & AVIS (AVEC TABLEAU DES AVIS SIGNALÉS) -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-lg mb-xl">
+<!-- Bloc Abonnements (1 col) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-xs">
+<span class="p-xs rounded-lg bg-primary-container/15 text-primary">
+<span class="material-symbols-outlined text-xl">card_membership</span>
+</span>
+<h2 class="font-title text-title text-on-surface font-bold">Abonnements Artisans</h2>
+</div>
+<span class="font-caption text-caption px-xs py-xxs rounded bg-primary-container/20 text-primary font-bold">5 000 FCFA/m</span>
+</div>
+<!-- Alerte de clarification modèle d'affaires -->
+<div class="p-sm rounded-lg bg-secondary-container/30 border border-secondary-container text-on-secondary-container mb-md text-body-sm">
+<div class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-base text-primary shrink-0 mt-0.5">info</span>
+<p class="font-caption text-caption text-secondary leading-snug">
+<strong>Rappel commercial :</strong> Concerne uniquement les forfaits mensuels/annuels de présence et de visibilité des artisans sur ProcheArtisan, <em>sans intermédiation financière ni prélèvement sur les devis de prestation</em>.
+          </p>
+</div>
+</div>
+<div class="space-y-sm mb-md">
+<div class="flex items-center justify-between p-xs rounded bg-surface-container-low">
+<div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="">Abonnements actifs</span>
+</div>
+<span class="font-label-md text-label-md font-extrabold text-primary">1 280</span>
+</div>
+<div class="flex items-center justify-between p-xs rounded bg-surface-container-low">
+<div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="">En cours de renouvellement</span>
+</div>
+<span class="font-label-md text-label-md font-extrabold text-amber-700">55</span>
+</div>
+<div class="flex items-center justify-between p-xs rounded bg-surface-container-low">
+<div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="">Expirés / Non renouvelés</span>
+</div>
+<span class="font-label-md text-label-md font-extrabold text-error">85</span>
+</div>
+</div>
+<div class="p-xs rounded bg-surface-container text-center">
+<span class="font-caption text-caption text-secondary">Recouvrement Mobile Money automatique :</span>
+<div class="font-label-sm text-label-sm font-bold text-on-surface mt-xxs">MTN MoMo &amp; Moov Money Bénin</div>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-surface-container-high">
+<a class="w-full inline-flex items-center justify-center gap-xs px-md py-xs rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-bold transition-colors" href="/admin/subscriptions">
+<span class="">Accéder à la gestion des abonnements</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Bloc Avis & Modération urgente (2 cols) -->
+<div class="xl:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm mb-sm">
+<div class="flex items-center gap-xs">
+<span class="p-xs rounded-lg bg-amber-100 text-amber-900">
+<span class="material-symbols-outlined text-xl">star_rate</span>
+</span>
+<div>
+<h2 class="font-title text-title text-on-surface font-bold">Avis Clients &amp; Modération Prioritaire</h2>
+<p class="font-caption text-caption text-secondary">Total <strong>4 520 avis</strong> · Note moyenne de la plateforme : <strong class="text-primary font-bold">4.82 / 5</strong></p>
+</div>
+</div>
+<span class="px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-bold flex items-center gap-xxs">
+<span class="material-symbols-outlined text-xs">report_problem</span> 3 avis signalés à traiter d'urgence
+        </span>
+</div>
+<!-- Tableau des 3 avis signalés -->
+<div class="overflow-x-auto mt-sm">
+<table class="w-full text-left text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-secondary font-label-sm text-label-sm uppercase tracking-wider text-xs">
+<th class="py-xs px-sm rounded-l-lg">Note &amp; Commentaire</th>
+<th class="py-xs px-sm">Artisan mis en cause</th>
+<th class="py-xs px-sm">Déclarant</th>
+<th class="py-xs px-sm rounded-r-lg text-right">Action Immédiate</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/60">
+<!-- Avis 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-sm px-sm max-w-xs">
+<div class="flex items-center gap-xxs text-amber-500 mb-xxs">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="font-bold text-xs">1 / 5</span>
+</div>
+<p class="font-caption text-caption text-on-surface font-medium italic line-clamp-2">
+                  "Tarif surfacturé hors devis et retard de 3h sans préavis."
+                </p>
+</td>
+<td class="py-sm px-sm">
+<div class="font-label-sm text-label-sm font-bold text-on-surface">Gaston Houndété</div>
+<span class="font-caption text-caption text-secondary">Plomberie · #ART-8821</span>
+</td>
+<td class="py-sm px-sm">
+<div class="font-label-sm text-label-sm text-on-surface font-semibold">Prosper A.</div>
+<span class="font-caption text-caption text-secondary">Client vérifié (Godomey)</span>
+</td>
+<td class="py-sm px-sm text-right">
+<button class="px-sm py-xxs rounded bg-error text-on-error hover:bg-red-700 font-label-sm text-label-sm font-bold transition-colors shadow-xs">
+                  Traiter
+                </button>
+</td>
+</tr>
+<!-- Avis 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-sm px-sm max-w-xs">
+<div class="flex items-center gap-xxs text-amber-500 mb-xxs">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="font-bold text-xs">1 / 5</span>
+</div>
+<p class="font-caption text-caption text-on-surface font-medium italic line-clamp-2">
+                  "Travail inachevé sur le disjoncteur et refus de délivrer un reçu."
+                </p>
+</td>
+<td class="py-sm px-sm">
+<div class="font-label-sm text-label-sm font-bold text-on-surface">Dossou M.</div>
+<span class="font-caption text-caption text-secondary">Électricité · #ART-7410</span>
+</td>
+<td class="py-sm px-sm">
+<div class="font-label-sm text-label-sm text-on-surface font-semibold">Société BEN-IMMO</div>
+<span class="font-caption text-caption text-secondary">Client Pro (Cadjehoun)</span>
+</td>
+<td class="py-sm px-sm text-right">
+<button class="px-sm py-xxs rounded bg-error text-on-error hover:bg-red-700 font-label-sm text-label-sm font-bold transition-colors shadow-xs">
+                  Traiter
+                </button>
+</td>
+</tr>
+<!-- Avis 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-sm px-sm max-w-xs">
+<div class="flex items-center gap-xxs text-amber-500 mb-xxs">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="font-bold text-xs">2 / 5</span>
+</div>
+<p class="font-caption text-caption text-on-surface font-medium italic line-clamp-2">
+                  "Propos discourtois lors de l'intervention à domicile."
+                </p>
+</td>
+<td class="py-sm px-sm">
+<div class="font-label-sm text-label-sm font-bold text-on-surface">Roland A.</div>
+<span class="font-caption text-caption text-secondary">Climatisation · #ART-6209</span>
+</td>
+<td class="py-sm px-sm">
+<div class="font-label-sm text-label-sm text-on-surface font-semibold">Chantal K.</div>
+<span class="font-caption text-caption text-secondary">Client vérifié (Fidjrossè)</span>
+</td>
+<td class="py-sm px-sm text-right">
+<button class="px-sm py-xxs rounded bg-error text-on-error hover:bg-red-700 font-label-sm text-label-sm font-bold transition-colors shadow-xs">
+                  Traiter
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-surface-container-high flex items-center justify-between">
+<span class="font-caption text-caption text-secondary">Conformité Charte de Qualité ProcheArtisan</span>
+<a class="inline-flex items-center gap-xxs font-label-sm text-label-sm font-bold text-primary hover:underline" href="/admin/reviews">
+<span class="">Consulter l'ensemble des 4 520 avis</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- 8. ACTIVITÉ RÉCENTE (FLUX CHRONOLOGIQUE EN DIRECT) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-lg mb-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm mb-md pb-xs border-b border-surface-container-high">
+<div class="flex items-center gap-xs">
+<span class="p-xxs rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-lg">history</span>
+</span>
+<h2 class="font-title text-title text-on-surface font-bold">Activité Récente en Direct</h2>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-caption text-caption text-secondary">Flux temps réel (WebSockets / Pusher)</span>
+</div>
+</div>
+<div class="space-y-sm">
+<!-- Événement 1 : Nouvel artisan inscrit -->
+<div class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="p-xs rounded-full bg-primary-container/20 text-primary mt-xxs shrink-0">
+<span class="material-symbols-outlined text-lg">person_add</span>
+</div>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Nouvel artisan inscrit au répertoire</div>
+<p class="font-caption text-caption text-secondary">
+<strong>Komi Badarou</strong> (Serrurier Métallier, Calavi Arconville) a déposé ses pièces justificatives (CIP &amp; IFU).
+          </p>
+</div>
+<span class="font-caption text-caption text-secondary shrink-0 font-medium">Il y a 6 min</span>
+</div>
+</div>
+<!-- Événement 2 : Avis 5 étoiles déposé -->
+<div class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="p-xs rounded-full bg-amber-100 text-amber-900 mt-xxs shrink-0">
+<span class="material-symbols-outlined text-lg">grade</span>
+</div>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Avis 5 étoiles validé</div>
+<p class="font-caption text-caption text-secondary">
+            Client <strong>Mireille T.</strong> pour l'artisan <strong>Faustin Ahodégbé</strong> (Électricien) : <em>"Ponctuel, pro et dépannage soigné."</em>
+</p>
+</div>
+<span class="font-caption text-caption text-secondary shrink-0 font-medium">Il y a 14 min</span>
+</div>
+</div>
+<!-- Événement 3 : Demande urgente de plomberie -->
+<div class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="p-xs rounded-full bg-tertiary-container/20 text-tertiary mt-xxs shrink-0">
+<span class="material-symbols-outlined text-lg">crisis_alert</span>
+</div>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Demande urgente de plomberie publiée</div>
+<p class="font-caption text-caption text-secondary">
+            Prestation demandée à <strong>Cotonou (Haie Vive)</strong> : <em>Remplacement mitigeur et colonne de douche</em> — assignée à <strong>Koffi E.</strong>
+</p>
+</div>
+<span class="font-caption text-caption text-secondary shrink-0 font-medium">Il y a 28 min</span>
+</div>
+</div>
+<!-- Événement 4 : Artisan validé par l'admin -->
+<div class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="p-xs rounded-full bg-primary text-on-primary mt-xxs shrink-0">
+<span class="material-symbols-outlined text-lg">verified</span>
+</div>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Artisan agréé et validé par l'administrateur</div>
+<p class="font-caption text-caption text-secondary">
+            Super-Admin Marc H. a validé l'agrément professionnel de <strong>Sèdjro Kossou</strong> (#ART-9042, Menontin).
+          </p>
+</div>
+<span class="font-caption text-caption text-secondary shrink-0 font-medium">Il y a 45 min</span>
+</div>
+</div>
+<!-- Événement 5 : Renouvellement MTN Mobile Money -->
+<div class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="p-xs rounded-full bg-secondary-container text-on-secondary-container mt-xxs shrink-0">
+<span class="material-symbols-outlined text-lg">payments</span>
+</div>
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Renouvellement d'abonnement réussi via MTN MoMo</div>
+<p class="font-caption text-caption text-secondary">
+            Artisan <strong>Dénis Lawson</strong> · Forfait mensuel visibilité <strong>5 000 FCFA</strong> encaissé avec succès (Réf: MM-202610-8912).
+          </p>
+</div>
+<span class="font-caption text-caption text-secondary shrink-0 font-medium">Il y a 1h 05m</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. ARCHITECTURE ANGULAR & SÉCURITÉ RBAC -->
+<div class="bg-surface-container rounded-xl p-lg shadow-sm border border-surface-container-high">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md mb-md pb-md bg-surface-container-lowest/70 -mx-lg -mt-lg p-lg rounded-t-xl border-b border-surface-container-high">
+<div class="flex items-center gap-sm">
+<div class="p-xs rounded-xl bg-primary text-on-primary shadow-xs">
+<span class="material-symbols-outlined text-xl">account_tree</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Architecture Technique Frontend &amp; Sécurité RBAC</h2>
+<p class="font-caption text-caption text-secondary">Documentation des interfaces Angular 18+, endpoints d'agrégation et verrouillage Laravel Sanctum</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<span class="px-xs py-xxs rounded bg-secondary-container text-on-secondary-container font-caption text-caption font-bold uppercase">
+        Angular v18.2
+      </span>
+<span class="px-xs py-xxs rounded bg-primary-container text-on-primary font-caption text-caption font-bold uppercase">
+        Sanctum v11
+      </span>
+<span class="px-xs py-xxs rounded bg-surface-container-highest text-on-surface font-caption text-caption font-bold font-mono">
+        RBAC: super-admin
+      </span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Colonne 1 : API & Endpoint de supervision -->
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm flex flex-col justify-between border border-surface-container-high">
+<div>
+<div class="flex items-center gap-xs mb-xs text-primary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-lg">api</span>
+<span class="">Endpoint Centralisé API</span>
+</div>
+<p class="font-caption text-caption text-secondary mb-sm">Agrégation des métriques en un seul appel optimisé.</p>
+<div class="p-xs rounded bg-surface-container-low font-mono text-xs text-on-surface space-y-xxs border border-outline-variant/20">
+<div class="text-primary font-bold">GET /api/admin/dashboard</div>
+<div class="text-secondary text-[11px] leading-relaxed">
+            - stats_kpi: {artisans, clients, requests, subs}<br>
+            - urgent_actions: {pending_kyc, flagged_reviews, disputes}<br>
+            - requests_breakdown: {pending, accepted, done, rejected, dispute}<br>
+            - live_feed: recent_activities[]
+          </div>
+</div>
+</div>
+<div class="mt-sm pt-xs font-caption text-caption text-secondary border-t border-surface-container-high">
+        Contrôleur : <code class="text-on-surface font-mono">AdminDashboardController@index</code>
+</div>
+</div>
+<!-- Colonne 2 : Arborescence Angular -->
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm flex flex-col justify-between border border-surface-container-high">
+<div>
+<div class="flex items-center gap-xs mb-xs text-tertiary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-lg">alt_route</span>
+<span class="">Routage &amp; Composants Angular</span>
+</div>
+<p class="font-caption text-caption text-secondary mb-sm">Composants standalone &amp; Signals Store réactifs.</p>
+<div class="font-mono text-xs text-on-surface space-y-xxs">
+<div class="text-secondary">/src/app/admin/</div>
+<div class="pl-xs flex flex-col gap-xxs text-xs">
+<span class="">├── <strong class="text-primary">DashboardComponent</strong> (route /admin/dashboard)</span>
+<span class="">├── <strong>AdminQuickActionsComponent</strong></span>
+<span class="">├── <strong>AdminPriorityAlertsComponent</strong></span>
+<span class="">├── <strong>RequestStatusChartComponent</strong></span>
+<span class="">└── <strong>ReviewsModerationTableComponent</strong></span>
+</div>
+</div>
+</div>
+<div class="mt-sm pt-xs font-caption text-caption text-secondary border-t border-surface-container-high">
+        Module : <code class="text-on-surface font-mono">admin.routes.ts (Standalone)</code>
+</div>
+</div>
+<!-- Colonne 3 : Garde & RBAC Backend -->
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm flex flex-col justify-between border border-surface-container-high">
+<div>
+<div class="flex items-center gap-xs mb-xs text-on-surface font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-lg text-primary">security</span>
+<span class="">Garde Frontend &amp; Middleware RBAC</span>
+</div>
+<p class="font-caption text-caption text-secondary mb-sm">Double verrouillage client &amp; serveur.</p>
+<div class="space-y-xs text-body-sm font-body-sm">
+<div class="p-xs rounded bg-surface-container-low border border-outline-variant/20">
+<div class="font-label-sm text-label-sm font-bold text-on-surface">Client : AdminGuard (CanActivateFn)</div>
+<div class="font-caption text-caption text-secondary">Vérifie l'existence du Bearer token Sanctum et le rôle <code class="text-primary font-semibold font-mono">super-admin</code> avant routing.</div>
+</div>
+<div class="p-xs rounded bg-surface-container-low border border-outline-variant/20">
+<div class="font-label-sm text-label-sm font-bold text-on-surface">Backend : Middleware Laravel 11</div>
+<div class="font-caption text-caption font-mono text-xs text-primary font-bold">['auth:sanctum', 'role:admin|super-admin']</div>
+</div>
+</div>
+</div>
+<div class="mt-sm pt-xs font-caption text-caption text-secondary border-t border-surface-container-high">
+        Protection : <code class="text-on-surface font-mono">Session HttpOnly + Token Invalidation</code>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Toast Export -->
+<div class="fixed bottom-6 right-6 bg-inverse-surface text-inverse-on-surface px-md py-sm rounded-lg shadow-xl flex items-center gap-sm transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none" id="export-toast">
+<span class="material-symbols-outlined text-primary-fixed-dim">check_circle</span>
+<div>
+<div class="font-label-md text-label-md font-bold">Exportation du Tableau de Bord initiée</div>
+<div class="font-caption text-caption text-inverse-on-surface/80">Le rapport complet de supervision (/admin/dashboard) est en téléchargement.</div>
+</div>
+</div>
+<script>
+  function triggerExportToast() {
+    const toast = document.getElementById('export-toast');
+    if (!toast) return;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 3500);
+  }
+</script>
+</div></main></div>
+
+</body></html>

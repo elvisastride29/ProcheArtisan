@@ -1,0 +1,35 @@
+<main class="flex-1 p-6 lg:p-8 pb-16 bg-slate-50">
+  <div class="max-w-3xl mx-auto flex flex-col gap-6">
+    <div>
+      <h1 class="text-2xl font-extrabold">Zones d’intervention</h1>
+      <p class="text-sm text-slate-500 mt-1">Une zone principale est obligatoire pour la validation.</p>
+    </div>
+    @if (error) { <p class="text-rose-600 text-sm">{{ error }}</p> }
+    <form class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3" (ngSubmit)="add()">
+      <input class="h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="city" name="city" placeholder="Ville" />
+      <input class="h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="district" name="district" placeholder="Quartier (facultatif)" />
+      <label class="sm:col-span-2 text-sm flex items-center gap-2">
+        <input type="checkbox" [(ngModel)]="is_primary" name="primary" /> Zone principale
+      </label>
+      <button type="submit" class="h-11 px-5 rounded-lg bg-brand-500 text-white font-semibold sm:col-span-2 self-start">Ajouter</button>
+    </form>
+    @for (z of items; track z.id) {
+      <article class="bg-white rounded-xl p-5 border border-slate-100 shadow-sm flex items-center justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">{{ z.city }}{{ z.district ? ' · ' + z.district : '' }}</h2>
+          @if (z.is_primary) {
+            <span class="text-xs font-bold text-brand-700">Principale</span>
+          }
+        </div>
+        <div class="flex gap-3 text-sm">
+          @if (!z.is_primary) {
+            <button type="button" class="font-semibold text-brand-700" (click)="makePrimary(z)">Définir principale</button>
+          }
+          <button type="button" class="font-semibold text-rose-600" (click)="remove(z)">Supprimer</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="text-slate-500">Aucune zone.</p>
+    }
+  </div>
+</main>

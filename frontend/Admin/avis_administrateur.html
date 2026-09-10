@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Page Avis — Espace Administrateur | ProcheArtisan</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eefdf5',
+              100: '#d7fae7',
+              500: '#0d8a58',
+              600: '#0b754a',
+              700: '#085d3b',
+              800: '#07482f',
+              900: '#053926',
+            },
+            admin: {
+              dark: '#0f172a',
+              sidebar: '#ffffff',
+              accent: '#0d8a58',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Scrollbar discrète */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden text-slate-800 antialiased bg-[#f8faff]">
+<!-- ========================================================================= -->
+<!-- SIDEBAR FIXE ET ÉPURÉ (Conforme aux spécifications ProcheArtisan Admin)   -->
+<!-- ========================================================================= -->
+<aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col shrink-0 select-none z-30 h-full">
+<!-- Header Sidebar : Logo de marque uniquement (pas de texte superflu) -->
+<div class="h-16 flex items-center px-6 border-b border-slate-100 shrink-0">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary-700 to-primary-500 flex items-center justify-center text-white shadow-sm shadow-primary-500/20">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-extrabold text-[17px] tracking-tight text-slate-900 leading-none">ProcheArtisan</span>
+<span class="text-[10px] font-semibold tracking-wider uppercase text-emerald-600 mt-1">Supervision</span>
+</div>
+</div>
+</div>
+<!-- Navigation List (Scrollable si besoin) -->
+<div class="flex-1 overflow-y-auto px-4 py-4 space-y-6 text-[13px] font-medium">
+<!-- Section VUE D'ENSEMBLE -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Vue d'ensemble</p>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#dashboard">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="9" rx="1" width="7" x="3" y="3"></rect>
+<rect height="5" rx="1" width="7" x="14" y="3"></rect>
+<rect height="9" rx="1" width="7" x="14" y="12"></rect>
+<rect height="5" rx="1" width="7" x="3" y="16"></rect>
+</svg>
+          Tableau de bord
+        </a>
+</div>
+<!-- Section UTILISATEURS -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Utilisateurs</p>
+<div class="space-y-0.5">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#artisans">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+              Artisans
+            </div>
+<span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-100 text-slate-600 shrink-0">128</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#clients">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+              Clients
+            </div>
+<span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-100 text-slate-600 shrink-0">540</span>
+</a>
+</div>
+</div>
+<!-- Section CATALOGUE -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Catalogue</p>
+<div class="space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#categories">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+<polyline points="2 17 12 22 22 17"></polyline>
+<polyline points="2 12 12 17 22 12"></polyline>
+</svg>
+            Catégories
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#services">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+</svg>
+            Services
+          </a>
+</div>
+</div>
+<!-- Section ACTIVITÉ (Avis ACTIF) -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Activité</p>
+<div class="space-y-0.5">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#demandes">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+</svg>
+              Demandes
+            </div>
+<span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-100 text-slate-600 shrink-0">8</span>
+</a>
+<!-- ÉLÉMENT ACTIF : Avis -->
+<a class="flex items-center justify-between px-3 py-2 rounded-lg bg-primary-500 text-white font-semibold shadow-sm shadow-primary-500/20" href="#avis">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+              Avis
+            </div>
+<span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-primary-700/50 text-emerald-100 shrink-0">3 sign.</span>
+</a>
+</div>
+</div>
+<!-- Section ABONNEMENTS -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Abonnements</p>
+<div class="space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#abonnements">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="5"></rect>
+<line x1="2" x2="22" y1="10" y2="10"></line>
+</svg>
+            Abonnements
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#plans">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+            Plans
+          </a>
+</div>
+</div>
+<!-- Section ANALYSE -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Analyse</p>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#statistiques">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 3v18h18"></path>
+<path d="m19 9-5 5-4-4-3 3"></path>
+</svg>
+          Statistiques
+        </a>
+</div>
+<!-- Section SYSTÈME -->
+<div>
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Système</p>
+<div class="space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#notifications">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+</svg>
+            Notifications
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#parametres">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+            Paramètres
+          </a>
+</div>
+</div>
+<!-- Section COMPTE -->
+<div class="pt-2 border-t border-slate-100">
+<p class="px-2.5 mb-1.5 text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Compte</p>
+<div class="space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#profil">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+            Mon profil
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#securite">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+            Sécurité
+          </a>
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-rose-600 hover:bg-rose-50/70 transition-colors text-left font-medium" type="button">
+<svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+            Déconnexion
+          </button>
+</div>
+</div>
+</div>
+<!-- Footer Sidebar : Statut Système Bénin -->
+<div class="p-3.5 border-t border-slate-100 bg-slate-50/70 shrink-0">
+<div class="flex items-center justify-between text-[11px] text-slate-500">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-medium text-slate-600">Système opérationnel</span>
+</div>
+<span class="text-[10px] font-mono text-slate-400">Cotonou</span>
+</div>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- CONTENU PRINCIPAL DÉFILABLE AVEC HEADER FIXE                              -->
+<!-- ========================================================================= -->
+<div class="flex-1 flex flex-col h-full overflow-hidden bg-[#f8faff]">
+<!-- HEADER GLOBAL ADMINISTRATEUR -->
+<header class="h-16 bg-white border-b border-slate-200/80 px-8 flex items-center justify-between shrink-0 z-20">
+<!-- Breadcrumb & Route Technique -->
+<div class="flex items-center gap-3">
+<nav class="flex items-center gap-2 text-xs font-semibold text-slate-400">
+<span>ACTIVITÉ</span>
+<span class="text-slate-300">/</span>
+<span class="text-slate-800 font-bold">AVIS</span>
+<span class="text-slate-300">/</span>
+<span class="font-mono text-[11px] text-slate-400 font-normal">/admin/reviews</span>
+</nav>
+<span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          API Synced
+        </span>
+</div>
+<!-- Actions Droite : Cloche de notifications & Profil Super-Admin -->
+<div class="flex items-center gap-4">
+<!-- Bouton Notifications -->
+<button class="relative p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors" title="Notifications de modération" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+</svg>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+</button>
+<div class="h-5 w-px bg-slate-200"></div>
+<!-- Profil Administrateur -->
+<div class="flex items-center gap-3 pl-1">
+<div class="w-8 h-8 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center ring-2 ring-primary-500/30">
+            MH
+          </div>
+<div class="hidden sm:flex flex-col text-left">
+<span class="text-xs font-bold text-slate-800 leading-tight">Marc Houessou</span>
+<span class="text-[10px] font-medium text-slate-500 leading-tight">Super-Administrateur</span>
+</div>
+<svg class="w-4 h-4 text-slate-400 ml-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+</div>
+</header>
+<!-- ZONE DE CONTENU SCROLLABLE -->
+<main class="flex-1 overflow-y-auto px-8 py-6 space-y-6">
+<!-- EN-TÊTE DE PAGE & ACTIONS -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shadow-sm">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</div>
+<div>
+<h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Modération des Avis</h1>
+<p class="text-xs text-slate-500 mt-0.5">Consultez, supervisez et modérez les retours certifiés rédigés par les particuliers après prestation achevée.</p>
+</div>
+</div>
+</div>
+<!-- Outils & Export -->
+<div class="flex items-center gap-2.5">
+<!-- Toggle Simulation d'états pour le testeur / développeur -->
+<div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 text-[11px] font-medium text-slate-600">
+<button class="px-2.5 py-1 rounded-md bg-white text-slate-900 font-bold shadow-xs">Réel (248)</button>
+<button class="px-2 py-1 rounded-md hover:text-slate-900 text-slate-500">Vide</button>
+<button class="px-2 py-1 rounded-md hover:text-slate-900 text-slate-500">Erreur</button>
+</div>
+<!-- Bouton Export CSV (si prévu par backend) -->
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors shadow-xs" type="button">
+<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+            Exporter CSV
+          </button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- STATISTIQUES EN CARTES (GET /api/admin/reviews/stats)                  -->
+<!-- ===================================================================== -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Carte 1 : Total des avis -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex items-center justify-between">
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total des avis</span>
+<div class="text-2xl font-extrabold text-slate-900 mt-1">248</div>
+<div class="flex items-center gap-1.5 mt-1 text-[11px] text-emerald-600 font-medium">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="m18 15-6-6-6 6"></path>
+</svg>
+<span>+14 ce mois</span>
+<span class="text-slate-400 font-normal ml-1">100% prestations réelles</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+</div>
+</div>
+<!-- Carte 2 : Note moyenne globale -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex items-center justify-between">
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Note moyenne globale</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-2xl font-extrabold text-slate-900">4.78</span>
+<span class="text-xs font-medium text-slate-400">/ 5.0</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-amber-300" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<span class="text-[11px] text-slate-500 font-semibold ml-1">94% positifs (≥4★)</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</div>
+</div>
+<!-- Carte 3 : Avis signalés (Priorité modération) -->
+<div class="bg-white rounded-xl border border-rose-200 p-5 shadow-xs flex items-center justify-between relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-rose-500"></div>
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+              Avis signalés
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+</span>
+<div class="text-2xl font-extrabold text-rose-700 mt-1">3</div>
+<div class="text-[11px] text-rose-600/90 font-medium mt-1 flex items-center gap-1">
+<span>Action de modération requise</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+<line x1="4" x2="4" y1="22" y2="15"></line>
+</svg>
+</div>
+</div>
+<!-- Carte 4 : Avis visibles / Masqués -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex items-center justify-between">
+<div>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avis actifs en ligne</span>
+<div class="text-2xl font-extrabold text-slate-900 mt-1">241</div>
+<div class="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 font-medium">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>241 visibles</span>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500">4 masqués</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- BANDEAU D'ALERTE : AVIS SIGNALÉS EN ATTENTE D'EXAMEN                  -->
+<!-- ===================================================================== -->
+<div class="bg-rose-50/70 border border-rose-200/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+<div class="flex items-start sm:items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+</div>
+<div>
+<h2 class="text-xs font-bold text-rose-900">3 avis font l'objet d'un signalement actif par les artisans</h2>
+<p class="text-[11px] text-rose-700 mt-0.5">Motifs enregistrés : propos diffamatoires, prestation contestée ou usurpation d'identité. Vous pouvez masquer ou rétablir la visibilité publique d'un avis.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-colors" type="button">
+            Filtrer les signalés (3)
+          </button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- ZONE DE RECHERCHE ET FILTRES MULTI-CRITÈRES                           -->
+<!-- ===================================================================== -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
+<!-- Ligne 1 : Barre de recherche serveur -->
+<div class="flex flex-col md:flex-row gap-3">
+<div class="relative flex-1">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</div>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50/60 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all" placeholder="Rechercher un client, un artisan, un service ou un mot-clé du commentaire..." type="text" value=""/>
+</div>
+<!-- Filtres Sélecteurs : Statut de Modération, Note, Période, Service -->
+<div class="flex flex-wrap items-center gap-2">
+<!-- Statut de Modération -->
+<select class="px-3 py-2 bg-slate-50/60 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+<option value="all">Tous les statuts</option>
+<option selected="" value="flagged">Signalés (3)</option>
+<option value="visible">Visibles (241)</option>
+<option value="hidden">Masqués (4)</option>
+</select>
+<!-- Note (Étoiles) -->
+<select class="px-3 py-2 bg-slate-50/60 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+<option value="all">Toutes les notes</option>
+<option value="5">5 étoiles ★★★★★</option>
+<option value="4">4 étoiles ★★★★☆</option>
+<option value="3">3 étoiles ★★★☆☆</option>
+<option value="2">2 étoiles ★★☆☆☆</option>
+<option value="1">1 étoile ★☆☆☆☆</option>
+</select>
+<!-- Service / Filière -->
+<select class="px-3 py-2 bg-slate-50/60 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+<option value="all">Tous les services</option>
+<option value="elec">Électricité du bâtiment</option>
+<option value="plomb">Plomberie sanitaire</option>
+<option value="clim">Climatisation &amp; Froid</option>
+<option value="menuis">Menuiserie &amp; Agencement</option>
+<option value="peint">Peinture &amp; Décoration</option>
+</select>
+<!-- Période -->
+<select class="px-3 py-2 bg-slate-50/60 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500">
+<option value="all">Toutes les dates</option>
+<option value="today">Aujourd’hui</option>
+<option value="7d">7 derniers jours</option>
+<option value="30d">30 derniers jours</option>
+<option value="custom">Période personnalisée</option>
+</select>
+<!-- Bouton Réinitialiser -->
+<button class="p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors" title="Réinitialiser les filtres" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+<path d="M21 3v5h-5"></path>
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+<path d="M3 21v-5h5"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Ligne 2 : Chips de filtres rapides & Tri serveur -->
+<div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Filtres rapides :</span>
+<button class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-200">Signalés uniquement (3)</button>
+<button class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/80 transition-colors">Avis 1 et 2 étoiles</button>
+<button class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/80 transition-colors">Masqués par l'admin (4)</button>
+<button class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/80 transition-colors">Avis récents (&lt; 48h)</button>
+</div>
+<!-- Tri -->
+<div class="flex items-center gap-1.5 text-slate-500">
+<span>Trier par :</span>
+<select class="bg-transparent font-bold text-slate-800 border-none p-0 focus:ring-0 cursor-pointer">
+<option value="recent">Plus récents (publication)</option>
+<option value="oldest">Plus anciens</option>
+<option value="rating_asc">Note : Moins bonne en premier</option>
+<option value="rating_desc">Note : Meilleure en premier</option>
+<option value="flags">Signalements prioritaires</option>
+</select>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- TABLE DES AVIS (AdminDataTableComponent)                              -->
+<!-- ===================================================================== -->
+<div class="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+<!-- En-tête du tableau avec compteurs réels -->
+<div class="px-6 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/40">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Liste des avis modérés</span>
+<span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-[11px] font-bold">248 au total</span>
+</div>
+<div class="text-[11px] text-slate-400">
+            Affichage des résultats 1 à 6 sur 248
+          </div>
+</div>
+<!-- Table responsive -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-slate-50/75 border-b border-slate-200/70 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+<th class="py-3 px-4 w-12 text-center">Réf.</th>
+<th class="py-3 px-4">Client (Auteur)</th>
+<th class="py-3 px-4">Artisan concerné</th>
+<th class="py-3 px-4">Service &amp; Prestation</th>
+<th class="py-3 px-4 w-32">Note</th>
+<th class="py-3 px-4">Commentaire certifié</th>
+<th class="py-3 px-4 w-28">Date</th>
+<th class="py-3 px-4 w-28">Statut</th>
+<th class="py-3 px-4 w-24 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- LIGNE 1 : AVIS SIGNALÉ (Commentaire contesté / modération requise) -->
+<tr class="hover:bg-rose-50/30 transition-colors bg-rose-50/10">
+<td class="py-3.5 px-4 font-mono text-[11px] font-semibold text-slate-500 text-center">
+                  #AV-892
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs ring-1 ring-slate-300">
+                      MK
+                    </div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#client-detail">Michel Kouassi</a>
+<span class="text-[10px] text-slate-400 flex items-center gap-1">
+                        +229 97 12 34 **
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" title="OTP Vérifié"></span>
+</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center shrink-0 text-xs overflow-hidden">
+<img alt="Codjo Mensah" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#artisan-detail">Codjo Mensah</a>
+<span class="text-[10px] text-slate-500">Électricien BTP (Cotonou)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div>
+<span class="font-medium text-slate-800 block">Dépannage tableau électrique</span>
+<a class="text-[10px] font-mono text-primary-600 hover:underline" href="#demande-PA-2026-00342">Demande PA-2026-00342</a>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<div class="flex text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<span class="font-extrabold text-slate-900">1.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<p class="text-slate-700 truncate" title="« L'artisan est arrivé avec 3h de retard et n'a même pas fini de brancher le disjoncteur différentiel. Prestation bâclée, à éviter absolument. »">
+                    « L'artisan est arrivé avec 3h de retard et n'a même pas fini de brancher le disjoncteur différentiel... »
+                  </p>
+<!-- Signalement motif réel backend -->
+<div class="mt-1 flex items-center gap-1.5 text-[10px] text-rose-600 font-semibold">
+<svg class="w-3 h-3 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+<line x1="4" x2="4" y1="22" y2="15"></line>
+</svg>
+<span>Signalé par l'artisan : « Propos dénigrants non conformes au rapport technique »</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500 text-[11px] whitespace-nowrap">
+                  12 Mai 2026<br/>
+<span class="text-slate-400 text-[10px]">16:45 (Cotonou)</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                    Signalé
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition-colors" title="Examiner le signalement" type="button">
+                      Voir
+                    </button>
+<!-- Menu modération rapide -->
+<button class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100" title="Actions de modération" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle>
+</svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- LIGNE 2 : AVIS VISIBLE (5 étoiles, certifié conforme) -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-4 font-mono text-[11px] font-semibold text-slate-500 text-center">
+                  #AV-891
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-xs">
+                      SD
+                    </div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#client-detail">Sèdjro Dossou</a>
+<span class="text-[10px] text-slate-400 flex items-center gap-1">
+                        +229 97 44 12 **
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" title="OTP Vérifié"></span>
+</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center shrink-0 text-xs overflow-hidden">
+<img alt="Koffi Badou" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#artisan-detail">Koffi Badou</a>
+<span class="text-[10px] text-slate-500">Plombier sanitaire (Godomey)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div>
+<span class="font-medium text-slate-800 block">Réparation fuite sous évier</span>
+<a class="text-[10px] font-mono text-primary-600 hover:underline" href="#demande-PA-2026-00341">Demande PA-2026-00341</a>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<div class="flex text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<span class="font-extrabold text-slate-900">5.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<p class="text-slate-700 truncate" title="« Travail impeccable. Koffi est intervenu très rapidement à Calavi, a diagnostiqué le problème de joint usé et tout est rentré dans l'ordre en moins d'une heure. Devis clair et respecté. »">
+                    « Travail impeccable. Koffi est intervenu très rapidement à Calavi, a diagnostiqué le problème de joint usé... »
+                  </p>
+</td>
+<td class="py-3.5 px-4 text-slate-500 text-[11px] whitespace-nowrap">
+                  11 Mai 2026<br/>
+<span class="text-slate-400 text-[10px]">10:15 (Godomey)</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Visible
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition-colors" type="button">
+                      Voir
+                    </button>
+<button class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle>
+</svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- LIGNE 3 : AVIS MASQUÉ PAR MODÉRATION (Propos non conformes) -->
+<tr class="hover:bg-slate-100/50 transition-colors bg-slate-50/50 opacity-85">
+<td class="py-3.5 px-4 font-mono text-[11px] font-semibold text-slate-400 text-center">
+                  #AV-888
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 font-bold flex items-center justify-center shrink-0 text-xs">
+                      RA
+                    </div>
+<div>
+<span class="font-bold text-slate-700">Reine Akpakpa</span>
+<span class="text-[10px] text-slate-400 block">+229 66 18 ** **</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-700 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                      GA
+                    </div>
+<div>
+<span class="font-bold text-slate-800">Gildas Agbodjan</span>
+<span class="text-[10px] text-slate-500">Climatisation &amp; Froid</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div>
+<span class="font-medium text-slate-700 block">Pose split inverter 1.5 CV</span>
+<span class="text-[10px] font-mono text-slate-400">Demande PA-2026-00339</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<div class="flex text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<span class="font-extrabold text-slate-600">1.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<p class="text-slate-500 italic truncate" title="[Avis masqué par la modération le 10 Mai 2026 - Atteinte à la vie privée / Numéro personnel divulgué]">
+<span class="text-slate-400 font-normal">[Masqué]</span> « Diffamation et coordonnées personnelles publiées dans le commentaire »
+                  </p>
+<div class="text-[10px] text-slate-400 mt-0.5">Modéré par M. Houessou (Audit log #MOD-104)</div>
+</td>
+<td class="py-3.5 px-4 text-slate-400 text-[11px] whitespace-nowrap">
+                  09 Mai 2026<br/>
+<span class="text-slate-400 text-[10px]">Cotonou</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700 border border-slate-300">
+<svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" x2="23" y1="1" y2="23"></line></svg>
+                    Masqué
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-[11px] transition-colors" type="button">
+                      Voir
+                    </button>
+<!-- Rendre visible -->
+<button class="px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[10px] transition-colors" title="Rendre à nouveau visible" type="button">
+                      Rétablir
+                    </button>
+</div>
+</td>
+</tr>
+<!-- LIGNE 4 : AVIS VISIBLE 5 ÉTOILES (Carreleur Porto-Novo) -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-4 font-mono text-[11px] font-semibold text-slate-500 text-center">
+                  #AV-885
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center shrink-0 text-xs">
+                      FA
+                    </div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#client-detail">Fatouma Alassan</a>
+<span class="text-[10px] text-slate-400">+229 94 88 ** **</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center shrink-0 text-xs overflow-hidden">
+<img alt="Prosper Hounnou" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#artisan-detail">Prosper Hounnou</a>
+<span class="text-[10px] text-slate-500">Carreleur &amp; Finitions</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div>
+<span class="font-medium text-slate-800 block">Pose carrelage terrasse (35m²)</span>
+<a class="text-[10px] font-mono text-primary-600 hover:underline" href="#demande-PA-2026-00335">Demande PA-2026-00335</a>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<div class="flex text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<span class="font-extrabold text-slate-900">5.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<p class="text-slate-700 truncate" title="« Finitions exemplaires sur notre terrasse à Porto-Novo. Alignement des plinthes et joints réguliers. Très ponctuel et respectueux des délais convenus. »">
+                    « Finitions exemplaires sur notre terrasse à Porto-Novo. Alignement des plinthes et joints réguliers... »
+                  </p>
+</td>
+<td class="py-3.5 px-4 text-slate-500 text-[11px] whitespace-nowrap">
+                  08 Mai 2026<br/>
+<span class="text-slate-400 text-[10px]">Porto-Novo</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Visible
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition-colors" type="button">
+                      Voir
+                    </button>
+<button class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle>
+</svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- LIGNE 5 : AVIS SIGNALÉ 2 (Menuisier bois) -->
+<tr class="hover:bg-rose-50/30 transition-colors bg-rose-50/10">
+<td class="py-3.5 px-4 font-mono text-[11px] font-semibold text-slate-500 text-center">
+                  #AV-880
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                      EB
+                    </div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#client-detail">Évariste Bio</a>
+<span class="text-[10px] text-slate-400">+229 97 10 ** **</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center shrink-0 text-xs overflow-hidden">
+<img alt="Honoré Zannou" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#artisan-detail">Honoré Zannou</a>
+<span class="text-[10px] text-slate-500">Menuisier bois</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div>
+<span class="font-medium text-slate-800 block">Pose placard dressing</span>
+<a class="text-[10px] font-mono text-primary-600 hover:underline" href="#demande-PA-2026-00330">Demande PA-2026-00330</a>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<div class="flex text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<span class="font-extrabold text-slate-900">2.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<p class="text-slate-700 truncate" title="« Bois de qualité mais les mesures prises n'étaient pas les bonnes. Portes qui frottent sur le carrelage. Refuse de revenir ajuster sans supplément. »">
+                    « Bois de qualité mais les mesures prises n'étaient pas les bonnes. Portes qui frottent... »
+                  </p>
+<div class="mt-1 flex items-center gap-1.5 text-[10px] text-rose-600 font-semibold">
+<svg class="w-3 h-3 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+<line x1="4" x2="4" y1="22" y2="15"></line>
+</svg>
+<span>Signalé : « Contestation devis initial / ajustement déjà exécuté »</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-500 text-[11px] whitespace-nowrap">
+                  05 Mai 2026<br/>
+<span class="text-slate-400 text-[10px]">Abomey-Calavi</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                    Signalé
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition-colors" type="button">
+                      Voir
+                    </button>
+<button class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle>
+</svg>
+</button>
+</div>
+</td>
+</tr>
+<!-- LIGNE 6 : AVIS VISIBLE 4 ÉTOILES -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-4 font-mono text-[11px] font-semibold text-slate-500 text-center">
+                  #AV-876
+                </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-purple-100 text-purple-800 font-bold flex items-center justify-center shrink-0 text-xs">
+                      BL
+                    </div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#client-detail">Béatrice Lawson</a>
+<span class="text-[10px] text-slate-400">+229 95 32 ** **</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                      PM
+                    </div>
+<div>
+<a class="font-bold text-slate-900 hover:text-primary-600 transition-colors block" href="#artisan-detail">Paul Medegan</a>
+<span class="text-[10px] text-slate-500">Peintre décorateur</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div>
+<span class="font-medium text-slate-800 block">Peinture salon &amp; couloir</span>
+<span class="text-[10px] font-mono text-primary-600 hover:underline">Demande PA-2026-00318</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<div class="flex text-amber-500">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<svg class="w-3.5 h-3.5 fill-current text-slate-200" viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+</div>
+<span class="font-extrabold text-slate-900">4.0</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<p class="text-slate-700 truncate" title="« Rendu très soigné, bon choix des teintes mates. Un jour de retard sur la fin de chantier mais prévenu à l'avance. Bon professionnel. »">
+                    « Rendu très soigné, bon choix des teintes mates. Un jour de retard sur la fin de chantier... »
+                  </p>
+</td>
+<td class="py-3.5 px-4 text-slate-500 text-[11px] whitespace-nowrap">
+                  01 Mai 2026<br/>
+<span class="text-slate-400 text-[10px]">Cotonou Haie Vive</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Visible
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition-colors" type="button">
+                      Voir
+                    </button>
+<button class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle>
+</svg>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- =================================================================== -->
+<!-- PAGINATION SERVEUR (AdminPaginationComponent)                       -->
+<!-- =================================================================== -->
+<div class="px-6 py-4 border-t border-slate-200/80 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs">
+<div class="flex items-center gap-4 text-slate-500">
+<span>Affichage de <strong>1</strong> à <strong>6</strong> sur <strong>248</strong> avis</span>
+<div class="flex items-center gap-1.5">
+<span>Lignes :</span>
+<select class="bg-white border border-slate-200 rounded px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary-500">
+<option value="10">10</option>
+<option selected="" value="20">20</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+</div>
+<!-- Contrôles de navigation -->
+<div class="flex items-center gap-1">
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-400 hover:bg-slate-50 text-xs font-semibold disabled:opacity-50" disabled="">
+              Précédent
+            </button>
+<button class="w-8 h-8 rounded-lg bg-primary-500 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+              1
+            </button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs flex items-center justify-center transition-colors">
+              2
+            </button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs flex items-center justify-center transition-colors">
+              3
+            </button>
+<span class="px-1 text-slate-400">…</span>
+<button class="w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs flex items-center justify-center transition-colors">
+              13
+            </button>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors">
+              Suivant
+            </button>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- SECTION MODAL DE CONFIRMATION / DÉTAIL D'AUDIT EN CONTEXTE          -->
+<!-- ===================================================================== -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+<!-- Bloc Règles de Modération Légales & Déontologie ProcheArtisan -->
+<div class="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
+<div class="flex items-center gap-2.5 mb-3">
+<div class="w-7 h-7 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+</svg>
+</div>
+<h2 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Charte de modération &amp; Rôle administratif</h2>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+            Sur ProcheArtisan, chaque avis est <strong>strictement lié à une prestation terminée</strong> (vérification de la clé étrangère <code class="bg-slate-100 px-1 py-0.5 rounded text-[11px] font-mono text-slate-800">service_request_id</code> dans la table <code class="bg-slate-100 px-1 py-0.5 rounded text-[11px] font-mono text-slate-800">reviews</code>). 
+            L'administrateur <strong>ne peut en aucun cas réécrire</strong> ou modifier le texte ni la note attribuée par le client. Son rôle se limite à <strong>masquer</strong> un avis en cas d'infraction avérée (insultes, coordonnées privées, diffamation) ou à le <strong>maintenir en ligne</strong> si la critique est constructive et véridique.
+          </p>
+<div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Aucune suppression définitive sans audit log
+            </span>
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-500"></span>
+              Conformité APDP Bénin (Loi n°2017-20)
+            </span>
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              Double authentification RBAC
+            </span>
+</div>
+</div>
+<!-- Simulation du Dialogue de Modération (Exemple composant AdminConfirmDialogComponent) -->
+<div class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Aperçu modale d'action</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Sécurisé</span>
+</div>
+<h3 class="text-xs font-bold text-slate-900">Masquer un avis public ?</h3>
+<p class="text-[11px] text-slate-500 mt-1 leading-normal">
+              L'avis #AV-892 ne sera plus affiché sur le profil public de l'artisan. Cette action est réversible et sera consignée dans l'historique d'audit administrateur.
+            </p>
+<div class="mt-3">
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Motif de modération :</label>
+<select class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700">
+<option>Propos injurieux ou diffamatoires</option>
+<option>Divulgation de coordonnées personnelles</option>
+<option>Conflit de prestation en arbitrage</option>
+<option>Autre motif administratif légal</option>
+</select>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold transition-colors" type="button">
+              Annuler
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-xs" type="button">
+              Confirmer le masquage
+            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

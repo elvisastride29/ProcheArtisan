@@ -1,0 +1,70 @@
+@if (!hideChrome()) {
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant/30">
+    <div class="max-w-container-max mx-auto px-gutter-desktop h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xs">
+        <a class="flex items-center gap-xs focus:outline-none" routerLink="/">
+          <img alt="Logo ProcheArtisan" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X6ser3HsQSZUq2I80XTEPCNoDRVPo9LoBf7a03-SKbGoFvjtukOnj41Pyrfy8TxFBLohJVdnaMNaav5mUXzTIGIUVXu0pvJjD6hXu6uz5fNw4_cmaGkhZoMjyWm7YOW3EmVY5bFLIYNU1l0eQJMj5vENw4iCMyb2dctMiXmXoBXqxg16RDMZRWz9zJURyELJqfaFoaffnce1G7Dik05xjXEGzrDAqgRKxnJF6Sh1yYr_DC2VVeDIL3_Jg" />
+          <span class="font-title text-title text-on-surface font-bold tracking-tight">ProcheArtisan</span>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-lg">
+        <a routerLink="/" routerLinkActive="text-primary font-semibold" [routerLinkActiveOptions]="{ exact: true }" class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Accueil</a>
+        <a routerLink="/search" routerLinkActive="text-primary font-semibold" class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Trouver un artisan</a>
+        <a routerLink="/comment-ca-marche" routerLinkActive="text-primary font-semibold" class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Comment ça marche</a>
+        <a routerLink="/devenir-artisan" routerLinkActive="text-primary font-semibold" class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Devenir artisan</a>
+      </nav>
+      <div class="flex items-center gap-sm">
+        @if (auth.isLoggedIn()) {
+          <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-sm py-xs rounded-lg transition-colors" [routerLink]="auth.homeForRole()">Mon espace</a>
+          <button type="button" class="hidden sm:inline-flex items-center justify-center font-label-md text-label-md bg-primary hover:bg-primary-container text-on-primary px-md py-xs rounded-lg transition-colors shadow-sm" (click)="auth.logout()">Déconnexion</button>
+        } @else {
+          <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-sm py-xs rounded-lg transition-colors" routerLink="/login">Connexion</a>
+          <a class="hidden sm:inline-flex items-center justify-center font-label-md text-label-md bg-primary hover:bg-primary-container text-on-primary px-md py-xs rounded-lg transition-colors shadow-sm" routerLink="/register">Inscription</a>
+        }
+      </div>
+    </div>
+  </header>
+}
+<router-outlet />
+@if (!hideChrome()) {
+  <footer class="w-full bg-inverse-surface text-inverse-on-surface pt-2xl pb-xl">
+    <div class="max-w-container-max mx-auto px-gutter-desktop">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-outline-variant/20">
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center gap-xs">
+            <img alt="Logo ProcheArtisan" class="h-7 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/AEtjO1X6ser3HsQSZUq2I80XTEPCNoDRVPo9LoBf7a03-SKbGoFvjtukOnj41Pyrfy8TxFBLohJVdnaMNaav5mUXzTIGIUVXu0pvJjD6hXu6uz5fNw4_cmaGkhZoMjyWm7YOW3EmVY5bFLIYNU1l0eQJMj5vENw4iCMyb2dctMiXmXoBXqxg16RDMZRWz9zJURyELJqfaFoaffnce1G7Dik05xjXEGzrDAqgRKxnJF6Sh1yYr_DC2VVeDIL3_Jg" />
+            <span class="font-title text-title text-on-tertiary font-bold tracking-tight">ProcheArtisan</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-surface-variant/80 max-w-xs leading-relaxed">Trouvez facilement un artisan professionnel près de chez vous.</p>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h4 class="font-label-md text-label-md font-semibold text-on-tertiary tracking-wide uppercase">Navigation</h4>
+          <ul class="flex flex-col gap-xs">
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/">Accueil</a></li>
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/search">Trouver un artisan</a></li>
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/comment-ca-marche">Comment ça marche</a></li>
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/devenir-artisan">Devenir artisan</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h4 class="font-label-md text-label-md font-semibold text-on-tertiary tracking-wide uppercase">Aide &amp; Support</h4>
+          <ul class="flex flex-col gap-xs">
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/contact">Contact</a></li>
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/a-propos">À propos</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h4 class="font-label-md text-label-md font-semibold text-on-tertiary tracking-wide uppercase">Légal</h4>
+          <ul class="flex flex-col gap-xs">
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/a-propos">Conditions d'utilisation</a></li>
+            <li class="list-none"><a class="font-body-sm text-body-sm text-surface-variant/80 hover:text-on-tertiary transition-colors" routerLink="/a-propos">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-lg flex flex-col md:flex-row items-center justify-between gap-sm text-center md:text-left">
+        <p class="font-caption text-caption text-surface-variant/70">© 2026 ProcheArtisan. Tous droits réservés.</p>
+        <p class="font-caption text-caption text-surface-variant/70">Plateforme de mise en relation directe — aucun paiement d'artisan en ligne.</p>
+      </div>
+    </div>
+  </footer>
+}

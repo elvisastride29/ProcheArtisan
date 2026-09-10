@@ -1,0 +1,16 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-xl mx-auto bg-surface-container-lowest rounded-2xl p-lg shadow-sm flex flex-col gap-md">
+    <h1 class="font-headline-md">Mon profil</h1>
+    <p class="text-sm text-secondary">Identifiants d’opérateur. Les règles globales sont dans les <a class="text-primary font-bold underline" routerLink="/admin/settings">paramètres</a>.</p>
+    @if (auth.user(); as u) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <div><span class="font-caption text-outline">Prénom</span><p class="font-label-md">{{ u.first_name }}</p></div>
+        <div><span class="font-caption text-outline">Nom</span><p class="font-label-md">{{ u.last_name }}</p></div>
+        <div class="sm:col-span-2"><span class="font-caption text-outline">E-mail</span><p class="font-label-md">{{ u.email }}</p></div>
+        <div><span class="font-caption text-outline">Rôle</span><p class="font-label-md">Admin</p></div>
+        <div><span class="font-caption text-outline">Statut</span><p class="font-label-md">{{ u.account_status }}</p></div>
+      </div>
+    }
+    <a class="text-primary font-label-md font-bold" routerLink="/admin/security">Sécurité</a>
+  </div>
+</main>

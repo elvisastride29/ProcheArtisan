@@ -1,0 +1,92 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="flex flex-col w-full gap-xl">
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+      <div class="flex flex-col gap-xxs">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Bonjour, {{ firstName() }}</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Que souhaitez-vous faire aujourd'hui ?</p>
+      </div>
+    </header>
+    <section class="relative overflow-hidden rounded-2xl bg-surface-container-lowest p-xl shadow-md">
+      <div class="relative z-10 flex flex-col gap-lg">
+        <div class="flex flex-col gap-xxs max-w-2xl">
+          <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Trouver un artisan certifié</span>
+          <h2 class="font-headline-md text-headline-md text-on-surface">Quel artisan recherchez-vous ?</h2>
+        </div>
+        <form class="flex flex-col lg:flex-row gap-sm bg-surface-container-low p-xs rounded-xl" (ngSubmit)="goSearch()">
+          <div class="flex-1 flex items-center gap-xs px-sm py-xs bg-surface-container-lowest rounded-lg shadow-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]">handyman</span>
+            <div class="flex flex-col flex-1 min-w-0">
+              <label class="font-caption text-caption text-outline font-semibold">Prestation ou métier</label>
+              <input class="w-full bg-transparent font-body-md text-body-md focus:outline-none" name="q" [(ngModel)]="q" placeholder="Ex. Plombier, électricien..." />
+            </div>
+          </div>
+          <div class="flex-1 flex items-center gap-xs px-sm py-xs bg-surface-container-lowest rounded-lg shadow-sm">
+            <span class="material-symbols-outlined text-tertiary text-[22px]">location_on</span>
+            <div class="flex flex-col flex-1 min-w-0">
+              <label class="font-caption text-caption text-outline font-semibold">Localisation</label>
+              <input class="w-full bg-transparent font-body-md text-body-md focus:outline-none" name="city" [(ngModel)]="city" placeholder="Ex. Cotonou, Dakar..." />
+            </div>
+          </div>
+          <button class="inline-flex items-center justify-center gap-xs px-xl py-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md shadow-sm" type="submit">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+            <span>Rechercher</span>
+          </button>
+        </form>
+      </div>
+    </section>
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+      <div class="p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+        <span class="font-label-md text-on-surface-variant">Demandes en attente</span>
+        <p class="font-headline-lg text-on-surface font-extrabold mt-sm">{{ count('pending') }}</p>
+      </div>
+      <div class="p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+        <span class="font-label-md text-on-surface-variant">Demandes acceptées</span>
+        <p class="font-headline-lg text-primary font-extrabold mt-sm">{{ count('accepted') }}</p>
+      </div>
+      <div class="p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+        <span class="font-label-md text-on-surface-variant">Demandes terminées</span>
+        <p class="font-headline-lg text-on-surface font-extrabold mt-sm">{{ count('completed') }}</p>
+      </div>
+      <div class="p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+        <span class="font-label-md text-on-surface-variant">Avis publiés</span>
+        <p class="font-headline-lg text-on-surface font-extrabold mt-sm">{{ reviewsCount }}</p>
+      </div>
+    </section>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <section class="lg:col-span-8 flex flex-col gap-md rounded-2xl bg-surface-container-lowest p-xl shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-title text-on-surface font-bold">Mes demandes récentes</h3>
+          <a class="font-label-md text-primary font-semibold" routerLink="/client/requests">Voir toutes mes demandes</a>
+        </div>
+        <div class="flex flex-col gap-sm">
+          @for (r of requests.slice(0, 5); track r.id) {
+            <article class="flex flex-col sm:flex-row sm:items-center justify-between p-md rounded-xl bg-surface-container-low gap-md">
+              <div>
+                <h4 class="font-body-md font-semibold">{{ r.title }}</h4>
+                <span class="font-caption text-outline">{{ r.artisan_profile?.display_name }} · {{ r.created_at | date:'d MMM y' }}</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="px-sm py-xxs rounded-full bg-surface-container-high font-caption font-bold">{{ statusLabel(r.status) }}</span>
+                <a class="px-md py-xs rounded-lg bg-primary text-on-primary font-label-sm" [routerLink]="['/client/requests', r.id]">Détails</a>
+              </div>
+            </article>
+          } @empty {
+            <p class="font-body-md text-on-surface-variant">Aucune demande pour le moment.</p>
+          }
+        </div>
+      </section>
+      <section class="lg:col-span-4 flex flex-col gap-md rounded-2xl bg-surface-container-lowest p-lg shadow-sm">
+        <h3 class="font-title text-title font-bold">Artisans recommandés</h3>
+        @for (a of artisans; track a.id) {
+          <div class="p-md rounded-xl bg-surface-container-low flex flex-col gap-sm">
+            <div>
+              <h4 class="font-label-md font-bold">{{ a.display_name }}</h4>
+              <span class="font-body-sm text-on-surface-variant">{{ a.category?.name }}</span>
+            </div>
+            <a class="text-primary font-label-sm font-semibold" [routerLink]="['/client/artisans', a.id]">Voir le profil</a>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+</main>

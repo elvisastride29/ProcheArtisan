@@ -1,0 +1,22 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-3xl mx-auto flex flex-col gap-md">
+    <a class="text-primary font-label-sm font-bold" routerLink="/admin/requests">← Demandes</a>
+    @if (item) {
+      <div class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm flex flex-col gap-sm">
+        <div class="flex justify-between">
+          <h1 class="font-headline-md">{{ item.title }}</h1>
+          <span class="font-caption font-bold">{{ label(item.status) }}</span>
+        </div>
+        <p>{{ item.description }}</p>
+        <p class="text-sm text-secondary">{{ item.client_name_snapshot }} · {{ item.artisan_profile?.display_name }} · {{ item.service?.name }}</p>
+        <p class="text-xs text-outline">{{ item.city }} {{ item.district }} · {{ item.created_at | date:'d MMM y' }}</p>
+        @if (item.rejection_reason) { <p class="text-error">Refus artisan : {{ item.rejection_reason }}</p> }
+        @if (item.cancellation_reason) { <p class="text-error">Annulation : {{ item.cancellation_reason }}</p> }
+      </div>
+    } @else if (error) {
+      <p class="text-error">{{ error }}</p>
+    } @else {
+      <p>Chargement…</p>
+    }
+  </div>
+</main>

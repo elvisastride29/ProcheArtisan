@@ -1,0 +1,22 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="max-w-4xl mx-auto flex flex-col gap-lg">
+    <div class="flex items-center justify-between">
+      <h1 class="font-headline-md">Notifications</h1>
+      <button type="button" class="font-label-sm text-primary" (click)="markAll()">Tout marquer comme lu</button>
+    </div>
+    @for (n of items; track n.id) {
+      <article class="bg-surface-container-lowest rounded-xl p-lg shadow-sm flex justify-between gap-md" [class.opacity-60]="n.read_at">
+        <div>
+          <h2 class="font-title font-bold">{{ n.title }}</h2>
+          <p class="font-body-sm text-on-surface-variant">{{ n.body }}</p>
+          <p class="font-caption text-outline mt-xs">{{ n.created_at | date:'d MMM y HH:mm' }}</p>
+        </div>
+        @if (!n.read_at) {
+          <button type="button" class="font-label-sm text-primary shrink-0" (click)="mark(n)">Marquer lu</button>
+        }
+      </article>
+    } @empty {
+      <p class="font-body-md text-on-surface-variant">Aucune notification.</p>
+    }
+  </div>
+</main>

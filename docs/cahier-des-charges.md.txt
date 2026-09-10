@@ -1,0 +1,884 @@
+# PROCHÉARTISAN
+
+## Cahier des charges technique — Version 1
+
+### 1. Présentation du projet
+
+ProcheArtisan est une plateforme web permettant aux particuliers de trouver des artisans professionnels à proximité de leur zone d'intervention.
+
+La plateforme facilite la mise en relation entre :
+
+* les clients qui recherchent une prestation ;
+* les artisans qui proposent leurs services ;
+* l'équipe administratrice qui supervise la plateforme.
+
+Les principaux métiers ciblés sont notamment :
+
+* électricité ;
+* plomberie ;
+* climatisation et froid ;
+* menuiserie ;
+* peinture ;
+* maçonnerie ;
+* et autres métiers ajoutés ultérieurement.
+
+ProcheArtisan ne réalise pas la prestation elle-même et ne gère pas le paiement entre le client et l'artisan.
+
+La plateforme facilite principalement la recherche, la sélection et la mise en relation.
+
+---
+
+# 2. Objectifs
+
+## 2.1 Objectif principal
+
+Permettre à un client de trouver facilement un artisan correspondant à son besoin et de lui transmettre une demande de prestation.
+
+## 2.2 Objectifs secondaires
+
+* améliorer la visibilité des artisans professionnels ;
+* permettre aux clients de comparer les profils ;
+* permettre aux artisans de présenter leurs compétences ;
+* faciliter la gestion des demandes ;
+* permettre aux clients de laisser des avis après une prestation ;
+* permettre à ProcheArtisan de contrôler la qualité des profils ;
+* créer un modèle économique basé sur les abonnements des artisans.
+
+---
+
+# 3. Acteurs du système
+
+Le système possède trois acteurs principaux.
+
+## 3.1 Client
+
+Le client recherche un artisan et utilise la plateforme pour envoyer et suivre ses demandes.
+
+Principales actions :
+
+* créer un compte ;
+* se connecter ;
+* rechercher un artisan ;
+* filtrer les résultats ;
+* consulter un profil ;
+* consulter les services ;
+* envoyer une demande ;
+* suivre ses demandes ;
+* annuler une demande lorsque cela est autorisé ;
+* consulter l'historique ;
+* laisser un avis après une prestation terminée ;
+* gérer son profil ;
+* gérer ses notifications ;
+* gérer sa sécurité.
+
+---
+
+## 3.2 Artisan
+
+L'artisan utilise la plateforme pour présenter son activité et recevoir des demandes de clients.
+
+Principales actions :
+
+* créer un compte artisan ;
+* compléter son profil professionnel ;
+* sélectionner ses services ;
+* définir ses zones d'intervention ;
+* ajouter ses réalisations ;
+* recevoir des demandes ;
+* accepter une demande ;
+* refuser une demande ;
+* marquer une prestation comme terminée ;
+* consulter ses avis ;
+* gérer ses notifications ;
+* gérer son abonnement ;
+* gérer son compte et sa sécurité.
+
+---
+
+## 3.3 Administrateur
+
+L'administrateur supervise la plateforme.
+
+Principales actions :
+
+* consulter le tableau de bord ;
+* gérer les artisans ;
+* valider les artisans ;
+* refuser les artisans ;
+* suspendre ou réactiver un artisan ;
+* gérer les clients ;
+* gérer les catégories ;
+* gérer les services ;
+* superviser les demandes ;
+* modérer les avis ;
+* gérer les abonnements ;
+* gérer les plans d'abonnement ;
+* consulter les statistiques ;
+* gérer les notifications ;
+* gérer les paramètres globaux ;
+* gérer son profil ;
+* gérer sa sécurité.
+
+---
+
+# 4. Architecture fonctionnelle
+
+La plateforme est divisée en quatre grandes parties.
+
+## 4.1 Partie publique
+
+Accessible sans connexion :
+
+* Accueil
+* Trouver un artisan
+* Résultats de recherche
+* Profil public d'un artisan
+* Comment ça marche
+* Devenir artisan
+* À propos
+* Contact
+* Connexion
+* Inscription
+* Mot de passe oublié
+* Réinitialisation du mot de passe
+* Conditions d'utilisation
+* Politique de confidentialité
+
+---
+
+## 4.2 Espace Client
+
+Routes principales :
+
+```text
+/client/dashboard
+/client/search
+/client/requests
+/client/requests/:id
+/client/reviews
+/client/profile
+/client/notifications
+/client/settings
+/client/security
+```
+
+---
+
+## 4.3 Espace Artisan
+
+Routes principales :
+
+```text
+/artisan/dashboard
+/artisan/profile
+/artisan/services
+/artisan/achievements
+/artisan/requests
+/artisan/reviews
+/artisan/locations
+/artisan/notifications
+/artisan/subscription
+/artisan/account
+/artisan/settings
+/artisan/security
+```
+
+---
+
+## 4.4 Espace Administrateur
+
+Routes principales :
+
+```text
+/admin/dashboard
+
+/admin/artisans
+/admin/artisans/:id
+/admin/artisans/pending
+/admin/artisans/suspended
+/admin/artisans/:id/edit
+
+/admin/clients
+/admin/clients/:id
+/admin/clients/:id/edit
+
+/admin/categories
+/admin/services
+
+/admin/requests
+/admin/requests/:id
+
+/admin/reviews
+/admin/reviews/:id
+
+/admin/subscriptions
+/admin/subscription-plans
+
+/admin/statistics
+/admin/notifications
+/admin/settings
+
+/admin/profile
+/admin/security
+```
+
+---
+
+# 5. Recherche d'artisans
+
+Le client doit pouvoir rechercher un artisan à partir de son besoin.
+
+Exemples :
+
+```text
+Plombier
+Électricien
+Climaticien
+Menuisier
+Peintre
+Maçon
+```
+
+La recherche peut être combinée avec une zone géographique.
+
+Filtres prévus :
+
+* métier/catégorie ;
+* service ;
+* ville ;
+* zone ;
+* disponibilité si cette donnée est réellement disponible ;
+* note ;
+* artisan vérifié.
+
+Les résultats doivent être paginés côté serveur.
+
+Le frontend ne doit pas charger inutilement tous les artisans.
+
+---
+
+# 6. Profil public artisan
+
+Le profil public doit permettre au client de comprendre rapidement l'activité de l'artisan.
+
+Informations possibles :
+
+* photo ;
+* nom ;
+* profession ;
+* catégorie ;
+* badge vérifié ;
+* note moyenne ;
+* nombre d'avis ;
+* ville ;
+* zones d'intervention ;
+* description ;
+* expérience ;
+* spécialités ;
+* services ;
+* réalisations ;
+* avis.
+
+Actions principales :
+
+```text
+Demander une prestation
+Contacter l'artisan
+```
+
+Le bouton de contact ne doit être affiché que si les informations nécessaires existent.
+
+---
+
+# 7. Demande de prestation
+
+Une demande est créée par un client à destination d'un artisan.
+
+Informations principales :
+
+* client ;
+* artisan ;
+* service ;
+* titre ;
+* description ;
+* ville ;
+* quartier/zone ;
+* date souhaitée ;
+* heure souhaitée ;
+* photos facultatives ;
+* coordonnées du client ;
+* statut ;
+* date de création.
+
+La demande ne comporte pas de paiement de prestation.
+
+---
+
+# 8. Cycle de vie d'une demande
+
+Les statuts V1 sont :
+
+```text
+pending
+accepted
+rejected
+completed
+cancelled
+```
+
+Workflow principal :
+
+```text
+Client crée une demande
+        ↓
+pending
+        ↓
+Artisan accepte
+        ↓
+accepted
+        ↓
+Prestation réalisée
+        ↓
+completed
+        ↓
+Client peut laisser un avis
+```
+
+Alternative :
+
+```text
+pending
+   ↓
+rejected
+```
+
+ou :
+
+```text
+pending / accepted
+        ↓
+cancelled
+```
+
+Les transitions doivent être contrôlées côté Laravel.
+
+Angular ne doit pas pouvoir imposer directement un statut arbitraire.
+
+---
+
+# 9. Historique des demandes
+
+Les événements importants d'une demande peuvent être enregistrés.
+
+Exemples :
+
+```text
+Demande créée
+Demande reçue
+Demande acceptée
+Demande refusée
+Demande annulée
+Prestation terminée
+```
+
+Une table dédiée `request_events` pourra être utilisée.
+
+L'interface ne doit jamais afficher un événement qui n'existe pas réellement dans la base.
+
+---
+
+# 10. Avis
+
+Un avis est associé à une demande terminée.
+
+Règles :
+
+* seul le client concerné peut laisser l'avis ;
+* la demande doit être `completed` ;
+* une demande ne peut recevoir qu'un seul avis ;
+* note comprise entre 1 et 5 ;
+* commentaire limité à 500 caractères ;
+* l'avis concerne l'artisan.
+
+L'administrateur peut modérer les avis si le système de modération est activé.
+
+L'administrateur ne doit pas modifier artificiellement la note ou le commentaire.
+
+---
+
+# 11. Inscription des artisans
+
+L'inscription artisan se déroule en plusieurs étapes :
+
+```text
+1. Compte
+2. Activité
+3. Services
+4. Zone d'intervention
+5. Finalisation
+```
+
+Après inscription :
+
+```text
+Compte créé
+     ↓
+Profil en attente
+     ↓
+Validation administrative
+     ↓
+Profil vérifié
+```
+
+L'artisan peut être :
+
+```text
+pending
+verified
+rejected
+suspended
+```
+
+Le statut de validation doit rester distinct du statut de l'abonnement.
+
+---
+
+# 12. Abonnements
+
+Les abonnements concernent exclusivement les artisans.
+
+Ils permettent de financer la plateforme et peuvent conditionner la visibilité ou certains avantages selon les règles définies.
+
+Exemple :
+
+```text
+Artisan
+   ↓
+Choisit un plan
+   ↓
+Abonnement
+   ↓
+Avantages / visibilité
+```
+
+Les abonnements ne représentent pas le paiement des prestations.
+
+ProcheArtisan ne prélève pas de commission sur les prestations dans le MVP.
+
+Ne pas créer :
+
+* portefeuille client ;
+* portefeuille artisan ;
+* paiement de prestation ;
+* commission ;
+* checkout client.
+
+---
+
+# 13. Gestion des catégories
+
+Une catégorie représente un domaine d'activité.
+
+Exemples :
+
+```text
+Électricité
+Plomberie
+Climatisation
+Menuiserie
+Peinture
+Maçonnerie
+```
+
+Une catégorie possède plusieurs services.
+
+Relation :
+
+```text
+Category
+   │
+   └── Services
+```
+
+Une catégorie peut être désactivée sans supprimer les données historiques.
+
+---
+
+# 14. Gestion des services
+
+Un service représente une prestation concrète.
+
+Exemple :
+
+```text
+Catégorie : Plomberie
+
+Services :
+- Réparation de fuite
+- Installation de robinet
+- Débouchage de canalisation
+```
+
+Un artisan peut proposer plusieurs services.
+
+Un service peut être proposé par plusieurs artisans.
+
+Relation :
+
+```text
+Artisan
+   │
+   └── artisan_services ── Service
+```
+
+---
+
+# 15. Zones d'intervention
+
+Un artisan peut définir :
+
+* une zone principale ;
+* plusieurs zones secondaires.
+
+Une zone peut contenir :
+
+* ville ;
+* quartier/zone ;
+* éventuellement un rayon si cette fonctionnalité est réellement implémentée.
+
+La géolocalisation précise n'est pas obligatoire pour le MVP.
+
+Il ne faut pas créer une dépendance inutile à Google Maps ou à une API cartographique.
+
+---
+
+# 16. Réalisations
+
+Un artisan peut présenter ses réalisations professionnelles.
+
+Une réalisation peut contenir :
+
+* image ;
+* titre ;
+* catégorie ;
+* description ;
+* date ;
+* service associé ;
+* statut de publication.
+
+Les images doivent être stockées avec le système de fichiers Laravel Storage.
+
+Ne pas stocker les images directement en base64 dans MySQL.
+
+---
+
+# 17. Notifications
+
+Les notifications sont liées à des événements réels du système.
+
+Exemples :
+
+### Artisan
+
+* nouvelle demande ;
+* demande acceptée/refusée ;
+* demande annulée ;
+* avis reçu ;
+* abonnement bientôt expiré ;
+* abonnement expiré ;
+* profil validé ;
+* profil refusé ;
+* profil suspendu.
+
+### Client
+
+* demande acceptée ;
+* demande refusée ;
+* demande annulée ;
+* prestation terminée ;
+* possibilité de laisser un avis.
+
+### Administrateur
+
+* nouvel artisan à valider ;
+* avis signalé ;
+* événement important sur une demande ;
+* abonnement arrivant à expiration ;
+* information système.
+
+Aucune notification fictive ne doit être générée dans l'interface.
+
+---
+
+# 18. Administration
+
+L'administrateur est principalement un superviseur.
+
+Il peut :
+
+* consulter ;
+* valider ;
+* suspendre ;
+* réactiver ;
+* modérer ;
+* configurer ;
+* analyser.
+
+L'administrateur ne doit pas modifier arbitrairement les actions réalisées par les utilisateurs.
+
+Par exemple, sur une demande :
+
+```text
+Client → Demande → Artisan
+```
+
+L'admin supervise.
+
+Il ne devient pas automatiquement l'acteur qui accepte ou refuse la demande.
+
+---
+
+# 19. Authentification
+
+L'authentification sera basée sur Laravel Sanctum.
+
+Les utilisateurs possèdent un rôle :
+
+```text
+client
+artisan
+admin
+```
+
+Après connexion :
+
+```text
+client
+    ↓
+/client/dashboard
+
+artisan
+    ↓
+/artisan/dashboard
+
+admin
+    ↓
+/admin/dashboard
+```
+
+Les guards Angular améliorent l'expérience utilisateur mais ne constituent pas une sécurité suffisante.
+
+Laravel doit vérifier le rôle et les permissions sur chaque endpoint protégé.
+
+---
+
+# 20. Sécurité
+
+Principes :
+
+* mots de passe hashés par Laravel ;
+* authentification sécurisée ;
+* autorisation côté serveur ;
+* validation des données côté Laravel ;
+* protection des endpoints ;
+* contrôle des fichiers uploadés ;
+* protection contre les accès non autorisés ;
+* aucune donnée sensible dans les réponses API ;
+* aucune clé secrète dans Angular ;
+* aucune confiance accordée aux données envoyées par le frontend.
+
+Ne jamais retourner :
+
+* mot de passe ;
+* hash de mot de passe ;
+* token sensible ;
+* clé privée ;
+* données confidentielles inutiles.
+
+---
+
+# 21. Architecture technique
+
+## Frontend
+
+```text
+Angular
+TypeScript
+RxJS
+Angular Router
+Reactive Forms
+Tailwind CSS ou Angular Material
+```
+
+## Backend
+
+```text
+Laravel
+PHP
+Laravel Sanctum
+Eloquent ORM
+REST API
+```
+
+## Base de données
+
+```text
+MySQL
+```
+
+## Outils
+
+```text
+Git
+GitHub
+Cursor
+Postman ou Insomnia
+```
+
+---
+
+# 22. Structure générale du projet
+
+```text
+proche-artisan/
+│
+├── frontend/
+│   └── Angular
+│
+├── backend/
+│   └── Laravel
+│
+├── docs/
+│   ├── cahier-des-charges.md
+│   ├── use-cases.md
+│   ├── database.md
+│   ├── api.md
+│   ├── architecture.md
+│   └── business-rules.md
+│
+└── README.md
+```
+
+---
+
+# 23. Base de données initiale
+
+Les principales entités prévues sont :
+
+```text
+users
+artisan_profiles
+categories
+services
+artisan_services
+locations
+achievements
+service_requests
+request_events
+reviews
+subscription_plans
+subscriptions
+notifications
+```
+
+Le modèle relationnel détaillé sera défini dans un document séparé avant la création des migrations Laravel.
+
+---
+
+# 24. Règles importantes du MVP
+
+ProcheArtisan V1 doit rester volontairement simple.
+
+Ne pas intégrer pour le moment :
+
+* paiement des prestations ;
+* portefeuille électronique ;
+* commission ;
+* chat temps réel ;
+* appels vidéo ;
+* application mobile native ;
+* géolocalisation temps réel ;
+* système complexe de recommandation ;
+* intelligence artificielle ;
+* marketplace avec panier.
+
+Ces fonctionnalités pourront être étudiées dans des versions futures.
+
+---
+
+# 25. Priorité de développement
+
+Le développement doit suivre cet ordre :
+
+```text
+1. Modélisation du système
+2. Modèle de données
+3. Architecture Laravel
+4. Migrations MySQL
+5. Authentification
+6. API utilisateurs
+7. API catégories/services
+8. API artisans
+9. API demandes
+10. API avis
+11. API abonnements
+12. API notifications
+13. Frontend Angular
+14. Intégration des interfaces
+15. Tests
+16. Sécurité
+17. Déploiement
+```
+
+---
+
+# 26. Principe de développement avec Cursor
+
+Cursor sera utilisé comme assistant de développement et non comme générateur aveugle de toute la plateforme.
+
+Chaque module doit être :
+
+```text
+Conception
+   ↓
+Explication
+   ↓
+Instruction Cursor
+   ↓
+Développement
+   ↓
+Test
+   ↓
+Correction
+   ↓
+Validation
+```
+
+Aucune fonctionnalité importante ne doit être ajoutée sans vérifier qu'elle correspond au cahier des charges.
+
+---
+
+# 27. Objectif pédagogique
+
+Le projet doit également permettre au développeur de maîtriser progressivement :
+
+* modélisation UML ;
+* architecture applicative ;
+* conception de bases de données ;
+* relations SQL ;
+* API REST ;
+* authentification ;
+* autorisation ;
+* Laravel ;
+* Angular ;
+* TypeScript ;
+* gestion d'état et appels API ;
+* validation ;
+* sécurité ;
+* tests ;
+* Git/GitHub ;
+* déploiement.
+
+Le projet ne doit donc pas être uniquement un produit fonctionnel.
+
+Il doit constituer un véritable projet professionnel permettant de démontrer des compétences modernes en développement d'applications web.

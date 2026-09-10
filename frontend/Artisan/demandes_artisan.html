@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary-container":"#008654","secondary-container":"#dae2fd","on-surface":"#0b1c30","primary-fixed-dim":"#71dba1","on-tertiary-fixed-variant":"#004b73","surface-container-high":"#dce9ff","on-background":"#0b1c30","secondary-fixed":"#dae2fd","surface-container-lowest":"#ffffff","background":"#f8f9ff","on-tertiary-container":"#fdfcff","inverse-on-surface":"#eaf1ff","outline":"#6e7a71","error-container":"#ffdad6","surface-variant":"#d3e4fe","surface-container-highest":"#d3e4fe","error":"#ba1a1a","on-secondary":"#ffffff","on-tertiary":"#ffffff","tertiary-fixed-dim":"#93ccff","secondary":"#565e74","surface-dim":"#cbdbf5","on-primary":"#ffffff","on-tertiary-fixed":"#001d31","on-primary-container":"#f6fff5","primary-fixed":"#8ef8bc","on-error-container":"#93000a","on-secondary-container":"#5c647a","on-error":"#ffffff","on-primary-fixed":"#002111","on-secondary-fixed-variant":"#3f465c","on-surface-variant":"#3e4941","tertiary-fixed":"#cce5ff","on-primary-fixed-variant":"#005232","outline-variant":"#bdcabf","tertiary":"#006194","secondary-fixed-dim":"#bec6e0","primary":"#006a42","on-secondary-fixed":"#131b2e","tertiary-container":"#007bb9","surface-container-low":"#eff4ff","surface-container":"#e5eeff","surface":"#f8f9ff","surface-tint":"#006d43","surface-bright":"#f8f9ff","inverse-primary":"#71dba1","inverse-surface":"#213145"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter-mobile":"1rem","gutter-desktop":"1.5rem","xs":"0.5rem","sm":"0.75rem","lg":"1.5rem","md":"1rem","2xl":"3rem","xl":"2rem","container-max":"80rem","xxs":"0.25rem","3xl":"4rem"},"fontFamily":{"label-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"title":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"caption":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"]},"fontSize":{"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title":["18px",{"lineHeight":"26px","fontWeight":"600"}],"display-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"display":["44px",{"lineHeight":"52px","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"caption":["11px",{"lineHeight":"14px","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased">
+<!-- SIDEBAR STRUCTURE EXACTE SCREEN_3 -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto">
+<div class="flex flex-col">
+<!-- Header with official brand logo image -->
+<div class="h-16 flex items-center px-lg">
+<img alt="Brand logo. - Primary color: #0d8a58 - Font: plusJakartaSans - Mode: light - Roundness: rounded-md" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X4F4A4Pch6ZtOdB0G6-jymf8nh1BSldFvtTk4zG9f6C5XIbvzMbNh5QP3OidaWkNk9LESRCZo5dp144gHlRwersqSwmmteyEbzlZHyqMPE3WoZaoAIqs3HBO6ziwTybzQo_RGl2r8ytXeEJ8m9cm2JF9830Cit0HKVPajQ7pLzQZDnodYyvnLDQPBaWcsvzywx-BMuqcJbyN-Cj91o2LnPD5XGkVXu7pCHqm67eYhErkJydjQTfQ3q-8g"/>
+</div>
+<!-- Navigation links -->
+<nav class="flex flex-col gap-xxs px-md py-sm">
+<div class="px-sm pt-sm pb-xxs font-label-sm text-label-sm text-outline uppercase tracking-wider">Activité</div>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="tableau-de-bord" href="#">
+<span class="material-symbols-outlined text-[20px]">space_dashboard</span>
+<span class="">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="mon-profil-professionnel" href="#">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<span class="">Mon profil professionnel</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="mes-services" href="#">
+<span class="material-symbols-outlined text-[20px]">construction</span>
+<span class="">Mes services</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="mes-realisations" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span class="">Mes réalisations</span>
+</a>
+<!-- Active Item: Mes demandes -->
+<a class="flex items-center justify-between px-sm py-xs rounded-lg bg-primary-container text-on-primary-container font-semibold shadow-xs" data-path="mes-demandes" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span class="">Mes demandes</span>
+</div>
+<span class="px-xs py-[2px] rounded-full bg-primary text-on-primary font-caption text-caption font-bold">3</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="mes-avis" href="#">
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="">Mes avis</span>
+</a>
+<div class="px-sm pt-md pb-xxs font-label-sm text-label-sm text-outline uppercase tracking-wider">Mon activité</div>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="zones-d-intervention" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="">Zones d'intervention</span>
+</a>
+<a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="notifications" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="">Notifications</span>
+</div>
+<span class="px-xs py-[2px] rounded-full bg-tertiary-container text-on-tertiary-container font-caption text-caption">2</span>
+</a>
+<div class="px-sm pt-md pb-xxs font-label-sm text-label-sm text-outline uppercase tracking-wider">Abonnement</div>
+<a class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="mon-abonnement" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+<span class="">Mon abonnement</span>
+</div>
+<span class="px-xs py-[2px] rounded-full bg-primary-fixed text-on-primary-fixed font-caption text-caption font-semibold">Actif</span>
+</a>
+<div class="px-sm pt-md pb-xxs font-label-sm text-label-sm text-outline uppercase tracking-wider">Compte</div>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="mon-compte" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span class="">Mon compte</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="securite" href="#">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span class="">Sécurité</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="parametres" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="">Paramètres</span>
+</a>
+</nav>
+</div>
+<div class="p-md">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors font-label-md text-label-md" data-path="deconnexion" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA STRUCTURE SCREEN_3 -->
+<div class="pl-72">
+<!-- TOP HEADER -->
+<header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-xl">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Mes demandes</span>
+<div class="inline-flex items-center gap-xxs px-sm py-[3px] rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="">Profil vérifié</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button aria-label="Notifications" class="relative p-xs rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span>
+</button>
+<div class="flex items-center gap-sm pl-xs">
+<img alt="Jean K. Dossou" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ"/>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface leading-tight font-semibold">Jean K. Dossou</span>
+<span class="font-caption text-caption text-on-surface-variant leading-tight">Plomberie &amp; Sanitaire</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT -->
+<main class="relative pt-16 bg-background min-h-screen px-xl py-lg w-full">
+<div class="flex flex-col w-full gap-xl max-w-7xl mx-auto pb-2xl">
+<!-- PAGE HEADER BANNER -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div class="flex flex-col gap-xxs">
+<div class="flex items-center gap-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Mes demandes</h1>
+<span class="inline-flex items-center px-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">
+          21 au total
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Consultez et gérez les demandes de prestations reçues de vos clients.
+      </p>
+</div>
+<div class="flex items-center gap-sm">
+<a class="inline-flex items-center justify-center gap-xs px-lg py-xs h-11 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold shadow-xs transition-colors" data-path="mon-profil-professionnel" href="#">
+<span class="">Voir mon profil</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</header>
+<!-- KPI STATS CARDS -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- KPI 1 : En attente -->
+<div class="flex flex-col justify-between p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-caption text-caption uppercase font-semibold text-amber-700 tracking-wider">En attente</span>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-xxs">3</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">pending_actions</span>
+</div>
+</div>
+<div class="mt-md flex items-center gap-1.5 font-caption text-caption text-amber-800 font-medium">
+<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+<span class="">À traiter rapidement</span>
+</div>
+</div>
+<!-- KPI 2 : Acceptées -->
+<div class="flex flex-col justify-between p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-caption text-caption uppercase font-semibold text-primary tracking-wider">Acceptées</span>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-xxs">2</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="mt-md flex items-center gap-1.5 font-caption text-caption text-primary font-medium">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="">Contact client ouvert</span>
+</div>
+</div>
+<!-- KPI 3 : Terminées -->
+<div class="flex flex-col justify-between p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-caption text-caption uppercase font-semibold text-tertiary tracking-wider">Terminées</span>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-xxs">14</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[26px]">verified_user</span>
+</div>
+</div>
+<div class="mt-md flex items-center gap-1.5 font-caption text-caption text-tertiary font-medium">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="">Avis clients consultables</span>
+</div>
+</div>
+<!-- KPI 4 : Refusées -->
+<div class="flex flex-col justify-between p-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-caption text-caption uppercase font-semibold text-outline tracking-wider">Refusées</span>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-xxs">2</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">cancel</span>
+</div>
+</div>
+<div class="mt-md flex items-center gap-1.5 font-caption text-caption text-outline font-medium">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="">Historique conservé</span>
+</div>
+</div>
+</section>
+<!-- BANDEAU RAPPEL PAIEMENT DIRECT -->
+<aside class="flex items-start sm:items-center gap-md p-md rounded-xl bg-surface-container-low text-on-surface shadow-sm">
+<div class="w-9 h-9 rounded-lg bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">info</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold text-on-surface">Rappel transparence :</span> ProcheArtisan ne gère pas le paiement des prestations. Le règlement s'effectue directement entre vous et le client selon vos modalités habituelles.
+      </div>
+</aside>
+<!-- FILTER & SEARCH BAR -->
+<section class="flex flex-col gap-md p-md rounded-xl bg-surface-container-lowest shadow-sm">
+<!-- Top row: search & quick status tabs -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-md">
+<div class="relative flex-1 min-w-[260px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/20 focus:outline-none transition-shadow" id="search-requests" placeholder="Rechercher par client, service ou ville..." type="text"/>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-1 p-1 rounded-lg bg-surface-container-low text-label-sm font-label-sm overflow-x-auto">
+<button class="px-sm py-1.5 rounded-md bg-surface-container-lowest font-semibold text-on-surface shadow-sm whitespace-nowrap cursor-pointer" type="button">Tous (21)</button>
+<button class="flex items-center gap-1.5 px-sm py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors cursor-pointer" type="button">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="">En attente (3)</span>
+</button>
+<button class="px-sm py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors cursor-pointer" type="button">Acceptées (2)</button>
+<button class="px-sm py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors cursor-pointer" type="button">Terminées (14)</button>
+<button class="px-sm py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors cursor-pointer" type="button">Refusées (2)</button>
+</div>
+</div>
+<!-- Bottom row: filters dropdowns -->
+<div class="flex flex-wrap items-center gap-sm pt-xs border-t border-surface-container">
+<!-- Service filter -->
+<div class="relative">
+<select class="h-11 pl-sm pr-8 rounded-lg bg-surface-container-lowest text-label-md font-label-md text-on-surface appearance-none focus:ring-2 focus:ring-primary/20 focus:outline-none shadow-sm cursor-pointer">
+<option value="">Toutes les prestations</option>
+<option value="fuite">Réparation de fuite</option>
+<option value="chauffe-eau">Installation chauffe-eau</option>
+<option value="clim">Installation climatiseur split</option>
+<option value="sdb">Rénovation plomberie salle de bain</option>
+<option value="debouchage">Dépannage canalisation</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none">expand_more</span>
+</div>
+<!-- Période filter -->
+<div class="relative">
+<select class="h-11 pl-sm pr-8 rounded-lg bg-surface-container-lowest text-label-md font-label-md text-on-surface appearance-none focus:ring-2 focus:ring-primary/20 focus:outline-none shadow-sm cursor-pointer">
+<option value="ce-mois">Ce mois-ci</option>
+<option value="30j">30 derniers jours</option>
+<option value="tous">Toutes les dates</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none">calendar_month</span>
+</div>
+<!-- Tri filter -->
+<div class="relative">
+<select class="h-11 pl-sm pr-8 rounded-lg bg-surface-container-lowest text-label-md font-label-md text-on-surface appearance-none focus:ring-2 focus:ring-primary/20 focus:outline-none shadow-sm cursor-pointer">
+<option value="recent">Plus récente d'abord</option>
+<option value="ancien">Plus ancienne d'abord</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none">swap_vert</span>
+</div>
+<!-- Reset button -->
+<button class="ml-auto text-label-sm font-label-sm font-semibold text-outline hover:text-on-surface transition-colors flex items-center gap-1 py-1.5 px-sm rounded-lg hover:bg-surface-container-high cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span class="">Réinitialiser les filtres</span>
+</button>
+</div>
+</section>
+<!-- REQUESTS DATA TABLE (DESKTOP VIEW) -->
+<section class="hidden lg:block bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-container font-label-sm text-label-sm uppercase tracking-wider text-outline">
+<th class="py-3.5 px-5">Client</th>
+<th class="py-3.5 px-4">Service demandé</th>
+<th class="py-3.5 px-4">Date demande</th>
+<th class="py-3.5 px-4">Date souhaitée</th>
+<th class="py-3.5 px-4">Localisation</th>
+<th class="py-3.5 px-4">Statut</th>
+<th class="py-3.5 px-5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-md font-body-md">
+<!-- Row 1: En attente -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed font-bold text-xs flex items-center justify-center shrink-0">
+                  MA
+                </div>
+<div>
+<div class="font-semibold text-on-surface">Marcelle Agossa</div>
+<span class="font-caption text-caption text-outline">Contact masqué</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">
+<div class="flex flex-col">
+<span>Réparation fuite chauffe-eau</span>
+<span class="font-caption text-caption text-outline">Fuite importante sous cuve</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">12 mars 2026</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 font-semibold font-label-sm text-label-sm text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                Dès que possible
+              </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Cotonou, Haie Vive</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                En attente
+              </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">Voir</button>
+<button class="px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold bg-primary hover:bg-primary-container text-on-primary shadow-xs transition-colors" onclick="openAcceptModal('Marcelle Agossa', 'Réparation fuite chauffe-eau')" type="button">Accepter</button>
+<button class="px-2.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-outline hover:text-error hover:bg-error-container transition-colors border border-outline-variant" onclick="openRejectModal('Marcelle Agossa')" type="button">Refuser</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: En attente -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-fixed font-bold text-xs flex items-center justify-center shrink-0">
+                  TD
+                </div>
+<div>
+<div class="font-semibold text-on-surface">Théophile Dossou</div>
+<span class="font-caption text-caption text-outline">Contact masqué</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">
+<div class="flex flex-col">
+<span>Rénovation plomberie salle de bain</span>
+<span class="font-caption text-caption text-outline">Villa R+1 complète</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">11 mars 2026</td>
+<td class="py-4 px-4 text-on-surface whitespace-nowrap">15 mars 2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Abomey-Calavi, Arconville</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                En attente
+              </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">Voir</button>
+<button class="px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold bg-primary hover:bg-primary-container text-on-primary shadow-xs transition-colors" onclick="openAcceptModal('Théophile Dossou', 'Rénovation plomberie salle de bain')" type="button">Accepter</button>
+<button class="px-2.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-outline hover:text-error hover:bg-error-container transition-colors border border-outline-variant" onclick="openRejectModal('Théophile Dossou')" type="button">Refuser</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Acceptée -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-primary-container/5">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary font-bold text-xs flex items-center justify-center shrink-0">
+                  KB
+                </div>
+<div>
+<div class="font-semibold text-on-surface">Kofi Mensah Badou</div>
+<span class="font-caption text-caption text-primary font-semibold">+229 97 00 12 34</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">
+<div class="flex flex-col">
+<span>Installation climatiseur split</span>
+<span class="font-caption text-caption text-outline">Pose unité 1.5 CV</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">10 mars 2026</td>
+<td class="py-4 px-4 text-on-surface whitespace-nowrap">20 mars 2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Cotonou, Fidjrossè</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Acceptée
+              </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">Voir</button>
+<a class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold bg-primary hover:bg-primary-container text-on-primary shadow-xs transition-colors" href="https://wa.me/22997001234" target="_blank">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span>Contacter le client</span>
+</a>
+</div>
+</td>
+</tr>
+<!-- Row 4: Terminée -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-xs flex items-center justify-center shrink-0">
+                  SL
+                </div>
+<div>
+<div class="font-semibold text-on-surface">Sèna Lawson</div>
+<span class="font-caption text-caption text-outline">Mission clôturée</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-medium text-on-surface">
+<div class="flex flex-col">
+<span>Dépannage canalisation bouchée</span>
+<span class="font-caption text-caption text-outline">Intervention d'urgence</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">05 mars 2026</td>
+<td class="py-4 px-4 text-on-surface whitespace-nowrap">06 mars 2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Cotonou, Cadjèhoun</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                Terminée
+              </span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface bg-surface-container hover:bg-surface-container-high transition-colors" type="button">Voir détails</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Desktop Pagination -->
+<div class="px-5 py-3.5 bg-surface-container-low border-t border-surface-container flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<div>Affichage de <span class="font-semibold text-on-surface">1 à 4</span> sur <span class="font-semibold text-on-surface">21</span> demandes</div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-lowest text-outline cursor-not-allowed" disabled="" type="button">Précédent</button>
+<button class="px-3 py-1 rounded-md bg-primary text-on-primary font-semibold shadow-xs" type="button">1</button>
+<button class="px-3 py-1 rounded-md hover:bg-surface-container-high text-on-surface transition-colors" type="button">2</button>
+<button class="px-3 py-1 rounded-md hover:bg-surface-container-high text-on-surface transition-colors" type="button">3</button>
+<button class="px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high text-on-surface transition-colors" type="button">Suivant</button>
+</div>
+</div>
+</section>
+<!-- MOBILE CARDS VIEW (SMARTPHONES / TABLETS) -->
+<section class="lg:hidden flex flex-col gap-md">
+<!-- Card 1 Mobile : En attente -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed font-bold text-sm flex items-center justify-center shrink-0">
+              MA
+            </div>
+<div>
+<h3 class="font-bold text-on-surface text-sm">Marcelle Agossa</h3>
+<p class="font-caption text-caption text-outline">12 mars 2026</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+            En attente
+          </span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 text-xs flex flex-col gap-1">
+<div class="font-semibold text-on-surface">Réparation fuite chauffe-eau</div>
+<div class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">location_on</span>
+<span>Cotonou, Haie Vive</span>
+</div>
+<div class="text-amber-700 font-medium">Souhaitée : Dès que possible</div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="py-2 px-3 rounded-lg border border-outline-variant font-label-sm text-label-sm font-semibold text-on-surface hover:bg-surface-container-high transition-colors" onclick="openRejectModal('Marcelle Agossa')" type="button">
+            Refuser
+          </button>
+<button class="py-2 px-3 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-xs hover:bg-primary-container transition-colors" onclick="openAcceptModal('Marcelle Agossa', 'Réparation fuite chauffe-eau')" type="button">
+            Accepter
+          </button>
+</div>
+</div>
+<!-- Card 2 Mobile : Acceptée -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary font-bold text-sm flex items-center justify-center shrink-0">
+              KB
+            </div>
+<div>
+<h3 class="font-bold text-on-surface text-sm">Kofi Mensah Badou</h3>
+<p class="font-caption text-caption text-primary font-semibold">+229 97 00 12 34</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-primary-fixed text-on-primary-fixed">
+            Acceptée
+          </span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 text-xs flex flex-col gap-1">
+<div class="font-semibold text-on-surface">Installation climatiseur split</div>
+<div class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">location_on</span>
+<span>Cotonou, Fidjrossè</span>
+</div>
+<div class="text-on-surface-variant">Souhaitée : 20 mars 2026</div>
+</div>
+<a class="w-full py-2 px-3 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-xs flex items-center justify-center gap-1.5 hover:bg-primary-container transition-colors" href="https://wa.me/22997001234">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Contacter le client</span>
+</a>
+</div>
+</section>
+<!-- ACCORDÉON TECHNIQUE & ÉTATS SYSTÈMES -->
+<section class="mt-md rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full px-lg py-md flex items-center justify-between bg-surface-container-low hover:bg-surface-container transition-colors text-left cursor-pointer" onclick="document.getElementById('tech-specs-panel').classList.toggle('hidden'); document.getElementById('tech-chevron').classList.toggle('rotate-180')" type="button">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[22px] text-primary">developer_mode</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">États systèmes &amp; Spécifications techniques (Laravel 11 / Sanctum)</span>
+<span class="font-caption text-caption text-on-surface-variant">États vides, skeletons de chargement, état erreur et endpoints REST API.</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="tech-chevron">expand_more</span>
+</button>
+<div class="hidden p-lg flex flex-col gap-xl border-t border-surface-container" id="tech-specs-panel">
+<!-- Documentation API REST Sanctum -->
+<div class="p-md rounded-lg bg-surface-container-lowest flex flex-col gap-xs font-mono text-[12px] text-on-surface">
+<div class="flex items-center gap-xs text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">api</span>
+<span>Contrats d'API REST Laravel 11 / Sanctum :</span>
+</div>
+<ul class="space-y-1 text-on-surface-variant pl-4 list-disc">
+<li><span class="text-primary font-semibold">GET</span> <code class="text-on-surface">/api/artisan/requests</code> - Récupère les demandes paginées avec filtres (status, service_id, date_range)</li>
+<li><span class="text-primary font-semibold">GET</span> <code class="text-on-surface">/api/artisan/requests/{id}</code> - Détail complet de la demande et coordonnées une fois acceptée</li>
+<li><span class="text-tertiary font-semibold">PATCH</span> <code class="text-on-surface">/api/artisan/requests/{id}/accept</code> - Passage au statut 'accepted', libère le contact du client</li>
+<li><span class="text-error font-semibold">PATCH</span> <code class="text-on-surface">/api/artisan/requests/{id}/reject</code> - Passage au statut 'rejected'</li>
+<li><span class="text-secondary font-semibold">PATCH</span> <code class="text-on-surface">/api/artisan/requests/{id}/complete</code> - Clôture de la prestation pour solliciter l'avis</li>
+</ul>
+</div>
+<!-- 1. État Vide Initial -->
+<div class="flex flex-col items-center justify-center p-xl rounded-xl bg-surface-container-low text-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-outline mb-sm">
+<span class="material-symbols-outlined text-[36px]">inbox</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Aucune demande pour le moment</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-1 mb-md">
+            Les demandes envoyées par les clients apparaîtront ici. Assurez-vous que votre profil, vos services et vos zones d’intervention sont bien renseignés pour améliorer votre visibilité.
+          </p>
+<a class="px-md py-xs h-10 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors inline-flex items-center" data-path="mon-profil-professionnel" href="#">
+            Voir mon profil
+          </a>
+</div>
+<!-- 2. État Vide Recherche / Filtres -->
+<div class="flex flex-col items-center justify-center p-lg rounded-xl bg-surface-container-low text-center border border-dashed border-outline-variant">
+<span class="material-symbols-outlined text-outline text-[28px] mb-2">filter_alt_off</span>
+<h5 class="font-semibold text-on-surface text-sm">Aucune demande trouvée</h5>
+<p class="font-caption text-caption text-on-surface-variant max-w-sm mt-0.5 mb-3">
+            Essayez de modifier vos filtres ou votre recherche pour afficher des résultats.
+          </p>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant text-label-sm font-label-sm font-semibold text-on-surface hover:bg-surface-container-lowest" type="button">
+            Réinitialiser les filtres
+          </button>
+</div>
+<!-- 3. Skeleton Loading State -->
+<div class="flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm uppercase font-semibold text-outline tracking-wider">Aperçu skeleton de chargement :</span>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container p-4 space-y-3 animate-pulse">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high"></div>
+<div class="space-y-1.5">
+<div class="w-32 h-3 bg-surface-container-high rounded"></div>
+<div class="w-20 h-2.5 bg-surface-container-high rounded"></div>
+</div>
+</div>
+<div class="w-24 h-6 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="w-full h-10 bg-surface-container-low rounded-lg"></div>
+</div>
+</div>
+<!-- 4. Error State -->
+<div class="flex items-center justify-between p-md rounded-xl bg-error-container/40 text-on-surface">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[24px] text-error">cloud_off</span>
+<div class="flex flex-col">
+<h5 class="font-label-md text-label-md font-semibold text-on-surface">Impossible de charger vos demandes.</h5>
+<p class="font-caption text-caption text-on-surface-variant">Une erreur est survenue lors de la synchronisation avec le serveur.</p>
+</div>
+</div>
+<button class="px-md py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container transition-colors shadow-sm" type="button">
+            Réessayer
+          </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- MODAL ACCEPTER UNE DEMANDE -->
+<div class="hidden fixed inset-0 z-50 overflow-y-auto bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-md" id="modal-accept-request">
+<div class="relative w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl p-6 space-y-4">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">check_circle</span>
+</div>
+<div class="space-y-1">
+<h3 class="text-lg font-bold text-on-surface">Accepter cette demande ?</h3>
+<p class="text-sm text-on-surface-variant">
+        En acceptant cette demande, vous indiquez au client que vous êtes disponible pour échanger avec lui concernant cette prestation.
+      </p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-xl text-xs space-y-1 border border-surface-container">
+<div class="font-semibold text-on-surface" id="accept-modal-client">Client : Marcelle Agossa</div>
+<div class="text-on-surface-variant" id="accept-modal-service">Service : Réparation fuite chauffe-eau</div>
+</div>
+<div class="flex items-center justify-end gap-2.5 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-sm font-semibold hover:bg-surface-container-high transition-colors" onclick="closeAcceptModal()" type="button">
+        Annuler
+      </button>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-sm font-semibold shadow-xs transition-colors" onclick="confirmAcceptRequest()" type="button">
+        Accepter la demande
+      </button>
+</div>
+</div>
+</div>
+<!-- MODAL REFUSER UNE DEMANDE -->
+<div class="hidden fixed inset-0 z-50 overflow-y-auto bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-md" id="modal-reject-request">
+<div class="relative w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl p-6 space-y-4">
+<div class="w-12 h-12 rounded-xl bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">cancel</span>
+</div>
+<div class="space-y-1">
+<h3 class="text-lg font-bold text-on-surface">Refuser cette demande ?</h3>
+<p class="text-sm text-on-surface-variant">
+        Cette demande sera indiquée comme refusée et le client pourra rechercher un autre artisan.
+      </p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-xl text-xs border border-surface-container">
+<div class="font-semibold text-on-surface" id="reject-modal-client">Client : Marcelle Agossa</div>
+</div>
+<div class="flex items-center justify-end gap-2.5 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-sm font-semibold hover:bg-surface-container-high transition-colors" onclick="closeRejectModal()" type="button">
+        Annuler
+      </button>
+<button class="px-4 py-2 rounded-lg bg-error hover:opacity-90 text-on-error text-sm font-semibold shadow-xs transition-opacity" onclick="confirmRejectRequest()" type="button">
+        Refuser la demande
+      </button>
+</div>
+</div>
+</div>
+<script>
+  function openAcceptModal(client, service) {
+    document.getElementById('accept-modal-client').textContent = 'Client : ' + client;
+    document.getElementById('accept-modal-service').textContent = 'Service : ' + service;
+    document.getElementById('modal-accept-request').classList.remove('hidden');
+  }
+  function closeAcceptModal() {
+    document.getElementById('modal-accept-request').classList.add('hidden');
+  }
+  function confirmAcceptRequest() {
+    closeAcceptModal();
+    alert('Demande acceptée avec succès. Vous pouvez désormais contacter le client.');
+  }
+
+  function openRejectModal(client) {
+    document.getElementById('reject-modal-client').textContent = 'Client : ' + client;
+    document.getElementById('modal-reject-request').classList.remove('hidden');
+  }
+  function closeRejectModal() {
+    document.getElementById('modal-reject-request').classList.add('hidden');
+  }
+  function confirmRejectRequest() {
+    closeRejectModal();
+    alert('Demande refusée. Le client a été notifié.');
+  }
+</script>
+</body></html>

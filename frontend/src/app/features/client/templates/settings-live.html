@@ -1,0 +1,17 @@
+<main class="flex-1 p-xl pb-2xl bg-surface">
+  <div class="max-w-xl mx-auto bg-surface-container-lowest rounded-2xl p-xl shadow-sm flex flex-col gap-md">
+    <h1 class="font-headline-md">Mon compte</h1>
+    <p class="font-body-sm text-on-surface-variant">Informations de votre profil client. Le rôle ne peut pas être modifié.</p>
+    @if (auth.user(); as u) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <div><span class="font-caption text-outline">Prénom</span><p class="font-label-md">{{ u.first_name }}</p></div>
+        <div><span class="font-caption text-outline">Nom</span><p class="font-label-md">{{ u.last_name }}</p></div>
+        <div class="sm:col-span-2"><span class="font-caption text-outline">E-mail</span><p class="font-label-md">{{ u.email }}</p></div>
+        <div class="sm:col-span-2"><span class="font-caption text-outline">Téléphone</span><p class="font-label-md">{{ u.phone || '—' }}</p></div>
+        <div><span class="font-caption text-outline">Rôle</span><p class="font-label-md">Client</p></div>
+        <div><span class="font-caption text-outline">Statut</span><p class="font-label-md">{{ u.account_status }}</p></div>
+      </div>
+    }
+    <p class="font-caption text-outline">La modification du mot de passe et des coordonnées sera disponible dans une prochaine version. Utilisez Déconnexion dans le menu pour quitter la session.</p>
+  </div>
+</main>

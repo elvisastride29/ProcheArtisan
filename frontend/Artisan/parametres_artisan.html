@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-[#f8f9ff]" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Page Paramètres — Espace Artisan | ProcheArtisan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#0d8a58',
+              hover: '#0a7047',
+              light: '#e6f5ef',
+              dark: '#075234'
+            },
+            neutral: {
+              main: '#1a2238',
+              muted: '#64748b',
+              border: '#e2e8f0',
+              bg: '#f8f9ff',
+              card: '#ffffff'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-full text-slate-800 bg-[#f8f9ff] flex overflow-hidden antialiased selection:bg-[#0d8a58] selection:text-white">
+<!-- ========================================================================= -->
+<!-- SIDEBAR FIXE DESKTOP (Structure standardisée Espace Artisan ProcheArtisan) -->
+<!-- ========================================================================= -->
+<aside class="hidden lg:flex flex-col w-64 bg-white border-r border-slate-200 shrink-0 h-screen sticky top-0 z-30 select-none">
+<!-- Logo & Marque -->
+<div class="h-20 flex items-center px-6 border-b border-slate-100 gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#0d8a58] flex items-center justify-center text-white shadow-sm shadow-emerald-700/20">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+</svg>
+</div>
+<div>
+<span class="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-1.5">
+          ProcheArtisan
+        </span>
+<span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+          Espace Artisan
+        </span>
+</div>
+</div>
+<!-- Navigation du Sidebar (Scrollable si écran compact vertical) -->
+<div class="flex-1 overflow-y-auto px-4 py-5 space-y-6">
+<!-- Groupe 1: Activité -->
+<div>
+<p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Activité</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect>
+<rect height="7" width="7" x="14" y="14"></rect><rect height="7" width="7" x="3" y="14"></rect>
+</svg>
+            Tableau de bord
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+            Mon profil professionnel
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" ry="2" width="20" x="2" y="7"></rect>
+<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+</svg>
+            Mes services
+          </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<circle cx="8.5" cy="8.5" r="1.5"></circle>
+<polyline points="21 15 16 10 5 21"></polyline>
+</svg>
+            Mes réalisations
+          </a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+</svg>
+              Mes demandes
+            </div>
+<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">3</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+            Mes avis
+          </a>
+</nav>
+</div>
+<!-- Groupe 2: Mon activité -->
+<div>
+<p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Mon activité</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+            Zones d'intervention
+          </a>
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+              Notifications
+            </div>
+<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">3</span>
+</a>
+</nav>
+</div>
+<!-- Groupe 3: Abonnement -->
+<div>
+<p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Abonnement</p>
+<nav class="space-y-1">
+<a class="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" ry="2" width="22" x="1" y="4"></rect>
+<line x1="1" x2="23" y1="10" y2="10"></line>
+</svg>
+              Mon abonnement
+            </div>
+<span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Actif</span>
+</a>
+</nav>
+</div>
+<!-- Groupe 4: Compte -->
+<div>
+<p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Compte</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+            Mon compte
+          </a>
+<!-- ONGLET ACTIF : SÉCURITÉ -->
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors" href="#"><svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Sécurité</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-semibold rounded-xl bg-[#0d8a58] text-white shadow-sm shadow-emerald-700/25" href="#"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Paramètres</a>
+</nav>
+</div>
+</div>
+<!-- Déconnexion rapide en bas de sidebar -->
+<div class="p-4 border-t border-slate-100">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-rose-600 hover:bg-rose-50 transition-colors text-left" onclick="openLogoutModal()">
+<svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+        Déconnexion
+      </button>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- ZONE PRINCIPALE DE CONTENU (HEADER PERSISTANT + CONTENU DÉFILABLE) -->
+<!-- ========================================================================= -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- HEADER SUPÉRIEUR ALIGNÉ -->
+<header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-8 shrink-0 z-20">
+<!-- Partie gauche : Titre de page / Fil d'Ariane & Badge Profil vérifié -->
+<div class="flex items-center gap-4">
+<!-- Bouton hamburger Mobile -->
+<button aria-label="Menu principal" class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-bold text-slate-900">Paramètres</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+<svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+            Profil vérifié
+          </span>
+</div>
+</div>
+<!-- Partie droite : Cloche notifications + Profil artisan connecté -->
+<div class="flex items-center gap-5">
+<!-- Cloche notifications avec compteur -->
+<a class="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-full transition-colors" href="#" title="Notifications">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span class="absolute top-1.5 right-1.5 w-4 h-4 bg-[#0d8a58] text-white text-[10px] font-bold rounded-full flex items-center justify-center">3</span>
+</a>
+<div class="h-8 w-px bg-slate-200"></div>
+<!-- Profil Artisan -->
+<div class="flex items-center gap-3">
+<img alt="Jean K. Dossou" class="w-10 h-10 rounded-full object-cover border border-slate-200 ring-2 ring-emerald-50" src="https://lh3.googleusercontent.com/aida/AEtjO1VBj28j9SdeFPWTGUJu1gzUXW4V251DhhwS-sXvNOOwHiuOsjPRor32RaH37-rwEkogZfpVIebGagtQV1BjF1A7f9qvuvHdq7i7eN-DNYw6XybG3TNTCOLHgw4jg6xUmXXwn_jSI3XF7ME1BVZJ8KbXFks96S4WTe1tvYkC53Y6iLqZhEc9k8Sg86J_4ZxOkNIMky9LCNSe9tf4613ZlNnV64OD3NP_bNTM8PAhoGp6TFZUzsOJPyxESLQ"/>
+<div class="hidden sm:block text-left">
+<div class="text-sm font-bold text-slate-900 leading-tight">Jean K. Dossou</div>
+<div class="text-xs text-slate-500 font-medium">Plomberie &amp; Sanitaire</div>
+</div>
+</div>
+</div>
+</header>
+<!-- ZONE DE CONTENU DÉFILABLE EN CONTINU -->
+<main class="flex-1 overflow-y-auto px-4 sm:px-8 py-8">
+<div class="max-w-5xl mx-auto space-y-8"><!-- EN-TÊTE DE LA PAGE (Breadcrumb + Titre + Sous-titre) -->
+<div>
+<nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-2">
+<span class="hover:text-slate-700 cursor-pointer">Espace Artisan</span>
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+<span class="text-slate-800 font-semibold">Paramètres</span>
+</nav>
+<h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Paramètres</h2>
+<p class="text-sm sm:text-base text-slate-600 mt-1">Gérez vos préférences et personnalisez votre expérience sur ProcheArtisan.</p>
+</div>
+<!-- BANDEAU D'INFORMATION SUR LE PÉRIMÈTRE DE LA PAGE -->
+<div class="p-4 sm:p-5 rounded-2xl bg-blue-50/60 border border-blue-100 flex items-start gap-3.5 text-blue-900">
+<div class="p-2 rounded-xl bg-blue-100/70 text-blue-700 shrink-0 mt-0.5">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+</div>
+<div class="text-xs sm:text-sm text-blue-900/90 leading-relaxed">
+<strong class="font-semibold text-blue-950">Préférences personnelles :</strong> Cette page est dédiée à la personnalisation de vos alertes, de l'affichage et de vos options de confort. Pour vos identifiants de sécurité, accédez à <a class="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800" href="#">Sécurité</a>. Pour vos données d'identité, consultez <a class="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800" href="#">Mon compte</a>. Pour votre visibilité client, rendez-vous sur <a class="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800" href="#">Mon profil professionnel</a>.
+  </div>
+</div>
+<!-- MESSAGE D'ALERTE SUCCÈS -->
+<div class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between" id="successBanner">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<p class="text-sm font-medium" id="successText">Vos préférences ont été enregistrées avec succès.</p>
+</div>
+<button class="text-emerald-700 hover:text-emerald-900 text-sm font-medium" onclick="document.getElementById('successBanner').classList.add('hidden')">
+    Fermer
+  </button>
+</div>
+<!-- FORMULAIRE PRINCIPAL DES PARAMÈTRES -->
+<form class="space-y-8" id="settingsForm" onsubmit="event.preventDefault(); handleSaveSettings();">
+<!-- A. NOTIFICATIONS D'ACTIVITÉ (Carte principale) -->
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+<div class="p-6 sm:p-7 border-b border-slate-100 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900">Notifications d'activité</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-0.5">Choisissez les notifications que vous souhaitez recevoir sur votre espace et votre appareil.</p>
+</div>
+</div>
+<div class="divide-y divide-slate-100">
+<!-- Item 1 -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+<div class="space-y-0.5 pr-4">
+<h4 class="text-sm font-bold text-slate-900">Nouvelles demandes de prestation</h4>
+<p class="text-xs sm:text-sm text-slate-500">Recevoir une notification lorsqu'un client vous envoie une nouvelle demande de dépannage ou devis.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle_demandes" name="notify_demandes" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+<!-- Item 2 -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+<div class="space-y-0.5 pr-4">
+<h4 class="text-sm font-bold text-slate-900">Demandes acceptées ou refusées</h4>
+<p class="text-xs sm:text-sm text-slate-500">Être informé des changements de statut et confirmations concernant vos demandes en cours.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle_statut" name="notify_status" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+<!-- Item 3 -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+<div class="space-y-0.5 pr-4">
+<h4 class="text-sm font-bold text-slate-900">Nouveaux avis clients</h4>
+<p class="text-xs sm:text-sm text-slate-500">Recevoir une alerte lorsqu'un client certifié dépose une évaluation sur votre profil.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle_avis" name="notify_reviews" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+<!-- Item 4 -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+<div class="space-y-0.5 pr-4">
+<h4 class="text-sm font-bold text-slate-900">Rappels d'abonnement</h4>
+<p class="text-xs sm:text-sm text-slate-500">Recevoir des alertes de renouvellement et avis d'échéance de votre formule ProcheArtisan.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle_abo" name="notify_subscription" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+<!-- Item 5 -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+<div class="space-y-0.5 pr-4">
+<h4 class="text-sm font-bold text-slate-900">Informations importantes &amp; Sécurité</h4>
+<p class="text-xs sm:text-sm text-slate-500">Mises à jour de la plateforme, conseils de visibilité et communications administratives.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle_info" name="notify_security" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- B. COMMUNICATIONS PAR E-MAIL -->
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+<div class="p-6 sm:p-7 border-b border-slate-100 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900">Communications par e-mail</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-0.5">Gérez les récapitulatifs et communications que vous souhaitez recevoir sur votre adresse e-mail.</p>
+</div>
+</div>
+<div class="divide-y divide-slate-100">
+<!-- Email Option 1 -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+<div class="space-y-0.5 pr-4">
+<h4 class="text-sm font-bold text-slate-900">Résumé hebdomadaire d'activité</h4>
+<p class="text-xs sm:text-sm text-slate-500">Recevoir chaque lundi par e-mail la synthèse de vos demandes et avis reçus.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle_weekly" name="email_weekly_summary" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+<!-- Email Option 2 : Verrouillé -->
+<div class="p-5 sm:p-6 flex items-center justify-between gap-4 bg-slate-50/40">
+<div class="space-y-0.5 pr-4">
+<div class="flex items-center gap-2">
+<h4 class="text-sm font-bold text-slate-900">E-mails essentiels du service</h4>
+<span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-slate-200 text-slate-700">Obligatoire</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-500">Communications contractuelles, factures d'abonnement et alertes d'accès obligatoires pour le bon fonctionnement du service.</p>
+</div>
+<label class="relative inline-flex items-center cursor-not-allowed shrink-0 opacity-70" title="Ce paramètre est obligatoire pour le fonctionnement de votre compte ProcheArtisan">
+<input checked="" class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-11 h-6 bg-[#0d8a58] rounded-full peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- C. APPARENCE & AFFICHAGE -->
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+<div class="p-6 sm:p-7 border-b border-slate-100 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" x2="12" y1="1" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="23"></line>
+<line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line>
+<line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line>
+<line x1="1" x2="3" y1="12" y2="12"></line>
+<line x1="21" x2="23" y1="12" y2="12"></line>
+<line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line>
+<line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900">Apparence</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-0.5">Choisissez l'ambiance visuelle de votre espace artisan.</p>
+</div>
+</div>
+<div class="p-6 sm:p-7">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="appearanceOptions">
+<!-- Option 1 : Système (Sélectionné) -->
+<label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 border-[#0d8a58] bg-emerald-50/20 transition-all text-left" onclick="selectTheme('system', this)">
+<input checked="" class="sr-only" name="theme" type="radio" value="system"/>
+<div class="flex items-center justify-between mb-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" ry="2" width="20" x="2" y="3"></rect>
+<line x1="8" x2="16" y1="21" y2="21"></line>
+<line x1="12" x2="12" y1="17" y2="21"></line>
+</svg>
+</div>
+<span class="theme-indicator w-4 h-4 rounded-full border-2 border-[#0d8a58] flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-[#0d8a58]"></span>
+</span>
+</div>
+<span class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            Système
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Auto</span>
+</span>
+<span class="text-xs text-slate-500 mt-1 leading-relaxed">S'adapte automatiquement aux réglages de votre appareil.</span>
+</label>
+<!-- Option 2 : Mode Clair -->
+<label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all text-left" onclick="selectTheme('light', this)">
+<input class="sr-only" name="theme" type="radio" value="light"/>
+<div class="flex items-center justify-between mb-3">
+<div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" x2="12" y1="1" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="23"></line>
+</svg>
+</div>
+<span class="theme-indicator w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</span>
+</div>
+<span class="text-sm font-bold text-slate-900">Mode Clair</span>
+<span class="text-xs text-slate-500 mt-1 leading-relaxed">Thème lumineux optimisé pour la journée et la lecture en extérieur.</span>
+</label>
+<!-- Option 3 : Mode Sombre -->
+<label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all text-left" onclick="selectTheme('dark', this)">
+<input class="sr-only" name="theme" type="radio" value="dark"/>
+<div class="flex items-center justify-between mb-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+</svg>
+</div>
+<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-600 border border-slate-200">Bientôt</span>
+</div>
+<span class="text-sm font-bold text-slate-900">Mode Sombre</span>
+<span class="text-xs text-slate-500 mt-1 leading-relaxed">Thème sombre réduisant la fatigue oculaire en soirée (en cours de déploiement).</span>
+</label>
+</div>
+</div>
+</div>
+<!-- D. LANGUE DE L'INTERFACE -->
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+<div class="p-6 sm:p-7 border-b border-slate-100 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900">Langue</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-0.5">Définissez la langue principale utilisée pour les textes, e-mails et menus de votre espace.</p>
+</div>
+</div>
+<div class="p-6 sm:p-7 max-w-xl space-y-3">
+<label class="block text-xs sm:text-sm font-semibold text-slate-700" for="app_language">Langue d'affichage</label>
+<div class="relative">
+<select class="w-full appearance-none px-4 py-2.5 pr-10 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#0d8a58] transition-all text-slate-900 font-sans cursor-pointer" id="app_language" name="language">
+<option selected="" value="fr_BJ">Français (Bénin) — Actuel</option>
+<option disabled="" value="en">English (Bientôt disponible)</option>
+<option disabled="" value="fon">Fon (En cours d'adaptation vocale)</option>
+<option disabled="" value="yoruba">Yorùbá (En cours d'adaptation vocale)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<p class="text-xs text-slate-500 leading-relaxed">
+        Le français est la langue officielle de ProcheArtisan. D'autres langues régionales et locales seront progressivement proposées.
+      </p>
+</div>
+</div>
+<!-- E. LOCALISATION & RECOMMANDATIONS -->
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+<div class="p-6 sm:p-7 border-b border-slate-100 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900">Préférences de localisation</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-0.5">Gérez la manière dont ProcheArtisan utilise votre zone géographique d'intervention pour vous proposer des demandes adaptées.</p>
+</div>
+</div>
+<div class="p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4">
+<div class="space-y-1 pr-4">
+<div class="flex items-center gap-2">
+<h4 class="text-sm font-bold text-slate-900">Prioriser ma zone principale pour les recommandations directes</h4>
+<span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">Godomey, Abomey-Calavi</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          Les demandes issues de votre zone principale s'afficheront en tête de votre tableau de bord sans altérer vos autres zones configurées.
+        </p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1 sm:mt-0">
+<input checked="" class="sr-only peer" id="toggle_prioritize_main_zone" name="prioritize_main_zone" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0d8a58]"></div>
+</label>
+</div>
+</div>
+<!-- F. BARRE D'ACTION FIXE / BAS DU FORMULAIRE -->
+<div class="pt-2 flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold rounded-xl bg-[#0d8a58] hover:bg-[#0a7047] text-white shadow-sm shadow-emerald-700/25 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-600" id="saveBtn" type="submit">
+<span>Enregistrer les préférences</span>
+</button>
+<button class="px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors" onclick="resetUserSettingsForm()" type="button">
+      Annuler les modifications
+    </button>
+</div>
+</form>
+<!-- G. RÉINITIALISATION DES PRÉFÉRENCES -->
+<div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-1">
+<h4 class="text-sm font-bold text-slate-900">Réinitialiser les préférences</h4>
+<p class="text-xs sm:text-sm text-slate-500">
+      Restaurer les valeurs par défaut de ProcheArtisan sans modifier votre compte ni vos demandes historiques.
+    </p>
+</div>
+<button class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-rose-200 transition-colors shrink-0" onclick="openResetSettingsModal()" type="button">
+<svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+<path d="M21 3v5h-5"></path>
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+<path d="M8 16H3v5"></path>
+</svg>
+<span>Réinitialiser par défaut</span>
+</button>
+</div>
+<!-- H. SPÉCIFICATIONS TECHNIQUES ANGULAR & LARAVEL SANCTUM (Pliable) -->
+<div class="rounded-2xl border border-slate-200 bg-white p-5">
+<details class="group">
+<summary class="flex items-center justify-between cursor-pointer font-semibold text-xs sm:text-sm text-slate-700 select-none">
+<span class="flex items-center gap-2">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16.5 9.4 7.55 4.24a1.78 1.78 0 0 0-2.5 1.55v12.42a1.78 1.78 0 0 0 2.5 1.55L16.5 14.6a1.78 1.78 0 0 0 0-3.2z"></path>
+</svg>
+        Spécifications d'intégration API REST &amp; Laravel Sanctum (/artisan/settings)
+      </span>
+<span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+</summary>
+<div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600 space-y-2 leading-relaxed">
+<p><strong>Architecture Backend :</strong> Route protégée par <code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-800">auth:sanctum</code> &amp; composant Angular <code class="text-slate-700 font-mono">ArtisanSettingsComponent</code> avec <code class="text-slate-700 font-mono">SettingsService</code> :</p>
+<ul class="list-disc pl-5 space-y-1 text-slate-500">
+<li><code class="text-slate-700 font-mono">GET /api/artisan/settings</code> : retourne l'objet de préférences artisan (notifications, email, appearance, language, location).</li>
+<li><code class="text-slate-700 font-mono">PUT /api/artisan/settings</code> : met à jour atomiquement les clés de préférences en base de données PostgreSQL/MySQL.</li>
+<li>Payload JSON : <code class="text-slate-700 font-mono">{ notifications: {...}, email: {...}, appearance: 'system', language: 'fr_BJ', location: { prioritize_main_zone: true } }</code>.</li>
+<li>Validation Laravel avec FormRequest dédiée <code class="text-slate-700 font-mono">UpdateArtisanSettingsRequest</code>.</li>
+</ul>
+</div>
+</details>
+</div></div>
+</main>
+</div>
+<!-- ========================================================================= -->
+<!-- MODALES DE CONFIRMATION SÉCURISÉES -->
+<!-- ========================================================================= -->
+<!-- Modale : Déconnecter les autres sessions -->
+<div class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4" id="resetSettingsModal"><div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 transform transition-all animate-in fade-in zoom-in-95"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></div><h3 class="text-lg font-bold text-slate-900">Réinitialiser les préférences ?</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Toutes vos préférences d'alertes, d'apparence et de localisation seront restaurées aux valeurs initiales recommandées par ProcheArtisan.</p><div class="mt-6 flex items-center justify-end gap-3"><button class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors" onclick="closeResetSettingsModal()" type="button">Annuler</button><button class="px-5 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition-colors shadow-sm" onclick="confirmResetSettings()" type="button">Confirmer la réinitialisation</button></div></div></div>
+<!-- Modale : Déconnexion complète (Sidebar) -->
+<div class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4" id="logoutModal">
+<div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100">
+<div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-slate-900">Se déconnecter ?</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Vous devrez vous reconnecter pour accéder à votre espace artisan ProcheArtisan.
+      </p>
+<div class="mt-6 flex items-center justify-end gap-3">
+<button class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors" onclick="closeLogoutModal()" type="button">
+          Annuler
+        </button>
+<button class="px-5 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition-colors shadow-sm" onclick="window.location.reload();" type="button">
+          Se déconnecter
+        </button>
+</div>
+</div>
+</div>
+<!-- JAVASCRIPT MÉTIER & GESTION DES INTERACTIONS CLIENT -->
+<script>
+    // Affichage / Masquage du mot de passe
+    function togglePasswordVisibility(inputId, button) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      
+      button.innerHTML = isPassword 
+        ? `<svg class="w-4 h-4 eye-icon text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+             <line x1="1" y1="1" x2="23" y2="23"></line>
+           </svg>`
+        : `<svg class="w-4 h-4 eye-icon text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+             <circle cx="12" cy="12" r="3"></circle>
+           </svg>`;
+    }
+
+    // Calcul de robustesse du mot de passe
+    function checkPasswordStrength(val) {
+      const text = document.getElementById('strengthText');
+      const b1 = document.getElementById('bar1');
+      const b2 = document.getElementById('bar2');
+      const b3 = document.getElementById('bar3');
+      const b4 = document.getElementById('bar4');
+
+      // Reset
+      b1.className = 'h-full w-1/4 bg-slate-200 rounded-full transition-colors';
+      b2.className = 'h-full w-1/4 bg-slate-200 rounded-full transition-colors';
+      b3.className = 'h-full w-1/4 bg-slate-200 rounded-full transition-colors';
+      b4.className = 'h-full w-1/4 bg-slate-200 rounded-full transition-colors';
+
+      if (!val || val.length === 0) {
+        text.innerText = 'Non renseigné';
+        text.className = 'font-semibold text-slate-500';
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (val.length < 8) {
+        text.innerText = 'Trop court (min. 8)';
+        text.className = 'font-semibold text-rose-500';
+        b1.className = 'h-full w-1/4 bg-rose-500 rounded-full transition-colors';
+      } else if (score <= 2) {
+        text.innerText = 'Faible';
+        text.className = 'font-semibold text-amber-500';
+        b1.className = 'h-full w-1/4 bg-amber-500 rounded-full transition-colors';
+        b2.className = 'h-full w-1/4 bg-amber-500 rounded-full transition-colors';
+      } else if (score === 3) {
+        text.innerText = 'Moyen';
+        text.className = 'font-semibold text-blue-500';
+        b1.className = 'h-full w-1/4 bg-blue-500 rounded-full transition-colors';
+        b2.className = 'h-full w-1/4 bg-blue-500 rounded-full transition-colors';
+        b3.className = 'h-full w-1/4 bg-blue-500 rounded-full transition-colors';
+      } else {
+        text.innerText = 'Excellent';
+        text.className = 'font-semibold text-emerald-600';
+        b1.className = 'h-full w-1/4 bg-emerald-500 rounded-full transition-colors';
+        b2.className = 'h-full w-1/4 bg-emerald-500 rounded-full transition-colors';
+        b3.className = 'h-full w-1/4 bg-emerald-500 rounded-full transition-colors';
+        b4.className = 'h-full w-1/4 bg-emerald-500 rounded-full transition-colors';
+      }
+    }
+
+    // Validation et soumission du formulaire de mot de passe
+    function handlePasswordChange() {
+      const p1 = document.getElementById('new_password').value;
+      const p2 = document.getElementById('new_password_confirmation').value;
+      const confirmError = document.getElementById('confirmError');
+      const submitBtn = document.getElementById('submitBtn');
+
+      if (p1 !== p2) {
+        confirmError.classList.remove('hidden');
+        return;
+      }
+      confirmError.classList.add('hidden');
+
+      // État de chargement simulé
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Mise à jour en cours...</span>
+      `;
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Modifier le mot de passe</span>`;
+        document.getElementById('passwordForm').reset();
+        checkPasswordStrength('');
+        
+        const banner = document.getElementById('successBanner');
+        document.getElementById('successText').innerText = 'Votre mot de passe a été modifié avec succès.';
+        banner.classList.remove('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 700);
+    }
+
+    function resetFormUI() {
+      checkPasswordStrength('');
+      document.getElementById('confirmError').classList.add('hidden');
+    }
+
+    // Gestion des sessions
+    function disconnectSession(id, name) {
+      if (confirm(`Déconnecter la session : ${name} ?`)) {
+        const row = document.getElementById(id);
+        if (row) {
+          row.style.opacity = '0.5';
+          setTimeout(() => {
+            row.remove();
+            checkRemainingSessions();
+            showSuccess(`La session ${name} a été déconnectée avec succès.`);
+          }, 300);
+        }
+      }
+    }
+
+    function checkRemainingSessions() {
+      const s2 = document.getElementById('session-2');
+      const s3 = document.getElementById('session-3');
+      if (!s2 && !s3) {
+        document.getElementById('noOtherSessionsMsg').classList.remove('hidden');
+      }
+    }
+
+    function openLogoutOtherModal() {
+      document.getElementById('logoutOtherModal').classList.remove('hidden');
+    }
+    function closeLogoutOtherModal() {
+      document.getElementById('logoutOtherModal').classList.add('hidden');
+    }
+    function confirmLogoutOtherSessions() {
+      closeLogoutOtherModal();
+      const s2 = document.getElementById('session-2');
+      const s3 = document.getElementById('session-3');
+      if (s2) s2.remove();
+      if (s3) s3.remove();
+      checkRemainingSessions();
+      showSuccess('Toutes les autres sessions ont été déconnectées.');
+    }
+
+    function showSuccess(msg) {
+      const banner = document.getElementById('successBanner');
+      document.getElementById('successText').innerText = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function openLogoutModal() {
+      document.getElementById('logoutModal').classList.remove('hidden');
+    }
+    function closeLogoutModal() {
+      document.getElementById('logoutModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

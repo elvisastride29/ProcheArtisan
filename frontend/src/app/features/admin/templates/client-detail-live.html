@@ -1,0 +1,15 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-xl mx-auto bg-surface-container-lowest rounded-2xl p-lg shadow-sm flex flex-col gap-md">
+    <a class="text-primary font-label-sm font-bold" routerLink="/admin/clients">← Clients</a>
+    @if (item) {
+      <h1 class="font-headline-md">{{ item.first_name }} {{ item.last_name }}</h1>
+      <p>{{ item.email }}</p>
+      <p class="text-sm text-secondary">Téléphone : {{ item.phone || '—' }}</p>
+      <p class="text-sm">Statut : {{ item.account_status }} · Rôle : client (immuable)</p>
+      <p class="text-sm">Demandes : {{ requestsCount }}</p>
+      <a class="text-primary font-label-md font-bold" [routerLink]="['/admin/clients', item.id, 'edit']">Modifier</a>
+    } @else if (error) {
+      <p class="text-error">{{ error }}</p>
+    }
+  </div>
+</main>

@@ -1,0 +1,19 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-5xl mx-auto flex flex-col gap-md">
+    <h1 class="font-headline-lg">Abonnements</h1>
+    @if (error) { <p class="text-error">{{ error }}</p> }
+    @for (s of items; track s.id) {
+      <article class="bg-surface-container-lowest p-md rounded-xl shadow-sm flex justify-between gap-md items-center">
+        <div>
+          <h2 class="font-title font-bold">{{ s.plan?.name }} · {{ s.status }}</h2>
+          <p class="text-sm text-secondary">{{ s.artisan?.first_name }} {{ s.artisan?.last_name }} · {{ s.starts_at | date:'d MMM y' }} → {{ s.ends_at | date:'d MMM y' }}</p>
+        </div>
+        @if (s.status === 'pending') {
+          <button type="button" class="px-md py-xs rounded-lg bg-primary text-on-primary font-label-sm" (click)="activate(s)">Activer</button>
+        }
+      </article>
+    } @empty {
+      <p class="text-secondary">Aucun abonnement.</p>
+    }
+  </div>
+</main>

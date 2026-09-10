@@ -1,0 +1,18 @@
+<main class="flex-1 p-lg pb-xl bg-surface">
+  <div class="max-w-5xl mx-auto">
+    <h1 class="font-headline-lg mb-lg">Statistiques</h1>
+    @if (stats) {
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-md">
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Artisans vérifiés</span><p class="font-headline-md font-extrabold">{{ stats.artisans_verified }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Artisans en attente</span><p class="font-headline-md font-extrabold">{{ stats.artisans_pending }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Artisans suspendus</span><p class="font-headline-md font-extrabold">{{ stats.artisans_suspended }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Clients</span><p class="font-headline-md font-extrabold">{{ stats.clients_total }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Demandes terminées</span><p class="font-headline-md font-extrabold">{{ stats.requests_completed }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Demandes totales</span><p class="font-headline-md font-extrabold">{{ stats.requests_total }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Avis</span><p class="font-headline-md font-extrabold">{{ stats.reviews_total }}</p></div>
+        <div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm"><span class="text-secondary text-sm">Abonnements actifs</span><p class="font-headline-md font-extrabold">{{ stats.subscriptions_active }}</p></div>
+      </div>
+    }
+    <a class="inline-block mt-lg text-primary font-label-md font-bold" routerLink="/admin/dashboard">Retour au tableau de bord</a>
+  </div>
+</main>

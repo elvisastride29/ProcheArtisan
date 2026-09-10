@@ -1,0 +1,34 @@
+<main class="flex-1 p-6 lg:p-8 pb-16 bg-slate-50">
+  <div class="max-w-3xl mx-auto flex flex-col gap-6">
+    <div>
+      <h1 class="text-2xl font-extrabold">Mes services</h1>
+      <p class="text-sm text-slate-500 mt-1">Uniquement les services de votre catégorie. Au moins un doit rester actif.</p>
+    </div>
+    @if (!profile) {
+      <p class="text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-4">Créez d’abord votre <a class="font-semibold" routerLink="/artisan/profile">profil professionnel</a>.</p>
+    }
+    @if (error) { <p class="text-rose-600 text-sm">{{ error }}</p> }
+    <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col sm:flex-row gap-3">
+      <select class="flex-1 h-11 px-3 rounded-lg border border-slate-200" [(ngModel)]="selected" name="service">
+        <option [ngValue]="0">Ajouter un service…</option>
+        @for (s of available(); track s.id) {
+          <option [ngValue]="s.id">{{ s.name }}</option>
+        }
+      </select>
+      <button type="button" class="h-11 px-5 rounded-lg bg-brand-500 text-white font-semibold" (click)="add()">Ajouter</button>
+    </div>
+    @for (o of offers; track o.id) {
+      <article class="bg-white rounded-xl p-5 border border-slate-100 shadow-sm flex items-center justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">{{ o.service.name }}</h2>
+          <p class="text-xs text-slate-400">{{ o.is_active ? 'Actif' : 'Inactif' }}</p>
+        </div>
+        <button type="button" class="text-sm font-semibold text-brand-700" (click)="toggle(o)">
+          {{ o.is_active ? 'Désactiver' : 'Activer' }}
+        </button>
+      </article>
+    } @empty {
+      <p class="text-slate-500">Aucun service pour l’instant.</p>
+    }
+  </div>
+</main>

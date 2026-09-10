@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#f8f9ff]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Notifications — Espace Administrateur</title>
+  <!-- Google Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#0d8a58', // ProcheArtisan core primary
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            },
+            surface: {
+              base: '#f8f9ff',
+              card: '#ffffff',
+              dim: '#e2e8f0',
+              border: '#e5e7eb',
+              text: '#0f172a',
+              muted: '#64748b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-full text-slate-800 bg-[#f8f9ff] font-sans antialiased overflow-hidden flex">
+
+  <!-- ============================================================ -->
+  <!-- SIDEBAR FIXE ADMIN (Sans redondance ProcheArtisan / Admin)    -->
+  <!-- ============================================================ -->
+  <aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 h-full select-none z-30 transition-all duration-200">
+    <!-- Top Brand Mark (Logo officiel seul, propre & sans redondance) -->
+    <div class="h-16 flex items-center px-6 border-b border-slate-100 gap-3">
+      <div class="w-9 h-9 rounded-lg bg-emerald-700 flex items-center justify-center text-white font-bold shadow-sm shadow-emerald-700/20 shrink-0">
+        <!-- Logo Icon Craft Tool -->
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-extrabold text-[15px] tracking-tight text-slate-900 leading-tight">ProcheArtisan</span>
+        <span class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider">Supervision</span>
+      </div>
+    </div>
+
+    <!-- Navigation Scrollable -->
+    <div class="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+      
+      <!-- Section VUE D'ENSEMBLE -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Vue d'ensemble</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Tableau de bord
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section UTILISATEURS -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Utilisateurs</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Artisans
+            </div>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">128</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Clients
+            </div>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">540</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section CATALOGUE -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Catalogue</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            Catégories
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            Services
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section ACTIVITÉ -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Activité</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Demandes
+            </div>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">8</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              Avis
+            </div>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">3 sign.</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section ABONNEMENTS -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Abonnements</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              Abonnements
+            </div>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">184</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            Plans
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section ANALYSE -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Analyse</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Statistiques
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section SYSTÈME (Notifications Active) -->
+      <div>
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Système</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white shadow-sm shadow-emerald-700/20 transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              Notifications
+            </div>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-white text-emerald-800 font-bold">5</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Paramètres
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section COMPTE -->
+      <div class="pt-2 border-t border-slate-100">
+        <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Compte</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Mon profil
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Sécurité
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50 transition-colors">
+            <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Déconnexion
+          </a>
+        </nav>
+      </div>
+
+    </div>
+
+    <!-- Status Bar Footer -->
+    <div class="px-5 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 bg-slate-50/50">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        API Laravel connectée
+      </span>
+      <span class="font-mono text-[11px] text-slate-500">Cotonou</span>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- MAIN CONTAINER (Header fixe + Contenu scrollable)            -->
+  <!-- ============================================================ -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+
+    <!-- Topbar Header Administrateur -->
+    <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 z-20">
+      <!-- Left: Breadcrumb / Path -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <span>Système</span>
+          <span>/</span>
+          <span class="text-emerald-700">Notifications</span>
+          <span>/</span>
+          <span class="font-mono text-[11px] text-slate-400 font-normal">/admin/notifications</span>
+        </div>
+      </div>
+
+      <!-- Right: Actions, Alerts & Profile -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Live System Operational Tag -->
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Système opérationnel (Bénin)</span>
+        </div>
+
+        <!-- Notification Bell Icon (Active state) -->
+        <button class="relative p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors" title="Notifications actives">
+          <svg class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-white"></span>
+        </button>
+
+        <div class="h-6 w-px bg-slate-200"></div>
+
+        <!-- Administrator User Profile -->
+        <div class="flex items-center gap-3 pl-1">
+          <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs tracking-wider">
+            MH
+          </div>
+          <div class="hidden sm:block text-left">
+            <div class="text-xs font-bold text-slate-900 leading-tight">Marc Houessou</div>
+            <div class="text-[11px] font-medium text-slate-500">Super-Administrateur</div>
+          </div>
+          <button class="text-slate-400 hover:text-slate-600">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Content Area (Scrollable autonome) -->
+    <main class="flex-1 overflow-y-auto px-6 py-6 lg:px-8 bg-[#f8f9ff]">
+      <div class="max-w-6xl mx-auto space-y-6">
+
+        <!-- ============================================================ -->
+        <!-- EN-TÊTE DE PAGE (Titre, badge non lu, CTA Tout marquer)      -->
+        <!-- ============================================================ -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Notifications</h1>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  5 non lues
+                </span>
+                <span class="text-xs text-slate-400 font-medium">146 au total</span>
+              </div>
+              <p class="text-sm text-slate-500 mt-1">Consultez et traitez les événements critiques de votre plateforme ProcheArtisan en temps réel.</p>
+            </div>
+          </div>
+
+          <!-- Action Header (Tout marquer comme lu) -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="markAllReadBtn" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 rounded-lg shadow-sm transition-all">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Tout marquer comme lu</span>
+            </button>
+            <button class="inline-flex items-center justify-center p-2 text-slate-500 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-sm transition-all" title="Rafraîchir les flux API">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BANDEAU SYNTHÈSE DES PRIORITÉS (À traiter immédiatement)     -->
+        <!-- ============================================================ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Carte 1: Artisans à valider -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Artisans à valider</span>
+              <div class="text-xl font-bold text-slate-900 mt-1">2 en attente</div>
+              <span class="text-[11px] text-amber-600 font-medium flex items-center gap-1 mt-0.5">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Pièces IFU déposées
+              </span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            </div>
+          </div>
+
+          <!-- Carte 2: Avis signalés -->
+          <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm flex items-center justify-between relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-rose-500"></div>
+            <div>
+              <span class="text-xs font-semibold text-rose-700 uppercase tracking-wider">Avis contestés</span>
+              <div class="text-xl font-bold text-slate-900 mt-1">3 signalements</div>
+              <span class="text-[11px] text-rose-600 font-medium">Modération requise</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+            </div>
+          </div>
+
+          <!-- Carte 3: Abonnements en alerte -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Abonnements SaaS</span>
+              <div class="text-xl font-bold text-slate-900 mt-1">14 à échéance</div>
+              <span class="text-[11px] text-slate-500 font-medium">Fin de cycle sous 15 j</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            </div>
+          </div>
+
+          <!-- Carte 4: Système & Sécurité -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Santé Système</span>
+              <div class="text-xl font-bold text-emerald-700 mt-1">100% stable</div>
+              <span class="text-[11px] text-emerald-600 font-medium">Sauvegardes OK</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ZONE DE FILTRES MULTI-CRITÈRES                               -->
+        <!-- ============================================================ -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            
+            <!-- Segmented Control Statut (Toutes, Non lues, Lues) -->
+            <div class="inline-flex p-1 rounded-lg bg-slate-100 border border-slate-200/80 self-start md:self-auto">
+              <button class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-900 bg-white shadow-sm transition-all">
+                Toutes (146)
+              </button>
+              <button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                <span>Non lues</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-bold">5</span>
+              </button>
+              <button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">
+                Lues (141)
+              </button>
+            </div>
+
+            <!-- Filtres Dropdowns Type & Période -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              
+              <!-- Filtre par Type officiel backend -->
+              <div class="relative">
+                <select class="appearance-none pl-3 pr-8 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                  <option value="">Tous les types</option>
+                  <option value="artisan">Artisans (Validation / Inscription)</option>
+                  <option value="review">Avis & Signalements</option>
+                  <option value="request">Demandes de prestation</option>
+                  <option value="subscription">Abonnements SaaS</option>
+                  <option value="system">Système & Sauvegardes</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+              </div>
+
+              <!-- Filtre par Période -->
+              <div class="relative">
+                <select class="appearance-none pl-3 pr-8 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                  <option value="all">Toutes les dates</option>
+                  <option value="today" selected>Aujourd'hui</option>
+                  <option value="7d">7 derniers jours</option>
+                  <option value="30d">30 derniers jours</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+              </div>
+
+              <!-- Reset Button -->
+              <button class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                Réinitialiser
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- Quick Filter Chips -->
+          <div class="flex items-center gap-2 pt-1 border-t border-slate-100 overflow-x-auto text-xs pb-1">
+            <span class="text-slate-400 font-medium shrink-0">Filtres rapides :</span>
+            <button class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 font-semibold shrink-0 hover:bg-emerald-100 transition-colors">
+              Urgent / À traiter (3)
+            </button>
+            <button class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium shrink-0 transition-colors">
+              Artisans en attente (2)
+            </button>
+            <button class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium shrink-0 transition-colors">
+              Signalements avis (3)
+            </button>
+            <button class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium shrink-0 transition-colors">
+              Abonnements expirés (4)
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LISTE DES NOTIFICATIONS (Style Système d'administration)     -->
+        <!-- ============================================================ -->
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden divide-y divide-slate-100">
+          
+          <!-- En-tête de section de la liste -->
+          <div class="px-6 py-3.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500 font-semibold">
+            <span>FLUX CHRONOLOGIQUE DES ÉVÉNEMENTS SYSTÈME</span>
+            <span>Trié par date décroissante (plus récent d'abord)</span>
+          </div>
+
+          <!-- NOTIFICATION 1: Signalement d'Avis (NON LUE & PRIORITÉ HAUTE) -->
+          <div class="p-5 bg-rose-50/30 hover:bg-rose-50/60 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
+
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-rose-100 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse"></span>
+                    À traiter • Prioritaire
+                  </span>
+                  <span class="text-xs font-bold text-slate-900 tracking-tight">Signalement d'un avis client</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-500 font-medium">Il y a 14 min (10:45)</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800">
+                  L'artisan <strong class="text-slate-900 font-bold">Codjo Mensah (Électricien)</strong> a signalé l'avis #AV-892 pour motif : <em>« Propos dénigrants non conformes au rapport technique »</em>.
+                </p>
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                  <span>Demande liée : <a href="#" class="font-mono text-emerald-700 hover:underline">PA-2026-00342</a></span>
+                  <span>•</span>
+                  <span>Auteur de l'avis : Michel Kouassi</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Action Buttons -->
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm transition-colors">
+                <span>Examiner le signalement</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+              <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-md transition-colors" title="Marquer comme lu">
+                <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 2: Validation Artisan (NON LUE) -->
+          <div class="p-5 bg-emerald-50/20 hover:bg-emerald-50/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-600"></div>
+
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Validation dossier
+                  </span>
+                  <span class="text-xs font-bold text-slate-900 tracking-tight">Nouvel artisan inscrit à vérifier</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-500 font-medium">Il y a 38 min (10:21)</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800">
+                  <strong class="text-slate-900 font-bold">Brice Alapini</strong> a finalisé son inscription en tant que <strong class="text-slate-900">Plombier Sanitaire</strong> à Cotonou (Akpakpa) avec pièces justificatives (Certificat CIP & IFU).
+                </p>
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                  <span>Dossier #ART-2026-089</span>
+                  <span>•</span>
+                  <span>Complétude du profil : 100%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Action Buttons -->
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg shadow-sm transition-colors">
+                <span>Vérifier le profil</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+              <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-md transition-colors" title="Marquer comme lu">
+                <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 3: Abonnement à échéance (NON LUE) -->
+          <div class="p-5 bg-amber-50/20 hover:bg-amber-50/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
+
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                    Abonnement SaaS
+                  </span>
+                  <span class="text-xs font-bold text-slate-900 tracking-tight">Abonnement arrivant à expiration</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-500 font-medium">Il y a 2h</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800">
+                  L'adhésion de <strong class="text-slate-900 font-bold">Koffi Badou (Plombier)</strong> au <em>Plan Standard Mensuel</em> expire dans 48h. Renouvellement manuel configuré (rappel SMS préventif transmis).
+                </p>
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                  <span>Réf : SUB-2026-042</span>
+                  <span>•</span>
+                  <span>Date d'échéance : 20 Mai 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Action Buttons -->
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg shadow-sm transition-colors">
+                <span>Voir l'abonnement</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+              <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-md transition-colors" title="Marquer comme lu">
+                <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 4: Nouvelle Demande importante (NON LUE) -->
+          <div class="p-5 bg-blue-50/20 hover:bg-blue-50/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500"></div>
+
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-blue-100 border border-blue-200 text-blue-800 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                    Demande de service
+                  </span>
+                  <span class="text-xs font-bold text-slate-900 tracking-tight">Nouvelle intervention d'urgence</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-500 font-medium">Il y a 3h</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800">
+                  Demande d'intervention prioritaire enregistrée : <strong class="text-slate-900">« Réfection tableau triphasé et coupure générale »</strong> adressée à l'artisan Gildas Agbodjan à Calavi.
+                </p>
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                  <span>Réf : PA-2026-00349</span>
+                  <span>•</span>
+                  <span>Client : Sèdjro Dossou</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Action Buttons -->
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg shadow-sm transition-colors">
+                <span>Détail de la demande</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+              <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-md transition-colors" title="Marquer comme lu">
+                <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 5: Alerte Système (NON LUE) -->
+          <div class="p-5 bg-slate-50/70 hover:bg-slate-100/50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-slate-400"></div>
+
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-slate-200 text-slate-800 border border-slate-300">
+                    Système
+                  </span>
+                  <span class="text-xs font-bold text-slate-900 tracking-tight">Sauvegarde automatique nocturne réussie</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-500 font-medium">Aujourd'hui à 04:00</span>
+                </div>
+                <p class="text-sm text-slate-700">
+                  Le snapshot de la base de données MySQL et le chiffrement des logs d'audit APDP ont été achevés avec succès sur le serveur sécurisé (Volume : 428 Mo).
+                </p>
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                  <span>Log : sys_backup_20260515.tar.gz</span>
+                  <span>•</span>
+                  <span>Intégrité SHA-256 certifiée</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Action Buttons -->
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-md transition-colors" title="Marquer comme lu">
+                <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 6: Notification LUE (Artisan validé hier) -->
+          <div class="p-5 bg-white hover:bg-slate-50/70 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 opacity-80 hover:opacity-100">
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                    Artisan vérifié
+                  </span>
+                  <span class="text-xs font-semibold text-slate-700">Validation artisan confirmée</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-400">Hier à 16:45</span>
+                </div>
+                <p class="text-sm text-slate-600">
+                  Le compte de l'artisan <strong class="text-slate-800 font-semibold">Tiburce Hounhouigan (Menuisier)</strong> a été validé par Marc Houessou. Le profil est désormais public.
+                </p>
+                <div class="text-xs text-slate-400">
+                  Dossier clôturé avec attribution du badge « Artisan Vérifié »
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors">
+                <span>Voir fiche</span>
+              </a>
+              <button class="p-1.5 text-slate-400 hover:text-slate-600 rounded-md" title="Marquer comme non lu">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICATION 7: Notification LUE (Abonnement expiré) -->
+          <div class="p-5 bg-white hover:bg-slate-50/70 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 opacity-80 hover:opacity-100">
+            <div class="flex items-start gap-4 pl-2">
+              <!-- Type Icon -->
+              <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+              </div>
+
+              <!-- Message Details -->
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                    Abonnement expiré
+                  </span>
+                  <span class="text-xs font-semibold text-slate-700">Expiration de droits SaaS</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  <span class="text-xs text-slate-400">Le 12 Mai 2026</span>
+                </div>
+                <p class="text-sm text-slate-600">
+                  L'abonnement de <strong class="text-slate-800 font-semibold">Samuel Tossou (Frigoriste)</strong> est arrivé à échéance. La visibilité a été basculée en mode restreint conformément aux CGU.
+                </p>
+                <div class="text-xs text-slate-400">
+                  Réf : SUB-2026-018 • Notification de rappel relancée
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pl-14 md:pl-0 shrink-0">
+              <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors">
+                <span>Gérer</span>
+              </a>
+              <button class="p-1.5 text-slate-400 hover:text-slate-600 rounded-md" title="Marquer comme non lu">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGINATION SERVEUR LARAVEL (1–20 sur 146 notifications)       -->
+        <!-- ============================================================ -->
+        <div class="bg-white px-6 py-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="text-xs text-slate-500 font-medium">
+            Affichage de <span class="font-bold text-slate-800">1 à 7</span> sur <span class="font-bold text-slate-800">146 notifications</span>
+          </div>
+
+          <div class="flex items-center gap-2 self-center sm:self-auto">
+            <!-- Bouton Précédent (Désactivé) -->
+            <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-400 bg-slate-50 cursor-not-allowed flex items-center gap-1" disabled>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              Précédent
+            </button>
+
+            <!-- Numéros de pages -->
+            <div class="flex items-center gap-1">
+              <button class="w-8 h-8 rounded-lg text-xs font-bold bg-emerald-700 text-white shadow-sm shadow-emerald-700/20">1</button>
+              <button class="w-8 h-8 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">2</button>
+              <button class="w-8 h-8 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">3</button>
+              <span class="px-1 text-slate-400 text-xs">...</span>
+              <button class="w-8 h-8 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">8</button>
+            </div>
+
+            <!-- Bouton Suivant -->
+            <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 shadow-sm flex items-center gap-1 transition-colors">
+              Suivant
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ÉTATS SYSTÈME (Prévisualisation des états Vide et Erreur)    -->
+        <!-- ============================================================ -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          
+          <!-- État Vide Global / Filtre sans résultat (Preview discrète pour le dev) -->
+          <div class="p-6 bg-white rounded-xl border border-dashed border-slate-300 text-center space-y-2">
+            <div class="w-10 h-10 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800">Spécification État Vide</h3>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto">
+              « Aucune notification pour le moment. Vous serez informé ici des événements importants de la plateforme. »
+            </p>
+          </div>
+
+          <!-- Spécification API REST Laravel Sanctum & Guard Angular -->
+          <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-left">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Contrat API Laravel Sanctum</h3>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1 font-mono">
+              <div><span class="text-emerald-700 font-bold">GET</span> /api/admin/notifications?page=1&status=unread</div>
+              <div><span class="text-amber-700 font-bold">PATCH</span> /api/admin/notifications/read-all</div>
+              <div><span class="text-blue-700 font-bold">PATCH</span> /api/admin/notifications/{id}/read</div>
+            </div>
+            <p class="text-[11px] text-slate-500 pt-1">
+              Strictement réservé au rôle administrateur (`AdminGuard`). Aucune messagerie ni chat entre tiers.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
