@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Support\ArtisanIdentityMedia;
+use App\Support\Presence;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -24,6 +26,7 @@ class AdminArtisanResource extends JsonResource
             'photo_url' => $this->photo_path
                 ? Storage::disk('public')->url($this->photo_path)
                 : null,
+            'cip_photo_url' => ArtisanIdentityMedia::temporaryUrl($this->resource, 'artisans.cip'),
             'description' => $this->description,
             'years_of_experience' => $this->years_of_experience,
             'specialties' => $this->specialties,
@@ -41,6 +44,7 @@ class AdminArtisanResource extends JsonResource
                 'email' => $this->user->email,
                 'phone' => $this->user->phone,
                 'account_status' => $this->user->account_status,
+                ...Presence::payload($this->user->last_seen_at),
             ]),
             'category' => CategoryResource::make($this->whenLoaded('category')),
             'services' => ArtisanServiceResource::collection($this->whenLoaded('artisanServices')),
@@ -50,7 +54,9 @@ class AdminArtisanResource extends JsonResource
                 'has_category' => $this->category_id !== null,
                 'has_active_service' => $hasActiveService,
                 'has_primary_location' => $hasPrimaryLocation,
-                'is_ready_for_validation' => $hasActiveService && $hasPrimaryLocation,
+                'has_full_photo' => filled($this->photo_path),
+                'has_cip_photo' => filled($this->cip_photo_path),
+                'is_ready_for_validation' => $hasActiveService && $hasPrimaryLocation && filled($this->photo_path) && filled($this->cip_photo_path),
             ],
         ];
     }
