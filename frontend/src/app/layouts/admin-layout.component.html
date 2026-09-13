@@ -1,109 +1,158 @@
-<div class="h-screen bg-surface font-body-md text-on-surface antialiased flex overflow-hidden">
+<div class="min-h-screen bg-surface font-body-md text-on-surface antialiased">
   @if (menuOpen) {
-    <button type="button" class="fixed inset-0 bg-on-surface/40 z-20 lg:hidden" (click)="menuOpen = false" aria-label="Fermer le menu"></button>
+    <button type="button" class="fixed inset-0 bg-on-surface/40 z-40 lg:hidden" (click)="menuOpen = false" aria-label="Fermer le menu"></button>
   }
   <aside [class]="asideClass()">
-    <div class="flex-1 overflow-y-auto p-md">
-      <a class="flex items-center gap-sm px-xs py-sm mb-md" routerLink="/admin/dashboard" (click)="menuOpen = false">
-        <span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
-          <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
-        </span>
-        <div>
-          <span class="font-title font-bold block leading-tight">ProcheArtisan</span>
-          <span class="font-caption text-caption text-secondary">Espace admin</span>
-        </div>
-      </a>
+    <div class="p-md">
+      <div class="flex items-center gap-xs mb-lg">
+        <a class="flex items-center gap-xs" routerLink="/admin/dashboard" (click)="menuOpen = false">
+          <app-brand-logo />
+        </a>
+      </div>
       <nav class="flex flex-col gap-xs">
         <div class="mt-xs mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Vue d'ensemble</div>
-        <a routerLink="/admin/dashboard" routerLinkActive="bg-primary-container text-on-primary-container font-bold" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">dashboard</span><span class="font-label-md">Tableau de bord</span>
-        </a>
-        <a routerLink="/admin/statistics" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">monitoring</span><span class="font-label-md">Statistiques</span>
+        <a routerLink="/admin/dashboard" routerLinkActive="admin-nav-active font-bold" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">dashboard</span>
+            <span class="font-label-md text-label-md">Tableau de bord</span>
+          </div>
         </a>
         <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Utilisateurs</div>
-        <a routerLink="/admin/artisans" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">engineering</span>Artisans</span>
+        <a routerLink="/admin/artisans" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">engineering</span>
+            <span class="font-label-md text-label-md">Artisans</span>
+          </div>
           @if (pendingArtisans > 0) {
-            <span class="px-xs py-xxs rounded-full bg-amber-100 text-amber-900 font-caption font-bold">{{ pendingArtisans }}</span>
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-semibold">{{ pendingArtisans }}</span>
           }
         </a>
-        <a routerLink="/admin/clients" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">group</span><span class="font-label-md">Clients</span>
+        <a routerLink="/admin/clients" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">group</span>
+            <span class="font-label-md text-label-md">Clients</span>
+          </div>
         </a>
         <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Catalogue</div>
-        <a routerLink="/admin/categories" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">category</span><span class="font-label-md">Catégories</span>
+        <a routerLink="/admin/categories" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">category</span>
+            <span class="font-label-md text-label-md">Catégories</span>
+          </div>
         </a>
-        <a routerLink="/admin/services" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">handyman</span><span class="font-label-md">Services</span>
+        <a routerLink="/admin/services" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">handyman</span>
+            <span class="font-label-md text-label-md">Services</span>
+          </div>
         </a>
         <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Activité</div>
-        <a routerLink="/admin/requests" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">assignment</span><span class="font-label-md">Demandes</span>
-        </a>
-        <a routerLink="/admin/reviews" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">star</span><span class="font-label-md">Avis</span>
-        </a>
-        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Abonnements</div>
-        <a routerLink="/admin/subscriptions" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">card_membership</span><span class="font-label-md">Abonnements</span>
-        </a>
-        <a routerLink="/admin/plans" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">sell</span><span class="font-label-md">Plans</span>
-        </a>
-        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Système</div>
-        <a routerLink="/admin/notifications" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-lg">notifications</span>Notifications</span>
-          @if (unread > 0) {
-            <span class="px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption font-bold">{{ unread }}</span>
+        <a routerLink="/admin/requests" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">assignment</span>
+            <span class="font-label-md text-label-md">Demandes</span>
+          </div>
+          @if (stats && stats.requests_pending > 0) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption font-semibold">{{ stats.requests_pending }}</span>
           }
         </a>
-        <a routerLink="/admin/settings" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-          <span class="material-symbols-outlined text-lg">settings</span><span class="font-label-md">Paramètres</span>
+        <a routerLink="/admin/reviews" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">star</span>
+            <span class="font-label-md text-label-md">Avis</span>
+          </div>
+          @if (stats && stats.reviews_hidden > 0) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-surface-container-highest text-on-surface font-caption text-caption font-semibold">{{ stats.reviews_hidden }}</span>
+          }
+        </a>
+        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Abonnements</div>
+        <a routerLink="/admin/subscriptions" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">card_membership</span>
+            <span class="font-label-md text-label-md">Abonnements</span>
+          </div>
+        </a>
+        <a routerLink="/admin/plans" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">loyalty</span>
+            <span class="font-label-md text-label-md">Plans</span>
+          </div>
+        </a>
+        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Analyse</div>
+        <a routerLink="/admin/statistics" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">query_stats</span>
+            <span class="font-label-md text-label-md">Statistiques</span>
+          </div>
+        </a>
+        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Système</div>
+        <a routerLink="/admin/notifications" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">notifications</span>
+            <span class="font-label-md text-label-md">Notifications</span>
+          </div>
+          @if (unread > 0) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-semibold">{{ unread }}</span>
+          }
+        </a>
+        <a routerLink="/admin/settings" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">settings</span>
+            <span class="font-label-md text-label-md">Paramètres</span>
+          </div>
         </a>
       </nav>
     </div>
     <div class="p-md border-t border-outline-variant/30 flex flex-col gap-xs">
       <div class="px-xs font-caption text-caption text-secondary uppercase tracking-wider">Compte</div>
-      <a routerLink="/admin/profile" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-        <span class="material-symbols-outlined text-lg">account_circle</span><span class="font-label-md">Mon profil</span>
+      <a routerLink="/admin/profile" routerLinkActive="admin-nav-active font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+        <span class="font-label-md text-label-md">Mon profil</span>
       </a>
-      <a routerLink="/admin/security" routerLinkActive="bg-primary-container text-on-primary-container font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = false">
-        <span class="material-symbols-outlined text-lg">shield</span><span class="font-label-md">Sécurité</span>
+      <a routerLink="/admin/security" routerLinkActive="admin-nav-active font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+        <span class="material-symbols-outlined text-lg">lock</span>
+        <span class="font-label-md text-label-md">Sécurité</span>
       </a>
-      <button type="button" class="flex items-center gap-xs px-sm py-xs rounded-lg text-error hover:bg-error-container hover:text-on-error-container" (click)="auth.logout()">
-        <span class="material-symbols-outlined text-lg">logout</span><span class="font-label-md">Déconnexion</span>
+      <button type="button" class="flex items-center gap-xs px-sm py-xs rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors" (click)="auth.logout()">
+        <span class="material-symbols-outlined text-lg">logout</span>
+        <span class="font-label-md text-label-md">Déconnexion</span>
       </button>
     </div>
   </aside>
-  <div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-    <header class="h-16 bg-surface/85 backdrop-blur border-b border-surface-container-high px-lg flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-sm">
-        <button type="button" class="lg:hidden p-xs rounded-lg" (click)="menuOpen = !menuOpen" aria-label="Menu">
+  <div class="lg:pl-72 min-h-screen">
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" class="lg:hidden p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = !menuOpen" aria-label="Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <span class="font-label-sm text-secondary">Administration</span>
+        <form class="relative hidden sm:flex items-center" (submit)="onSearch($event)">
+          <span class="material-symbols-outlined absolute left-sm text-secondary pointer-events-none text-lg">search</span>
+          <input class="h-10 pl-xl pr-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary font-body-sm text-body-sm w-80" placeholder="Rechercher artisan, client, service..." type="search" name="q" [(ngModel)]="q" />
+        </form>
+        <div class="hidden xl:flex items-center gap-xs px-xs py-xxs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span>Système opérationnel (Cotonou / Bénin)</span>
+        </div>
       </div>
       <div class="flex items-center gap-md">
-        <a class="relative p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" routerLink="/admin/notifications">
+        <a class="relative p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" routerLink="/admin/notifications">
           <span class="material-symbols-outlined">notifications</span>
           @if (unread > 0) {
-            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span>
+            <span class="absolute top-xs right-xs w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span>
           }
         </a>
-        <div class="flex items-center gap-sm">
+        <div class="flex items-center gap-sm pl-xs">
           <div class="text-right hidden sm:block">
-            <div class="font-label-md font-bold leading-tight">{{ fullName() }}</div>
-            <div class="font-caption text-caption text-secondary">Admin ProcheArtisan</div>
+            <div class="font-label-md text-label-md text-on-surface leading-tight">{{ fullName() }}</div>
+            <div class="font-caption text-caption text-secondary leading-tight">Super-Admin</div>
           </div>
-          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">
-            {{ fullName().charAt(0) }}
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm ring-1 ring-outline-variant">
+            {{ initial() }}
           </div>
         </div>
       </div>
     </header>
-    <div class="flex-1 overflow-y-auto">
+    <div class="pt-16">
       <router-outlet />
     </div>
   </div>

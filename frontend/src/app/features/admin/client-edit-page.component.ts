@@ -1,14 +1,15 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AdminApiService } from '../../core/api/admin-api.service';
 import { User } from '../../core/models';
-import { apiError } from './admin-ui';
+import { apiError, initials } from './admin-ui';
 
 @Component({
   selector: 'app-admin-client-edit-page',
-  imports: [FormsModule, RouterLink],
-  templateUrl: './templates/client-edit-live.html',
+  imports: [FormsModule, RouterLink, DatePipe],
+  templateUrl: './templates/clientEdit.html',
 })
 export class AdminClientEditPageComponent implements OnInit {
   item: User | null = null;
@@ -17,7 +18,7 @@ export class AdminClientEditPageComponent implements OnInit {
   phone = '';
   account_status: 'active' | 'suspended' = 'active';
   error = '';
-
+  saved = false;
 
   constructor(
     private readonly api: AdminApiService,
@@ -39,6 +40,10 @@ export class AdminClientEditPageComponent implements OnInit {
     });
   }
 
+  initialsOf(): string {
+    return this.item ? initials(this.item.first_name, this.item.last_name) : '—';
+  }
+
   save(): void {
     if (!this.item) {
       return;
@@ -51,7 +56,11 @@ export class AdminClientEditPageComponent implements OnInit {
         account_status: this.account_status,
       })
       .subscribe({
-        next: () => void this.router.navigate(['/admin/clients', this.item!.id]),
+        next: () => {
+          this.saved = true;
+          this.error = '';
+          void this.router.navigate(['/admin/clients', this.item!.id]);
+        },
         error: (err) => (this.error = apiError(err)),
       });
   }

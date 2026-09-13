@@ -34,6 +34,9 @@
           </div>
           <div class="flex items-center gap-sm">
             <span class="px-sm py-xxs rounded-full bg-surface-container font-caption font-bold">{{ statusLabel(r.status) }}</span>
+            @if (r.unread_messages_count) {
+              <span class="px-sm py-xxs rounded-full bg-primary text-on-primary font-caption font-bold">{{ r.unread_messages_count }}</span>
+            }
             <a class="px-md py-xs rounded-lg bg-primary text-on-primary font-label-sm" [routerLink]="['/client/requests', r.id]">Détails</a>
           </div>
         </article>

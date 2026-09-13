@@ -1,321 +1,287 @@
-<main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
-<section class="relative w-full overflow-hidden bg-surface-container-low py-12 md:py-16">
-<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none"></div>
-<div class="absolute left-1/3 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/40 blur-2xl pointer-events-none"></div>
-<div class="max-w-container-max mx-auto px-gutter-desktop relative z-10">
-<div class="flex flex-col max-w-3xl mb-8">
-<div class="inline-flex items-center gap-xs px-sm py-xxs rounded-full bg-surface-container text-primary font-label-sm text-label-sm w-fit mb-3">
-<span class="material-symbols-outlined text-base">verified</span>
-<span>Plateforme certifiée de mise en relation directe</span>
-</div>
-<h1 class="font-display text-display text-on-surface tracking-tight mb-3">
-          Trouvez l'artisan dont vous avez besoin.
-        </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">
-          Explorez les artisans qualifiés et disponibles près de votre localisation, vérifiés avec rigueur pour vos travaux d'urgence ou de rénovation.
-        </p>
-</div>
-<form class="bg-surface-container-lowest rounded-xl p-3 md:p-4 shadow-md flex flex-col lg:flex-row items-stretch gap-3" id="search-bar-form" (ngSubmit)="search()">
-<div class="flex-1 flex items-center gap-3 px-3 py-2 bg-surface-container-low rounded-lg">
-<span class="material-symbols-outlined text-primary text-xl">handyman</span>
-<div class="flex flex-col flex-1 min-w-0">
-<label class="font-caption text-caption text-secondary uppercase font-semibold" for="search-trade">Métier ou compétence</label>
-<input class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none placeholder:text-outline" id="search-trade" placeholder="Ex. Électricien, Frigoriste, Plombier..." type="text" [(ngModel)]="q" name="q"/>
-</div>
-</div>
-<div class="flex-1 flex items-center gap-3 px-3 py-2 bg-surface-container-low rounded-lg">
-<span class="material-symbols-outlined text-primary text-xl">location_on</span>
-<div class="flex flex-col flex-1 min-w-0">
-<label class="font-caption text-caption text-secondary uppercase font-semibold" for="search-location">Ville ou Quartier</label>
-<input class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none placeholder:text-outline" id="search-location" placeholder="Ex. Akpakpa, Haie Vive, Calavi..." type="text" [(ngModel)]="city" name="city"/>
-</div>
-</div>
-<div class="w-full lg:w-48 flex items-center gap-3 px-3 py-2 bg-surface-container-low rounded-lg">
-<span class="material-symbols-outlined text-primary text-xl">event_available</span>
-<div class="flex flex-col flex-1 min-w-0">
-<label class="font-caption text-caption text-secondary uppercase font-semibold" for="search-date">Délai</label>
-<select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="search-date">
-<option value="all">Tous délais</option>
-<option selected="" value="today">Aujourd'hui</option>
-<option value="48h">Sous 48h</option>
-<option value="appointment">Sur rendez-vous</option>
-</select>
-</div>
-</div>
-<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer shrink-0" type="submit">
-<span class="material-symbols-outlined text-xl">search</span>
-<span>Mettre à jour la recherche</span>
-</button>
-</form>
-<div class="flex flex-wrap items-center gap-2 mt-4 pt-2">
-<span class="font-caption text-caption text-secondary uppercase font-semibold mr-1">Filtres rapides :</span>
-<button class="px-3 py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors" type="button">Plomberie d'urgence</button>
-<button class="px-3 py-1 rounded-full bg-primary-fixed font-label-sm text-label-sm text-on-primary-fixed" type="button">Électricité bâtiment</button>
-<button class="px-3 py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors" type="button">Climatisation split</button>
-<button class="px-3 py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors" type="button">Menuiserie alu</button>
-<button class="px-3 py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors" type="button">Disponible &lt; 2h</button>
-</div>
-</div>
+<main class="w-full pt-16 bg-surface min-h-screen public-page">
+<div class="flex flex-col w-full">
+
+<section class="relative overflow-hidden bg-surface pb-10 pt-10 md:pt-14">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl"></div>
+    <div class="absolute top-16 right-0 w-80 h-80 rounded-full bg-tertiary/8 blur-3xl"></div>
+  </div>
+  <div class="relative max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="max-w-3xl home-hero-copy mb-8">
+      <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 text-primary mb-4">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+        <span class="font-label-sm uppercase tracking-wider">Annuaire d’artisans vérifiés</span>
+      </div>
+      <h1 class="font-display text-[34px] leading-[42px] sm:text-display text-on-surface tracking-tight mb-3">
+        Trouvez l’artisan dont vous avez <span class="text-primary">besoin</span>.
+      </h1>
+      <p class="font-body-lg text-on-surface-variant leading-relaxed">
+        Filtrez par métier, ville et disponibilité. Les profils Premium actifs apparaissent en priorité, avec leur vraie note et leur statut en ligne.
+      </p>
+    </div>
+
+    <form class="bg-surface-container-lowest rounded-2xl p-2.5 sm:p-3 shadow-md border border-outline-variant/25" (ngSubmit)="applySearch()">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
+        <label class="lg:col-span-5 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-low">
+          <span class="material-symbols-outlined text-primary">home_repair_service</span>
+          <span class="flex flex-col flex-1 min-w-0">
+            <span class="font-caption text-secondary uppercase tracking-wider">Métier ou artisan</span>
+            <input class="bg-transparent font-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="search-trade" name="q" placeholder="Plomberie, menuisier, climatisation…" type="text" [(ngModel)]="q"/>
+          </span>
+        </label>
+        <label class="lg:col-span-4 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-low">
+          <span class="material-symbols-outlined text-secondary">location_on</span>
+          <span class="flex flex-col flex-1 min-w-0">
+            <span class="font-caption text-secondary uppercase tracking-wider">Localisation</span>
+            <input class="bg-transparent font-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="search-location" name="city" placeholder="Cotonou, Calavi, Porto-Novo…" type="text" [(ngModel)]="city"/>
+          </span>
+        </label>
+        <div class="lg:col-span-3">
+          <button class="w-full h-full min-h-12 bg-primary hover:bg-primary-container text-on-primary font-label-md rounded-xl inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all active:scale-[0.98]" type="submit">
+            <span class="material-symbols-outlined text-xl">search</span>
+            <span>Rechercher</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    @if (categories.length) {
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <span class="font-caption text-secondary">Métiers :</span>
+        @for (category of featuredCategories(); track category.id) {
+          <button type="button" class="search-chip font-label-sm" [class.is-chip-active]="categoryId === category.id" (click)="applyQuickCategory(category)">{{ category.name }}</button>
+        }
+      </div>
+    }
+  </div>
 </section>
-<div class="max-w-container-max mx-auto px-gutter-desktop py-8 w-full">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-6 bg-surface-container-lowest rounded-xl p-5 shadow-sm">
-<div class="flex items-center justify-between pb-3 bg-surface-container-low -mx-5 -mt-5 p-5 rounded-t-xl">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary">tune</span>
-<h2 class="font-title text-title text-on-surface font-bold">Filtres avancés</h2>
-</div>
-<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1 cursor-pointer" id="btn-reset-filters" type="button">
-<span class="material-symbols-outlined text-sm">refresh</span>
+
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop pb-16 w-full">
+  <div class="flex items-center justify-between gap-3 mb-5 lg:hidden">
+    <button type="button" class="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 font-label-md text-on-surface" (click)="filtersOpen = true">
+      <span class="material-symbols-outlined text-primary">tune</span>
+      Filtres
+      @if (activeFilters().length) {
+        <span class="min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-caption font-bold inline-flex items-center justify-center">{{ activeFilters().length }}</span>
+      }
+    </button>
+    <p class="font-label-sm text-secondary">{{ total }} résultat{{ total > 1 ? 's' : '' }}</p>
+  </div>
+
+  @if (filtersOpen) {
+    <button type="button" class="search-filters-backdrop lg:hidden" (click)="filtersOpen = false" aria-label="Fermer les filtres"></button>
+  }
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <aside class="search-filters lg:col-span-4 xl:col-span-3 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 p-5 lg:sticky lg:top-24" [class.is-open]="filtersOpen">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">tune</span>
+          <h2 class="font-title text-on-surface font-bold">Filtres</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="font-label-sm text-primary inline-flex items-center gap-1" type="button" (click)="reset()">
+            <span class="material-symbols-outlined text-sm">refresh</span>
             Réinitialiser
           </button>
-</div>
-<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
-<div class="flex flex-col">
-<span class="font-label-md text-label-md text-on-surface font-semibold">Profils vérifiés</span>
-<span class="font-caption text-caption text-secondary">Identité &amp; qualifications validées</span>
-</div>
-<label class="relative inline-flex items-center cursor-pointer">
-<input checked="" class="sr-only peer" id="toggle-verified" type="checkbox"/>
-<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-</label>
-</div>
-<div class="flex flex-col gap-3">
-<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-bold flex items-center justify-between">
-<span>Métier</span>
-<span class="font-caption text-caption text-secondary font-normal">7 sélectionnés</span>
-</h3>
-<div class="flex flex-col gap-2 max-h-52 overflow-y-auto pr-1">
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Électricité générale</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">12</span>
-</label>
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Climatisation &amp; Froid</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">8</span>
-</label>
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Plomberie &amp; Sanitaire</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">15</span>
-</label>
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Menuiserie &amp; Aluminium</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">6</span>
-</label>
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Peinture &amp; Finition</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">9</span>
-</label>
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Maçonnerie &amp; Gros œuvre</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">11</span>
-</label>
-<label class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm hover:text-on-surface cursor-pointer">
-<span class="flex items-center gap-2">
-<input class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Serrurerie &amp; Métallerie</span>
-</span>
-<span class="font-caption text-caption text-secondary px-1.5 py-0.5 rounded bg-surface-container">4</span>
-</label>
-</div>
-</div>
-<div class="flex flex-col gap-3">
-<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-bold">Localisation</h3>
-<div class="flex flex-col gap-2">
-<label class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<span class="flex items-center gap-2">
-<input checked="" class="accent-primary" name="loc" type="radio"/>
-<span>Cotonou (Littoral)</span>
-</span>
-<span class="font-caption text-caption text-secondary">16</span>
-</label>
-<label class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<span class="flex items-center gap-2">
-<input class="accent-primary" name="loc" type="radio"/>
-<span>Abomey-Calavi (Atlantique)</span>
-</span>
-<span class="font-caption text-caption text-secondary">8</span>
-</label>
-<label class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<span class="flex items-center gap-2">
-<input class="accent-primary" name="loc" type="radio"/>
-<span>Porto-Novo (Ouémé)</span>
-</span>
-<span class="font-caption text-caption text-secondary">5</span>
-</label>
-<label class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<span class="flex items-center gap-2">
-<input class="accent-primary" name="loc" type="radio"/>
-<span>Parakou (Borgou)</span>
-</span>
-<span class="font-caption text-caption text-secondary">3</span>
-</label>
-<label class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<span class="flex items-center gap-2">
-<input class="accent-primary" name="loc" type="radio"/>
-<span>Ouidah (Atlantique)</span>
-</span>
-<span class="font-caption text-caption text-secondary">2</span>
-</label>
-</div>
-</div>
-<div class="flex flex-col gap-3">
-<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-bold">Disponibilité</h3>
-<div class="flex flex-col gap-2">
-<label class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer">
-<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-<span>Disponible aujourd'hui</span>
-</label>
-<label class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<input class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Sous 48h</span>
-</label>
-<label class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
-<input class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
-<span>Sur rendez-vous uniquement</span>
-</label>
-</div>
-</div>
-<div class="flex flex-col gap-3">
-<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-bold">Avis &amp; Note minimale</h3>
-<div class="flex flex-col gap-2">
-<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
-<span class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface">
-<input checked="" class="accent-primary" name="rating" type="radio"/>
-<span class="flex items-center text-amber-500 font-bold">4.5★</span>
-<span class="text-secondary font-normal">et plus</span>
-</span>
-<span class="font-caption text-caption text-primary font-semibold">18 pros</span>
-</label>
-<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
-<span class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface">
-<input class="accent-primary" name="rating" type="radio"/>
-<span class="flex items-center text-amber-500 font-bold">4.0★</span>
-<span class="text-secondary font-normal">et plus</span>
-</span>
-<span class="font-caption text-caption text-secondary font-normal">24 pros</span>
-</label>
-</div>
-</div>
-<div class="p-4 rounded-xl bg-surface-variant/40 flex flex-col gap-2">
-<div class="flex items-center gap-2 text-tertiary">
-<span class="material-symbols-outlined text-lg">shield_with_heart</span>
-<span class="font-label-sm text-label-sm font-bold">Garantie Directe</span>
-</div>
-<p class="font-caption text-caption text-on-surface-variant leading-relaxed">
-            Mise en relation 100% transparente. Tarification fixée directement avec l'artisan sans commission cachée.
-          </p>
-</div>
-</aside>
-<div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-6">
-<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-<div class="flex items-baseline gap-2">
-<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">
-<span class="text-primary font-display text-headline-md">{{ total }}</span> artisans trouvés
-            </h2>
-<span class="font-body-sm text-body-sm text-secondary">à Cotonou et environs</span>
-</div>
-<div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-<label class="font-label-sm text-label-sm text-secondary shrink-0" for="sort-select">Trier par :</label>
-<div class="relative min-w-44">
-<select class="w-full bg-surface-container-low font-label-sm text-label-sm text-on-surface py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer pr-8" id="sort-select">
-<option value="rating">Mieux notés (★ décroissant)</option>
-<option value="proximity">Plus proches de ma position</option>
-<option value="reviews">Plus grand nombre d'avis</option>
-<option value="availability">Disponibilité immédiate</option>
-</select>
-<span class="material-symbols-outlined absolute right-2 top-2.5 text-secondary pointer-events-none text-lg">expand_more</span>
-</div>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-@for (a of artisans; track a.id) {
-<div class="group bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between">
-<div>
-<div class="flex items-start gap-4 mb-4">
-<div class="relative shrink-0">
-<img class="w-16 h-16 rounded-lg object-cover shadow-sm" [src]="a.photo_url || placeholderPhoto" [alt]="a.display_name"/>
-</div>
-<div class="flex flex-col flex-1 min-w-0">
-<div class="flex items-center justify-between gap-1">
-<h3 class="font-title text-title text-on-surface font-bold truncate group-hover:text-primary transition-colors">{{ a.display_name }}</h3>
-<div class="flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded-full shrink-0">
-<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-sm text-label-sm font-bold text-on-surface">{{ a.rating_average }}</span>
-<span class="font-caption text-caption text-secondary">({{ a.reviews_count }})</span>
-</div>
-</div>
-<p class="font-label-sm text-label-sm text-secondary font-medium truncate mt-0.5">{{ a.category?.name }}</p>
-<div class="flex items-center gap-1 text-on-surface-variant font-caption text-caption mt-1">
-<span class="material-symbols-outlined text-sm text-outline">location_on</span>
-<span class="font-semibold text-on-surface">{{ a.primary_location?.city }}</span>
-@if (a.primary_location?.district) { <span>({{ a.primary_location?.district }})</span> }
-</div>
-</div>
-</div>
-@if (a.is_verified) {
-<div class="flex flex-wrap items-center gap-2 mb-4">
-<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-primary-fixed/50 text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
-Artisan Vérifié
-</span>
-</div>
-}
-</div>
-<div class="pt-4 bg-surface-container-low -mx-5 -mb-5 px-5 py-3.5 rounded-b-xl flex items-center justify-between gap-3">
-<div class="flex flex-col">
-<span class="font-caption text-caption text-secondary">Catégorie</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">{{ a.category?.name }}</span>
-</div>
-<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm" [routerLink]="['/artisans', a.id]">
-<span>Voir le profil</span>
-<span class="material-symbols-outlined text-base">arrow_forward</span>
-</a>
-</div>
-</div>
-}
-@if (loaded && artisans.length === 0) {
-<p class="font-body-md text-secondary">Aucun artisan vérifié pour ces critères.</p>
-}
-@if (error) { <p class="font-body-md text-error">{{ error }}</p> }
-</div>
-<div class="rounded-xl bg-surface-container-low p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-<div class="flex items-start gap-4">
-<div class="p-3 bg-surface-container-lowest rounded-xl text-primary shrink-0 shadow-sm">
-<span class="material-symbols-outlined text-2xl">person_search</span>
-</div>
-<div class="flex flex-col">
-<span class="font-title text-title text-on-surface font-bold">Vous ne trouvez pas votre zone ou corps d'état ?</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl mt-0.5">
-                Élargissez le rayon kilométrique à 20 km ou déposez directement une demande flash pour recevoir 3 propositions d'artisans sous 1 heure.
-              </p>
-</div>
-</div>
-<button class="bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md px-5 py-2.5 rounded-lg shrink-0 transition-colors shadow-sm cursor-pointer" type="button">
-            Déposer une demande flash
+          <button type="button" class="lg:hidden w-9 h-9 rounded-lg hover:bg-surface-container inline-flex items-center justify-center" (click)="filtersOpen = false" aria-label="Fermer">
+            <span class="material-symbols-outlined">close</span>
           </button>
-</div>
-</div>
-</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Métier</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="category" type="radio" [checked]="categoryId === 0" (change)="applyCategory(0)"/>
+          <span>Tous les métiers</span>
+        </label>
+        <div class="flex flex-col gap-1 max-h-56 overflow-y-auto pr-1">
+          @for (category of filterCategories(); track category.id) {
+            <label class="flex items-center gap-2 font-body-sm text-on-surface-variant hover:text-on-surface cursor-pointer py-1">
+              <input class="accent-primary" name="category" type="radio" [checked]="categoryId === category.id" (change)="applyCategory(category.id)"/>
+              <span>{{ category.name }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Localisation</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="loc" type="radio" [checked]="!city" (change)="applyCity('')"/>
+          <span>Tout le Bénin</span>
+        </label>
+        @for (place of cities; track place) {
+          <label class="flex items-center gap-2 font-body-sm text-on-surface-variant hover:text-on-surface cursor-pointer py-1">
+            <input class="accent-primary" name="loc" type="radio" [checked]="city === place" (change)="applyCity(place)"/>
+            <span>{{ place }}</span>
+          </label>
+        }
+        @if (city && !cities.includes(city)) {
+          <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+            <input class="accent-primary" name="loc" type="radio" [checked]="true"/>
+            <span>{{ city }}</span>
+          </label>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Disponibilité</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="avail" type="radio" [checked]="!onlineOnly" (change)="applyOnline(false)"/>
+          <span>Tous les profils</span>
+        </label>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="avail" type="radio" [checked]="onlineOnly" (change)="applyOnline(true)"/>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            En ligne maintenant
+          </span>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Note minimale</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="rating" type="radio" [checked]="minRating === 0" (change)="applyMinRating(0)"/>
+          <span>Toutes les notes</span>
+        </label>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="rating" type="radio" [checked]="minRating === 4" (change)="applyMinRating(4)"/>
+          <span>4.0★ et plus</span>
+        </label>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="rating" type="radio" [checked]="minRating === 4.5" (change)="applyMinRating(4.5)"/>
+          <span>4.5★ et plus</span>
+        </label>
+      </div>
+
+      <div class="p-4 rounded-xl bg-primary/5">
+        <p class="font-label-sm text-primary font-bold mb-1">Mise en relation directe</p>
+        <p class="font-caption text-on-surface-variant leading-relaxed">Aucun paiement d’artisan en ligne. Vous convenez du devis et du règlement avec le professionnel.</p>
+      </div>
+    </aside>
+
+    <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-5">
+      <div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/25 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline-sm text-on-surface font-bold">
+              <span class="text-primary">{{ total }}</span> artisan{{ total > 1 ? 's' : '' }} trouvé{{ total > 1 ? 's' : '' }}
+            </h2>
+            <p class="font-body-sm text-secondary">{{ resultsLabel() }}</p>
+          </div>
+          <label class="flex items-center gap-2 font-label-sm text-secondary">
+            <span>Trier</span>
+            <select class="bg-surface-container-low font-label-sm text-on-surface py-2 px-3 rounded-xl focus:outline-none" name="sort" [(ngModel)]="sort" (ngModelChange)="applySort()">
+              <option value="featured">Premium &amp; en ligne</option>
+              <option value="rating">Mieux notés</option>
+              <option value="reviews">Plus d’avis</option>
+            </select>
+          </label>
+        </div>
+        @if (activeFilters().length) {
+          <div class="flex flex-wrap items-center gap-2">
+            @for (chip of activeFilters(); track chip.key) {
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-caption font-semibold" (click)="clearChip(chip.key)">
+                {{ chip.label }}
+                <span class="material-symbols-outlined text-sm">close</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      @if (loading && !artisans.length) {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          @for (n of [1,2,3,4]; track n) {
+            <div class="h-64 rounded-2xl bg-surface-container-low animate-pulse"></div>
+          }
+        </div>
+      }
+
+      @if (error) {
+        <p class="font-body-md text-error">{{ error }}</p>
+      }
+
+      @if (loaded && !loading && !error && artisans.length === 0) {
+        <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-primary mb-3">person_search</span>
+          <p class="font-title text-on-surface mb-2">Aucun artisan ne correspond à ces critères.</p>
+          <p class="font-body-md text-secondary mb-5">Élargissez la ville, retirez un filtre ou parcourez tout l’annuaire.</p>
+          <button type="button" class="inline-flex h-11 px-5 items-center rounded-xl bg-primary text-on-primary font-label-md" (click)="reset()">Réinitialiser les filtres</button>
+        </div>
+      }
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" appReveal [class.opacity-60]="loading && artisans.length">
+        @for (a of artisans; track a.id; let i = $index) {
+          <a class="home-card home-card-link group bg-surface-container-lowest rounded-2xl border border-outline-variant/25 hover:border-primary/25 hover:shadow-lg transition-all overflow-hidden flex flex-col" [style.--d]="i * 50 + 'ms'" [routerLink]="['/artisans', a.id]" [attr.aria-label]="'Voir le profil de ' + a.display_name">
+            <div class="relative h-36 bg-surface-container">
+              <img class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" [src]="photoSrc(a)" [alt]="a.display_name" (load)="onPhotoLoad($event, a)" (error)="onPhotoError($event, a)"/>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                @if (a.is_premium) {
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-caption font-semibold">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    Premium
+                  </span>
+                }
+                @if (a.is_online) {
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-caption font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    En ligne
+                  </span>
+                }
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h3 class="font-title text-on-surface font-bold truncate">{{ a.display_name }}</h3>
+                <div class="inline-flex items-center gap-0.5 shrink-0">
+                  <span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-label-sm font-bold">{{ ratingLabel(a.rating_average) }}</span>
+                </div>
+              </div>
+              <p class="font-label-sm text-secondary truncate mb-2">{{ a.category?.name || 'Artisan' }}</p>
+              <p class="font-caption text-on-surface-variant inline-flex items-center gap-1 mb-3">
+                <span class="material-symbols-outlined text-sm">location_on</span>
+                <span class="truncate">{{ locationLabel(a) }}</span>
+              </p>
+              @if (specialties(a).length) {
+                <div class="flex flex-wrap gap-1 mb-3">
+                  @for (tag of specialties(a); track tag) {
+                    <span class="px-2 py-0.5 rounded-md bg-surface-container-low text-secondary font-caption">{{ tag }}</span>
+                  }
+                </div>
+              }
+              <p class="font-caption text-secondary mb-4">{{ a.reviews_count }} avis · {{ a.presence_label || 'Hors ligne' }}</p>
+              <span class="mt-auto w-full h-10 rounded-xl bg-surface-container-low group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-md inline-flex items-center justify-center gap-1 transition-colors">
+                Voir le profil
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+
+      @if (lastPage > 1) {
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button type="button" class="h-10 px-4 rounded-xl bg-surface-container-low font-label-sm disabled:opacity-40" [disabled]="page <= 1" (click)="goPage(page - 1)">Précédent</button>
+          <span class="font-label-sm text-secondary">Page {{ page }} / {{ lastPage }}</span>
+          <button type="button" class="h-10 px-4 rounded-xl bg-surface-container-low font-label-sm disabled:opacity-40" [disabled]="page >= lastPage" (click)="goPage(page + 1)">Suivant</button>
+        </div>
+      }
+
+      <div class="rounded-2xl bg-[#213145] text-white p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <p class="font-title font-bold">Vous ne trouvez pas le bon profil ?</p>
+          <p class="font-body-sm text-white/75 mt-1 max-w-xl">Créez un compte client et envoyez une demande à un artisan de votre quartier. Le règlement se fait ensuite en direct.</p>
+        </div>
+        <a class="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-primary text-on-primary font-label-md font-semibold shrink-0" routerLink="/register/client">Déposer une demande</a>
+      </div>
+    </div>
+  </div>
 </div>
 
-</div></main>
+</div>
+</main>

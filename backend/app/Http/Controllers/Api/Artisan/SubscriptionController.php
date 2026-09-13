@@ -12,18 +12,19 @@ use Illuminate\Http\Request;
 
 class SubscriptionController extends Controller
 {
-    public function __construct(private readonly SubscriptionService $subscriptions)
-    {
-    }
+    public function __construct(private readonly SubscriptionService $subscriptions) {}
 
     public function current(Request $request): JsonResponse
     {
-        $subscription = $this->subscriptions->currentFor($request->user());
+        $user = $request->user()->loadMissing('artisanProfile');
+        $subscription = $this->subscriptions->currentFor($user);
 
         return response()->json([
             'subscription' => $subscription
                 ? SubscriptionResource::make($subscription)
                 : null,
+            'usage' => $this->subscriptions->usageFor($user),
+            'entitlements' => $this->subscriptions->entitlementsFor($user)->toLimitsArray(),
         ]);
     }
 

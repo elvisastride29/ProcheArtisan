@@ -1,0 +1,463 @@
+<main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+@if (item) {
+<div class="space-y-4">
+<div>
+<a class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-brand-700 bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs transition-colors group" routerLink="/admin/artisans">
+<i class="fa-solid fa-chevron-left text-[10px] text-slate-400 group-hover:-translate-x-0.5 transition-transform"></i>
+<span>← Retour aux artisans</span>
+</a>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+<div class="relative shrink-0 cursor-pointer" (click)="openPreview(item.photo_url, 'Photo complète — ' + item.display_name)">
+@if (item.photo_url) {
+<img [alt]="item.display_name" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-2 ring-emerald-500/30 shadow-xs" [src]="item.photo_url"/>
+} @else {
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-xl flex items-center justify-center ring-2 ring-emerald-500/30 shadow-xs">{{ initialsOf() }}</div>
+}
+<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full ring-2 ring-white" [class.bg-emerald-500]="isOnline()" [class.bg-slate-300]="!isOnline()" [title]="presenceLabel()"></span>
+@if (item.verification_status === 'verified') {
+<span class="absolute -bottom-1 -right-1 bg-brand-500 text-white p-1 rounded-lg text-xs shadow-xs" title="Artisan vérifié">
+<i class="fa-solid fa-circle-check text-xs"></i>
+</span>
+}
+</div>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2.5">
+<h2 class="text-xl sm:text-2xl font-extrabold text-dark-900 tracking-tight">{{ item.display_name }}</h2>
+<span class="px-2.5 py-0.5 font-mono text-xs font-bold text-slate-500 bg-slate-100 rounded-md border border-slate-200">#ART-{{ item.id }}</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span> {{ label(item.verification_status) }}
+</span>
+</div>
+<p class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<span>{{ item.category?.name || 'Catégorie non renseignée' }}</span>
+</p>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs text-slate-500">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-location-dot text-slate-400"></i>
+<strong>{{ city() }}</strong>
+</span>
+<span class="flex items-center gap-1.5 text-amber-600 font-semibold">
+<i class="fa-solid fa-star text-amber-500"></i> {{ item.rating_average }} <span class="text-slate-500 font-normal">({{ item.reviews_count }} avis clients)</span>
+</span>
+<span class="flex items-center gap-1.5">
+<i class="fa-regular fa-calendar-check text-slate-400"></i> Inscrit le {{ inscribedOn() }}
+</span>
+<span class="flex items-center gap-1.5 font-semibold" [class.text-emerald-700]="isOnline()" [class.text-slate-500]="!isOnline()">
+<span class="w-2 h-2 rounded-full" [class.bg-emerald-500]="isOnline()" [class.bg-slate-300]="!isOnline()"></span>
+{{ presenceLabel() }}
+</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap lg:flex-col xl:flex-row items-center gap-2 shrink-0 border-t lg:border-t-0 pt-4 lg:pt-0 border-slate-100">
+@if (item.verification_status === 'pending') {
+<input class="h-10 px-3 rounded-lg border border-slate-300 text-xs w-full xl:w-56" [(ngModel)]="reason" placeholder="Motif de refus (facultatif)" />
+<button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 shadow-2xs" (click)="run('verify')">
+<i class="fa-solid fa-circle-check"></i>
+<span>Valider</span>
+</button>
+<button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 shadow-2xs" (click)="run('reject')">
+<i class="fa-solid fa-xmark"></i>
+<span>Refuser</span>
+</button>
+}
+@if (item.verification_status === 'verified') {
+<button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors shadow-2xs" (click)="confirmSuspend = true">
+<i class="fa-solid fa-ban text-rose-600"></i>
+<span>Suspendre l'artisan</span>
+</button>
+}
+@if (item.verification_status === 'rejected') {
+<button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-brand-600 rounded-lg" (click)="run('reopen')">Remettre en attente</button>
+}
+@if (item.verification_status === 'suspended') {
+<button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-brand-600 rounded-lg" (click)="run('restore')">Réactiver</button>
+}
+@if (error) {
+<p class="text-rose-700 text-xs w-full">{{ error }}</p>
+}
+</div>
+</div>
+</div>
+</div>
+<div class="border-b border-slate-200 bg-white rounded-xl shadow-2xs px-2 sm:px-4 overflow-x-auto select-none">
+<nav class="flex space-x-1 sm:space-x-4 min-w-max text-xs font-semibold">
+<button type="button" [class]="tabClass('overview')" (click)="tab = 'overview'">
+<i class="fa-solid fa-layer-group text-brand-600"></i> Vue d’ensemble
+</button>
+<button type="button" [class]="tabClass('profile')" (click)="tab = 'profile'">
+<i class="fa-solid fa-id-card text-slate-400"></i> Profil professionnel
+</button>
+<button type="button" [class]="tabClass('services')" (click)="tab = 'services'">
+<i class="fa-solid fa-screwdriver-wrench text-slate-400"></i> Services
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-100 text-slate-600">{{ item.services?.length || 0 }}</span>
+</button>
+<button type="button" [class]="tabClass('achievements')" (click)="tab = 'achievements'">
+<i class="fa-regular fa-image text-slate-400"></i> Réalisations
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-100 text-slate-600">{{ item.achievements?.length || 0 }}</span>
+</button>
+<button type="button" [class]="tabClass('zones')" (click)="tab = 'zones'">
+<i class="fa-solid fa-map-location-dot text-slate-400"></i> Zones ({{ item.locations?.length || 0 }})
+</button>
+</nav>
+</div>
+
+@if (tab === 'overview') {
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 space-y-6">
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Services actifs</div>
+<div class="text-2xl font-extrabold text-dark-900">{{ activeServicesCount() }}</div>
+<div class="text-[11px] text-brand-700 font-medium mt-0.5">{{ item.category?.name || '—' }}</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Réalisations</div>
+<div class="text-2xl font-extrabold text-dark-900">{{ item.achievements?.length || 0 }}</div>
+<div class="text-[11px] text-emerald-700 font-medium mt-0.5">Galerie professionnelle</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Demandes totales</div>
+<div class="text-2xl font-extrabold text-dark-900">{{ requests.length }}</div>
+<div class="text-[11px] text-slate-500 mt-0.5">{{ completedCount() }} terminées</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+<div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-1">Note moyenne</div>
+<div class="text-2xl font-extrabold text-amber-600 flex items-center gap-1">{{ item.rating_average }} <i class="fa-solid fa-star text-xs"></i></div>
+<div class="text-[11px] text-slate-500 mt-0.5">{{ item.reviews_count }} avis</div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-clipboard-check text-brand-600"></i> Dernières demandes ({{ requests.length }})
+</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="text-slate-400 font-bold border-b border-slate-100 text-[11px]">
+<th class="pb-2 font-medium">RÉFÉRENCE</th>
+<th class="pb-2 font-medium">CLIENT</th>
+<th class="pb-2 font-medium">PRESTATION</th>
+<th class="pb-2 font-medium">DATE</th>
+<th class="pb-2 font-medium text-right">STATUT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 font-medium">
+@for (r of requests.slice(0, 8); track r.id) {
+<tr>
+<td class="py-2.5 font-mono text-slate-500">
+<a class="hover:text-brand-700" [routerLink]="['/admin/requests', r.id]">#DEM-{{ r.id }}</a>
+</td>
+<td class="py-2.5 text-dark-900">{{ r.client_name_snapshot || 'Client' }} <span class="text-[10px] text-slate-400">({{ r.city }})</span></td>
+<td class="py-2.5 text-slate-700">{{ r.service?.name || r.title }}</td>
+<td class="py-2.5 text-slate-500">{{ r.created_at | date:'d MMM y' }}</td>
+<td class="py-2.5 text-right">
+<span class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded-full">{{ requestLabel(r.status) }}</span>
+</td>
+</tr>
+} @empty {
+<tr><td class="py-3 text-slate-500" colspan="5">Aucune demande pour cet artisan.</td></tr>
+}
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<div>
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-star text-amber-500"></i> Évaluations &amp; Retours d'expérience
+</h3>
+<span class="text-xs text-slate-500">{{ item.rating_average }} / 5 sur {{ item.reviews_count }} avis</span>
+</div>
+</div>
+<div class="space-y-3">
+@for (r of reviews.slice(0, 4); track r.id) {
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 text-xs space-y-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-bold text-dark-900">{{ r.author_name || 'Client' }}</span>
+</div>
+<div class="flex items-center text-amber-500 text-[11px]">
+@for (s of stars(r.rating); track $index) {
+<i class="fa-solid fa-star"></i>
+}
+<span class="text-slate-400 text-[10px] ml-1.5">{{ r.created_at | date:'d MMM y' }}</span>
+</div>
+</div>
+<p class="text-slate-600 italic">{{ r.comment || 'Aucun commentaire.' }}</p>
+</div>
+} @empty {
+<p class="text-xs text-slate-500">Aucun avis pour le moment.</p>
+}
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3.5">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-file-shield text-brand-600"></i> Contrôle &amp; Conformité
+</h3>
+@if (item.completeness.is_ready_for_validation) {
+<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Dossier complet</span>
+} @else {
+<span class="px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded-full">Dossier incomplet</span>
+}
+</div>
+<ul class="space-y-2.5 text-xs">
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div class="font-bold text-dark-900">Catégorie professionnelle</div>
+@if (item.completeness.has_category) {
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Renseignée</span>
+} @else {
+<span class="text-[10px] font-semibold text-slate-600 bg-slate-200 px-1.5 py-0.5 rounded">Manquante</span>
+}
+</li>
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div class="font-bold text-dark-900">Service actif</div>
+@if (item.completeness.has_active_service) {
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Oui</span>
+} @else {
+<span class="text-[10px] font-semibold text-slate-600 bg-slate-200 px-1.5 py-0.5 rounded">Non</span>
+}
+</li>
+<li class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+<div class="font-bold text-dark-900">Zone principale</div>
+@if (item.completeness.has_primary_location) {
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Oui</span>
+} @else {
+<span class="text-[10px] font-semibold text-slate-600 bg-slate-200 px-1.5 py-0.5 rounded">Non</span>
+}
+</li>
+</ul>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-credit-card text-brand-600"></i> Abonnement
+</h3>
+</div>
+@if (subscription) {
+<div class="p-3 bg-brand-50/50 rounded-lg border border-brand-200/60 space-y-1.5 text-xs">
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Formule :</span>
+<span class="font-bold text-dark-900">{{ subscription.plan?.name || '—' }}</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Statut :</span>
+<span class="font-bold text-brand-800">{{ subscription.status }}</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-slate-500">Échéance :</span>
+<span class="font-semibold text-dark-900">{{ subscription.ends_at | date:'d MMMM y' }}</span>
+</div>
+</div>
+<a class="block text-xs text-brand-600 font-semibold hover:text-brand-800 text-center pt-1" routerLink="/admin/subscriptions">Voir les abonnements →</a>
+} @else {
+<p class="text-xs text-slate-500">Aucun abonnement enregistré.</p>
+}
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+<i class="fa-solid fa-user-lock text-brand-600"></i> Compte utilisateur
+</h3>
+<div class="space-y-1.5 text-xs">
+<div class="flex justify-between py-1 border-b border-slate-50">
+<span class="text-slate-400">ID utilisateur :</span>
+<span class="font-mono font-bold text-dark-900">#USR-{{ item.user?.id || '—' }}</span>
+</div>
+<div class="flex justify-between py-1 border-b border-slate-50">
+<span class="text-slate-400">E-mail :</span>
+<span class="font-semibold text-dark-900">{{ item.user?.email || '—' }}</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="text-slate-400">Téléphone :</span>
+<span class="font-mono text-dark-900">{{ item.contact_phone || item.user?.phone || '—' }}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+}
+
+@if (tab === 'profile') {
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-address-card text-brand-600"></i> Profil professionnel
+</h3>
+<a class="text-xs font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1" [routerLink]="['/artisans', item.id]" target="_blank">
+Voir profil public <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+</a>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">{{ item.description || 'Aucune description professionnelle renseignée.' }}</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+<button type="button" class="text-left rounded-lg border border-slate-200 overflow-hidden bg-slate-50 hover:border-brand-300" [disabled]="!item.photo_url" (click)="openPreview(item.photo_url, 'Photo complète — ' + item.display_name)">
+<div class="px-2.5 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-wider">Photo complète</div>
+@if (item.photo_url) {
+<img [src]="item.photo_url" [alt]="item.display_name" class="w-full h-40 object-cover"/>
+} @else {
+<div class="h-24 flex items-center justify-center text-xs text-slate-400">Non fournie</div>
+}
+</button>
+<button type="button" class="text-left rounded-lg border border-slate-200 overflow-hidden bg-slate-50 hover:border-brand-300" [disabled]="!item.cip_photo_url" (click)="openPreview(item.cip_photo_url, 'Carte CIP — ' + item.display_name)">
+<div class="px-2.5 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-wider">Carte CIP</div>
+@if (item.cip_photo_url) {
+<img [src]="item.cip_photo_url" alt="Carte CIP" class="w-full h-40 object-cover"/>
+} @else {
+<div class="h-24 flex items-center justify-center text-xs text-rose-500 font-semibold">CIP manquante</div>
+}
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Expérience</span>
+<span class="font-bold text-dark-900">{{ item.years_of_experience != null ? item.years_of_experience + ' ans' : '—' }}</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Téléphone professionnel</span>
+<span class="font-mono font-bold text-dark-900">{{ item.contact_phone || item.user?.phone || '—' }}</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100 sm:col-span-2">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">E-mail</span>
+<span class="font-bold text-dark-900">{{ item.user?.email || '—' }}</span>
+</div>
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100 sm:col-span-2">
+<span class="text-slate-400 font-medium block text-[10px] uppercase">Adresse / zone principale</span>
+<span class="font-semibold text-dark-900">{{ primaryLocation() }}</span>
+</div>
+@if (item.specialties?.length) {
+<div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100 sm:col-span-2">
+<span class="text-slate-400 font-medium block text-[10px] uppercase mb-1">Spécialités</span>
+<div class="flex flex-wrap gap-1.5">
+@for (s of item.specialties; track s) {
+<span class="px-2 py-0.5 bg-white text-slate-700 rounded text-[11px] border border-slate-200">{{ s }}</span>
+}
+</div>
+</div>
+}
+</div>
+</div>
+}
+
+@if (tab === 'services') {
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-solid fa-wrench text-brand-600"></i> Services déclarés ({{ item.services?.length || 0 }})
+</h3>
+</div>
+<div class="divide-y divide-slate-100 text-xs">
+@for (s of item.services; track s.id) {
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="font-bold text-dark-900">{{ s.service.name }}</div>
+@if (s.is_active) {
+<span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">En ligne</span>
+} @else {
+<span class="text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">Inactif</span>
+}
+</div>
+} @empty {
+<p class="py-2.5 text-slate-500">Aucun service déclaré.</p>
+}
+</div>
+</div>
+}
+
+@if (tab === 'achievements') {
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2">
+<i class="fa-regular fa-images text-brand-600"></i> Réalisations ({{ item.achievements?.length || 0 }})
+</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+@for (a of item.achievements; track a.id) {
+<div class="group border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+<div class="h-28 overflow-hidden relative">
+<img [alt]="a.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform" [src]="a.image_url"/>
+@if (a.service?.name) {
+<span class="absolute top-1.5 right-1.5 bg-dark-900/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded backdrop-blur-xs">{{ a.service?.name }}</span>
+}
+</div>
+<div class="p-2.5">
+<div class="font-bold text-dark-900 text-xs truncate">{{ a.title }}</div>
+<div class="text-[10px] text-slate-500 flex items-center justify-between mt-1">
+<span>{{ a.completed_on | date:'MMM y' }}</span>
+<span class="text-emerald-600 font-semibold">{{ a.publication_status }}</span>
+</div>
+</div>
+</div>
+} @empty {
+<p class="text-xs text-slate-500 sm:col-span-3">Aucune réalisation publiée.</p>
+}
+</div>
+</div>
+}
+
+@if (tab === 'zones') {
+<div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
+<h3 class="font-bold text-dark-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+<i class="fa-solid fa-map-pin text-brand-600"></i> Périmètre d'intervention
+</h3>
+<div class="text-xs space-y-2">
+<div>
+<span class="text-slate-500 block text-[11px] mb-1 font-semibold">Zone principale :</span>
+<span class="inline-block px-2.5 py-1 bg-brand-50 text-brand-800 rounded-md font-bold border border-brand-200">{{ primaryLocation() }}</span>
+</div>
+@if (secondaryLocations().length) {
+<div>
+<span class="text-slate-500 block text-[11px] mb-1 font-semibold">Zones secondaires :</span>
+<div class="flex flex-wrap gap-1.5">
+@for (loc of secondaryLocations(); track loc.id) {
+<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px]">{{ loc.city }}{{ loc.district ? ' · ' + loc.district : '' }}</span>
+}
+</div>
+</div>
+}
+</div>
+</div>
+}
+
+@if (confirmSuspend) {
+<div class="fixed inset-0 z-50 overflow-y-auto bg-dark-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-5">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+<i class="fa-solid fa-triangle-exclamation text-lg"></i>
+</div>
+<div class="space-y-1">
+<h3 class="text-base font-bold text-dark-900">Suspendre l'accès de l'artisan {{ item.display_name }} ?</h3>
+<p class="text-xs text-slate-500 leading-relaxed">Cette action masquera la fiche publique et bloquera la réception de nouvelles demandes.</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+<button type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50" (click)="confirmSuspend = false">Annuler</button>
+<button type="button" class="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg" (click)="run('suspend')">Confirmer la suspension</button>
+</div>
+</div>
+</div>
+}
+@if (previewUrl) {
+<div class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" (click)="closePreview()">
+<div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full overflow-hidden" (click)="$event.stopPropagation()">
+<div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+<h3 class="text-sm font-bold text-dark-900">{{ previewTitle }}</h3>
+<button type="button" class="p-1.5 rounded hover:bg-slate-100 text-slate-500" (click)="closePreview()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<img [src]="previewUrl" [alt]="previewTitle" class="w-full max-h-[75vh] object-contain bg-slate-50"/>
+</div>
+</div>
+}
+} @else if (error) {
+<p class="p-lg text-error">{{ error }}</p>
+} @else {
+<p class="p-lg text-secondary">Chargement…</p>
+}
+</main>

@@ -45,6 +45,13 @@ class SettingsSeeder extends Seeder
                 'group' => 'subscriptions',
                 'description' => 'Nombre de jours avant expiration pour prévenir l’artisan.',
             ],
+            [
+                'key' => 'requests.premium_priority_hours',
+                'value' => '24',
+                'type' => 'integer',
+                'group' => 'requests',
+                'description' => 'Durée d’exclusivité (heures) accordée aux artisans Premium après validation d’une demande ouverte.',
+            ],
         ];
 
         foreach ($settings as $setting) {

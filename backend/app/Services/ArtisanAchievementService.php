@@ -12,6 +12,8 @@ use Illuminate\Validation\ValidationException;
 
 class ArtisanAchievementService
 {
+    public function __construct(private readonly PlanLimitGuard $limits) {}
+
     public function list(ArtisanProfile $profile)
     {
         return $profile->achievements()
@@ -23,6 +25,7 @@ class ArtisanAchievementService
 
     public function create(ArtisanProfile $profile, array $data, UploadedFile $image): Achievement
     {
+        $this->limits->assertCanAddAchievement($profile);
         $this->assertServiceBelongsToProfile($profile, $data['service_id'] ?? null);
 
         $achievement = $profile->achievements()->create([

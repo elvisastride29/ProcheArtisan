@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AccountStatus;
 use App\Enums\UserRole;
 use App\Mail\ResetPasswordMail;
+use App\Services\ArtisanProfileService;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -21,9 +22,12 @@ class User extends Authenticatable
         'first_name',
         'last_name',
         'email',
+        'google_id',
+        'auth_provider',
         'email_verified_at',
         'password',
         'phone',
+        'last_seen_at',
     ];
 
     protected $hidden = [
@@ -37,8 +41,31 @@ class User extends Authenticatable
             'role' => UserRole::class,
             'account_status' => AccountStatus::class,
             'email_verified_at' => 'datetime',
+            'last_seen_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function profileIsComplete(): bool
+    {
+        return match ($this->role) {
+            UserRole::Admin => true,
+            UserRole::Client => filled($this->first_name) && filled($this->last_name) && filled($this->phone),
+            UserRole::Artisan => $this->artisanProfileIsReady(),
+        };
+    }
+
+    private function artisanProfileIsReady(): bool
+    {
+        $profile = $this->relationLoaded('artisanProfile')
+            ? $this->artisanProfile
+            : $this->artisanProfile()->first();
+
+        if (! $profile) {
+            return false;
+        }
+
+        return app(ArtisanProfileService::class)->completeness($profile)['is_ready_for_validation'];
     }
 
     public function artisanProfile(): HasOne

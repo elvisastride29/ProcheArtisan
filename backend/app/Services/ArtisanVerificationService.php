@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Enums\ArtisanVerificationStatus;
+use App\Mail\ArtisanAccountVerifiedMail;
 use App\Models\ArtisanProfile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
 
 class ArtisanVerificationService
@@ -12,8 +14,7 @@ class ArtisanVerificationService
     public function __construct(
         private readonly ArtisanProfileService $profiles,
         private readonly NotificationService $notifications,
-    ) {
-    }
+    ) {}
 
     public function verify(ArtisanProfile $profile): ArtisanProfile
     {
@@ -23,11 +24,11 @@ class ArtisanVerificationService
 
         if (! $completeness['is_ready_for_validation']) {
             throw ValidationException::withMessages([
-                'profile' => ['Le dossier est incomplet : une catégorie, au moins un service actif et une zone principale sont requis.'],
+                'profile' => ['Le dossier est incomplet : une photo complète, une photo de la carte CIP, au moins un service actif et une zone principale sont requis.'],
             ]);
         }
 
-        return DB::transaction(function () use ($profile): ArtisanProfile {
+        $verified = DB::transaction(function () use ($profile): ArtisanProfile {
             $profile->update([
                 'verification_status' => ArtisanVerificationStatus::Verified,
                 'verified_at' => now(),
@@ -44,6 +45,10 @@ class ArtisanVerificationService
 
             return $this->freshDetail($profile);
         });
+
+        Mail::to($verified->user->email)->send(new ArtisanAccountVerifiedMail($verified));
+
+        return $verified;
     }
 
     public function reject(ArtisanProfile $profile, ?string $reason): ArtisanProfile

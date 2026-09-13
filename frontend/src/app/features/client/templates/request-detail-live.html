@@ -11,6 +11,9 @@
           <span class="px-sm py-xxs rounded-full bg-surface-container font-caption font-bold">{{ statusLabel(item.status) }}</span>
         </div>
         <p class="font-body-md">{{ item.description }}</p>
+        @if (item.has_voice) {
+          <app-request-voice-player [requestId]="item.id" apiRole="client" />
+        }
         <p class="font-caption text-outline">{{ item.city }} {{ item.district }} · créée le {{ item.created_at | date:'d MMM y' }}</p>
         @if (item.rejection_reason) {
           <p class="text-error">Refus : {{ item.rejection_reason }}</p>
@@ -42,6 +45,7 @@
           <p class="font-body-sm">Votre avis : {{ item.review.rating }}/5 — {{ item.review.comment }}</p>
         }
       </div>
+      <app-request-chat [requestId]="item.id" apiRole="client" />
     } @else if (error) {
       <p class="text-error">{{ error }}</p>
     } @else {

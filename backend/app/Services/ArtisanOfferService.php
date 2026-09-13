@@ -9,6 +9,8 @@ use Illuminate\Validation\ValidationException;
 
 class ArtisanOfferService
 {
+    public function __construct(private readonly PlanLimitGuard $limits) {}
+
     public function add(ArtisanProfile $profile, int $serviceId): ArtisanService
     {
         $service = Service::query()
@@ -35,6 +37,8 @@ class ArtisanOfferService
 
             return $existing->load('service');
         }
+
+        $this->limits->assertCanAddService($profile);
 
         return $profile->artisanServices()->create([
             'service_id' => $serviceId,

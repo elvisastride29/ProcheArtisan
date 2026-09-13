@@ -11,12 +11,12 @@ use App\Models\ServiceRequest;
 use App\Services\ServiceRequestService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ServiceRequestController extends Controller
 {
-    public function __construct(private readonly ServiceRequestService $requests)
-    {
-    }
+    public function __construct(private readonly ServiceRequestService $requests) {}
 
     public function index(ListServiceRequestsRequest $request): JsonResponse
     {
@@ -33,8 +33,9 @@ class ServiceRequestController extends Controller
     {
         $serviceRequest = $this->requests->create(
             $request->user(),
-            $request->safe()->except('photos'),
+            $request->safe()->except(['photos', 'voice']),
             array_values(array_filter((array) $request->file('photos', []))),
+            $request->file('voice'),
         );
 
         return response()->json([
@@ -49,6 +50,13 @@ class ServiceRequestController extends Controller
                 $this->requests->showForClient($request->user(), $serviceRequest)
             ),
         ]);
+    }
+
+    public function voice(Request $request, ServiceRequest $serviceRequest): BinaryFileResponse|StreamedResponse
+    {
+        $this->requests->showForClient($request->user(), $serviceRequest);
+
+        return $this->requests->streamVoice($request->user(), $serviceRequest);
     }
 
     public function cancel(CancelServiceRequestRequest $request, ServiceRequest $serviceRequest): JsonResponse

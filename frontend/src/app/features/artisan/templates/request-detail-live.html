@@ -11,6 +11,9 @@
           <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-xs font-bold">{{ statusLabel(item.status) }}</span>
         </div>
         <p>{{ item.description }}</p>
+        @if (item.has_voice) {
+          <app-request-voice-player [requestId]="item.id" apiRole="artisan" />
+        }
         <p class="text-xs text-slate-400">{{ item.city }} {{ item.district }} · {{ item.created_at | date:'d MMM y' }}</p>
         @if (item.client_phone_snapshot) {
           <p class="text-sm">Téléphone client : {{ item.client_phone_snapshot }}</p>
@@ -32,6 +35,7 @@
           }
         </div>
       </div>
+      <app-request-chat [requestId]="item.id" apiRole="artisan" />
     } @else if (error) {
       <p class="text-rose-600">{{ error }}</p>
     } @else {

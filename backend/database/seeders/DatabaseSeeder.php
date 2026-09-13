@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             CatalogSeeder::class,
             SubscriptionPlanSeeder::class,
+            DemoDataSeeder::class,
+            OpenRequestDemoSeeder::class,
         ]);
     }
 }

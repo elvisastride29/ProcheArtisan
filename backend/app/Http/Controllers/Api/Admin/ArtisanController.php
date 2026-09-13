@@ -7,20 +7,24 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ListArtisansRequest;
 use App\Http\Requests\Admin\RejectArtisanRequest;
 use App\Http\Resources\AdminArtisanResource;
+use App\Http\Resources\ReviewResource;
+use App\Http\Resources\ServiceRequestResource;
+use App\Http\Resources\SubscriptionResource;
 use App\Models\ArtisanProfile;
+use App\Models\Review;
+use App\Models\ServiceRequest;
+use App\Models\Subscription;
 use App\Services\ArtisanVerificationService;
 use Illuminate\Http\JsonResponse;
 
 class ArtisanController extends Controller
 {
-    public function __construct(private readonly ArtisanVerificationService $verification)
-    {
-    }
+    public function __construct(private readonly ArtisanVerificationService $verification) {}
 
     public function index(ListArtisansRequest $request): JsonResponse
     {
         $query = ArtisanProfile::query()
-            ->with(['user', 'category'])
+            ->with(['user', 'category', 'locations'])
             ->withCount([
                 'artisanServices as active_services_count' => fn ($q) => $q->where('is_active', true),
                 'locations as primary_locations_count' => fn ($q) => $q->where('is_primary', true),
@@ -33,10 +37,12 @@ class ArtisanController extends Controller
 
         if ($request->boolean('ready_only')) {
             $query->whereHas('artisanServices', fn ($q) => $q->where('is_active', true))
-                ->whereHas('locations', fn ($q) => $q->where('is_primary', true));
+                ->whereHas('locations', fn ($q) => $q->where('is_primary', true))
+                ->whereNotNull('photo_path')
+                ->whereNotNull('cip_photo_path');
         }
 
-        $paginator = $query->paginate(20)->withQueryString();
+        $paginator = $query->paginate((int) $request->input('per_page', 50))->withQueryString();
 
         return response()->json([
             'artisans' => AdminArtisanResource::collection($paginator->getCollection()),
@@ -66,8 +72,31 @@ class ArtisanController extends Controller
             'achievements.service',
         ]);
 
+        $requests = ServiceRequest::query()
+            ->where('artisan_id', $artisanProfile->user_id)
+            ->with(['service', 'artisanProfile'])
+            ->latest()
+            ->limit(30)
+            ->get();
+
+        $reviews = Review::query()
+            ->where('artisan_id', $artisanProfile->user_id)
+            ->with(['client', 'serviceRequest'])
+            ->latest()
+            ->limit(30)
+            ->get();
+
+        $subscription = Subscription::query()
+            ->where('artisan_id', $artisanProfile->user_id)
+            ->with('subscriptionPlan')
+            ->latest()
+            ->first();
+
         return response()->json([
             'artisan' => AdminArtisanResource::make($artisanProfile),
+            'requests' => ServiceRequestResource::collection($requests),
+            'reviews' => ReviewResource::collection($reviews),
+            'subscription' => $subscription ? SubscriptionResource::make($subscription) : null,
         ]);
     }
 

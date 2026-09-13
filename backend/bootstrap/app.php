@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\EnsurePlatformNotInMaintenance;
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\TouchLastSeen;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,12 +19,13 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'account.active' => \App\Http\Middleware\EnsureAccountIsActive::class,
-            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'account.active' => EnsureAccountIsActive::class,
+            'role' => EnsureUserHasRole::class,
+            'touch.last_seen' => TouchLastSeen::class,
         ]);
         $middleware->trustProxies(at: '*');
         $middleware->api(append: [
-            \App\Http\Middleware\EnsurePlatformNotInMaintenance::class,
+            EnsurePlatformNotInMaintenance::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -27,7 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, Request $request) {
+        $exceptions->render(function (HttpException $e, Request $request) {
             if (! $request->is('api/*')) {
                 return null;
             }

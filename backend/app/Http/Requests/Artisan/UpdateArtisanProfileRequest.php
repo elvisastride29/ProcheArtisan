@@ -22,6 +22,7 @@ class UpdateArtisanProfileRequest extends FormRequest
             'specialties.*' => ['string', 'max:80'],
             'contact_phone' => ['nullable', 'string', 'max:30'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'cip_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

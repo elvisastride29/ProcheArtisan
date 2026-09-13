@@ -9,4 +9,7 @@ enum RequestEventType: string
     case Rejected = 'rejected';
     case Cancelled = 'cancelled';
     case Completed = 'completed';
+    case Interested = 'interested';
+    case ModerationApproved = 'moderation_approved';
+    case ModerationRejected = 'moderation_rejected';
 }
