@@ -1,0 +1,240 @@
+<main class="w-full pt-16 bg-surface min-h-screen public-page">
+<div class="flex flex-col w-full">
+
+<section class="relative overflow-hidden bg-surface pb-12 pt-10 md:pt-16 md:pb-16">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl"></div>
+    <div class="absolute top-20 right-0 w-80 h-80 rounded-full bg-tertiary/8 blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 flex flex-col home-hero-copy">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 text-primary mb-5">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+          <span class="font-label-sm uppercase tracking-wider">Formules artisans</span>
+        </div>
+        <h1 class="font-display text-[34px] leading-[42px] sm:text-display text-on-surface mb-5 tracking-tight">
+          Des tarifs clairs, <span class="text-primary">sans commission</span>.
+        </h1>
+        <p class="font-body-lg text-on-surface-variant max-w-2xl mb-8 leading-relaxed">
+          Choisissez la formule qui correspond à votre activité. ProcheArtisan ne prélève aucun pourcentage sur vos devis : vous encaissez 100&nbsp;% de vos chantiers.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="inline-flex items-center gap-2 bg-primary hover:bg-primary-container text-on-primary font-label-md px-6 py-3 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98]" href="#formules">
+            <span>Voir les formules</span>
+            <span class="material-symbols-outlined text-[18px]">south</span>
+          </a>
+          <a class="inline-flex items-center gap-1.5 text-on-surface hover:text-primary font-label-md px-5 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors" href="/devenir-artisan">
+            Devenir artisan
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="home-float bg-surface-container-lowest rounded-2xl p-6 shadow-md border border-outline-variant/25 relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+          <div class="relative">
+            <div class="flex items-center justify-between pb-4">
+              <span class="font-caption uppercase text-secondary tracking-wider">Modèle équitable</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm font-bold">0&nbsp;% commission</span>
+            </div>
+            <p class="font-title text-on-surface font-bold mb-2">Vous travaillez, vous encaissez.</p>
+            <p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Un abonnement fixe, pas de frais cachés, pas d’intermédiaire financier entre vous et le client.
+            </p>
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-surface-container-low p-3">
+                <p class="font-headline-sm text-primary font-bold">100%</p>
+                <p class="font-caption text-secondary">du devis pour vous</p>
+              </div>
+              <div class="rounded-xl bg-surface-container-low p-3">
+                <p class="font-headline-sm text-primary font-bold">24h</p>
+                <p class="font-caption text-secondary">validation de profil</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-20 bg-surface-container-lowest" id="formules" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="max-w-2xl mb-10">
+      <p class="font-label-sm text-primary uppercase font-semibold tracking-wider mb-2">Abonnements</p>
+      <h2 class="font-headline-lg text-on-surface font-bold">Choisissez votre formule</h2>
+      <p class="font-body-md text-on-surface-variant mt-3">Les prix et avantages affichés viennent directement du catalogue ProcheArtisan.</p>
+    </div>
+
+    
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto" data-if="loading">
+        <div class="h-96 rounded-2xl bg-surface-container animate-pulse"></div>
+        <div class="h-96 rounded-2xl bg-surface-container animate-pulse"></div>
+      </div>
+    
+
+    
+      <p class="font-body-md text-error" data-if="error"><span data-text="error"></span></p>
+    
+
+    
+      <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-8 text-center" data-if="not-loading-and-not-error-and-plans.length-is-0">
+        <p class="font-title text-on-surface">Aucune formule n’est disponible pour le moment.</p>
+      </div>
+    
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto items-stretch">
+      <template data-list="plans" data-item="plan">
+        <article
+          class="home-card price-card pub-lift relative flex flex-col justify-between gap-6 rounded-2xl p-7 md:p-8 transition-all"
+         
+         
+         data-bind="class.is-featured:isFeatured-plan style.--d:i-times-80-plus-ms">
+          
+            <div class="absolute -top-3 right-6 inline-flex items-center gap-1 bg-primary text-on-primary font-label-sm uppercase font-bold tracking-wider px-3 py-1 rounded-full shadow-sm" data-if="isFeatured-plan">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+              Recommandé
+            </div>
+          
+          <div>
+            <p class="font-label-sm uppercase font-bold tracking-wider" data-bind="class.text-primary:isFeatured-plan class.text-secondary:not-isFeatured-plan">
+              <span data-text="isFeatured-plan-Visibilité-prioritaire-Pour-démarrer"></span>
+            </p>
+            <div class="flex items-center gap-2 mt-1">
+              <h3 class="font-headline-sm font-bold"><span data-text="plan.name"></span></h3>
+              
+                <span class="price-badge px-2 py-0.5 rounded-full font-caption font-semibold bg-primary/10 text-primary" data-if="plan.is_active">Actif</span>
+              
+            </div>
+            
+              <p class="font-body-sm mt-2 leading-relaxed opacity-80" data-if="plan.description"><span data-text="plan.description"></span></p>
+            
+            <div class="flex items-baseline gap-1.5 pt-5 flex-wrap">
+              
+                <span class="font-title line-through opacity-50" data-if="compareLabel-plan"><span data-text="compare"></span></span>
+              
+              <span class="font-display text-display font-bold"><span data-text="priceLabel-plan"></span></span>
+              <span class="font-title font-semibold"><span data-text="currency-plan"></span></span>
+              <span class="font-body-sm opacity-70"><span data-text="durationLabel-plan"></span></span>
+            </div>
+            <div class="flex flex-col gap-2.5 pt-5">
+              <template data-list="features-plan" data-item="feature">
+                <div class="flex items-start gap-2 font-body-sm">
+                  <span class="material-symbols-outlined text-[18px] mt-0.5 text-primary price-check">check</span>
+                  <span><span data-text="feature"></span></span>
+                </div>
+              </template>
+            </div>
+          </div>
+          <div>
+            <a
+              class="w-full h-11 rounded-xl font-label-md font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+             
+             
+             
+             data-bind="class.bg-primary:isFeatured-plan class.hover:bg-primary-container:isFeatured-plan class.text-on-primary:isFeatured-plan class.bg-surface-container:not-isFeatured-plan class.text-on-surface:not-isFeatured-plan href:choosePlanLink-plan">
+              <span data-text="choosePlanLabel-plan"></span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <p class="text-center font-caption mt-2 opacity-70">
+              <span data-text="isFeatured-plan-Sans-engagement-paiement-Mobile-Money-à-l-activation-Sans-carte-vous-pourrez-passer-en-Premium-plus-tard"></span>
+            </p>
+          </div>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-20 bg-surface" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="home-card group bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/25 hover:border-primary/25 hover:shadow-md pub-lift transition-all">
+        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 pub-icon-pop">
+          <span class="material-symbols-outlined text-[26px]">payments</span>
+        </div>
+        <h3 class="font-title text-on-surface font-bold mb-2">Zéro commission</h3>
+        <p class="font-body-sm text-on-surface-variant leading-relaxed">Le règlement se fait en direct entre vous et le client. ProcheArtisan n’encaisse jamais vos chantiers.</p>
+      </div>
+      <div class="home-card group bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/25 hover:border-primary/25 hover:shadow-md pub-lift transition-all" style="--d: 80ms">
+        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 pub-icon-pop">
+          <span class="material-symbols-outlined text-[26px]">verified_user</span>
+        </div>
+        <h3 class="font-title text-on-surface font-bold mb-2">Profil vérifié</h3>
+        <p class="font-body-sm text-on-surface-variant leading-relaxed">Identité et pièces contrôlées avant mise en ligne. Les clients voient un artisan de confiance, pas une annonce anonyme.</p>
+      </div>
+      <div class="home-card group bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/25 hover:border-primary/25 hover:shadow-md pub-lift transition-all" style="--d: 160ms">
+        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 pub-icon-pop">
+          <span class="material-symbols-outlined text-[26px]">smartphone</span>
+        </div>
+        <h3 class="font-title text-on-surface font-bold mb-2">Activation simple</h3>
+        <p class="font-body-sm text-on-surface-variant leading-relaxed">Commencez gratuitement, puis activez Premium depuis votre espace artisan, par Mobile Money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-20 bg-surface-container-lowest" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <p class="font-label-sm text-primary uppercase font-semibold tracking-wider mb-2">Questions fréquentes</p>
+        <h2 class="font-headline-lg text-on-surface font-bold">Tout ce qu’il faut savoir avant de s’abonner</h2>
+        <p class="font-body-md text-on-surface-variant mt-3 leading-relaxed">Une autre question ? L’équipe vous répond depuis la page Contact.</p>
+        <a class="inline-flex items-center gap-2 text-primary font-label-md hover:gap-3 transition-all mt-4" href="/contact">
+          Nous écrire
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+      <div class="lg:col-span-8 flex flex-col gap-3">
+        <div class="faq-item rounded-2xl bg-surface border border-outline-variant/25 p-5 md:p-6" data-bind="class.is-open:openFaq-is-1">
+          <button type="button" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none" data-on-click="toggleFaq-1" data-bind="aria-expanded:openFaq-is-1">
+            <span class="font-title text-on-surface font-semibold">Est-ce que ProcheArtisan prend une commission ?</span>
+            <span class="material-symbols-outlined text-primary text-[24px] shrink-0 transition-transform duration-200" data-bind="class.rotate-180:openFaq-is-1">expand_more</span>
+          </button>
+          
+            <p class="mt-3 text-on-surface-variant font-body-md leading-relaxed" data-if="openFaq-is-1">Non. L’abonnement donne accès à la visibilité. Le devis et le règlement se font ensuite en direct avec le client.</p>
+          
+        </div>
+        <div class="faq-item rounded-2xl bg-surface border border-outline-variant/25 p-5 md:p-6" data-bind="class.is-open:openFaq-is-2">
+          <button type="button" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none" data-on-click="toggleFaq-2" data-bind="aria-expanded:openFaq-is-2">
+            <span class="font-title text-on-surface font-semibold">Puis-je commencer gratuitement ?</span>
+            <span class="material-symbols-outlined text-primary text-[24px] shrink-0 transition-transform duration-200" data-bind="class.rotate-180:openFaq-is-2">expand_more</span>
+          </button>
+          
+            <p class="mt-3 text-on-surface-variant font-body-md leading-relaxed" data-if="openFaq-is-2">Oui. La formule Gratuit permet d’apparaître dans l’annuaire après vérification, avec des quotas adaptés pour démarrer.</p>
+          
+        </div>
+        <div class="faq-item rounded-2xl bg-surface border border-outline-variant/25 p-5 md:p-6" data-bind="class.is-open:openFaq-is-3">
+          <button type="button" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none" data-on-click="toggleFaq-3" data-bind="aria-expanded:openFaq-is-3">
+            <span class="font-title text-on-surface font-semibold">Comment passer en Premium ?</span>
+            <span class="material-symbols-outlined text-primary text-[24px] shrink-0 transition-transform duration-200" data-bind="class.rotate-180:openFaq-is-3">expand_more</span>
+          </button>
+          
+            <p class="mt-3 text-on-surface-variant font-body-md leading-relaxed" data-if="openFaq-is-3">Depuis votre espace artisan, rubrique Abonnement. L’activation se fait par Mobile Money, sans engagement de durée forcée.</p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-16 bg-surface" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="relative overflow-hidden rounded-3xl bg-[#213145] text-white px-6 py-10 md:px-12 md:py-14 text-center">
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col items-center">
+        <h2 class="font-display text-[32px] leading-tight md:text-display font-bold max-w-3xl">Prêt à recevoir plus de demandes ?</h2>
+        <p class="font-body-lg text-white/80 max-w-xl mt-3 mb-8">Créez votre profil, faites-le vérifier, puis choisissez Gratuit ou Premium selon votre rythme.</p>
+        <a class="inline-flex items-center justify-center gap-2 font-label-md bg-primary hover:bg-primary-container text-on-primary px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all" href="/register/artisan">
+          Créer mon profil artisan
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>

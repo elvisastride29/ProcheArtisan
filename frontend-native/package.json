@@ -1,0 +1,21 @@
+{
+  "name": "procheartisan-frontend-native",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css": "node scripts/css.mjs",
+    "css:watch": "node scripts/css.mjs --watch",
+    "start": "node scripts/css.mjs && node server.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node server.mjs --dist",
+    "test": "node --test test/unit/*.test.mjs",
+    "test:e2e": "node test/e2e/foundations.mjs",
+    "test:e2e:public": "node test/e2e/public.mjs",
+    "test:e2e:client": "node test/e2e/client.mjs",
+    "test:e2e:artisan": "node test/e2e/artisan.mjs",
+    "test:e2e:admin": "node test/e2e/admin.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

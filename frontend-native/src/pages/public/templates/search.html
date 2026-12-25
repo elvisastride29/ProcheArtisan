@@ -1,0 +1,287 @@
+<main class="w-full pt-16 bg-surface min-h-screen public-page">
+<div class="flex flex-col w-full">
+
+<section class="relative overflow-hidden bg-surface pb-10 pt-10 md:pt-14">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl"></div>
+    <div class="absolute top-16 right-0 w-80 h-80 rounded-full bg-tertiary/8 blur-3xl"></div>
+  </div>
+  <div class="relative max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="max-w-3xl home-hero-copy mb-8">
+      <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 text-primary mb-4">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+        <span class="font-label-sm uppercase tracking-wider">Annuaire d’artisans vérifiés</span>
+      </div>
+      <h1 class="font-display text-[34px] leading-[42px] sm:text-display text-on-surface tracking-tight mb-3">
+        Trouvez l’artisan dont vous avez <span class="text-primary">besoin</span>.
+      </h1>
+      <p class="font-body-lg text-on-surface-variant leading-relaxed">
+        Filtrez par métier, ville et disponibilité. Les profils Premium actifs apparaissent en priorité, avec leur vraie note et leur statut en ligne.
+      </p>
+    </div>
+
+    <form class="bg-surface-container-lowest rounded-2xl p-2.5 sm:p-3 shadow-md border border-outline-variant/25" data-on-submit="applySearch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
+        <label class="lg:col-span-5 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-low">
+          <span class="material-symbols-outlined text-primary">home_repair_service</span>
+          <span class="flex flex-col flex-1 min-w-0">
+            <span class="font-caption text-secondary uppercase tracking-wider">Métier ou artisan</span>
+            <input class="bg-transparent font-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="search-trade" name="q" placeholder="Plomberie, menuisier, climatisation…" type="text" name="q"/>
+          </span>
+        </label>
+        <label class="lg:col-span-4 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-low">
+          <span class="material-symbols-outlined text-secondary">location_on</span>
+          <span class="flex flex-col flex-1 min-w-0">
+            <span class="font-caption text-secondary uppercase tracking-wider">Localisation</span>
+            <input class="bg-transparent font-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="search-location" name="city" placeholder="Cotonou, Calavi, Porto-Novo…" type="text" name="city"/>
+          </span>
+        </label>
+        <div class="lg:col-span-3">
+          <button class="w-full h-full min-h-12 bg-primary hover:bg-primary-container text-on-primary font-label-md rounded-xl inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all active:scale-[0.98]" type="submit">
+            <span class="material-symbols-outlined text-xl">search</span>
+            <span>Rechercher</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    
+      <div class="flex flex-wrap items-center gap-2 mt-4" data-if="categories.length">
+        <span class="font-caption text-secondary">Métiers :</span>
+        <template data-list="featuredCategories" data-item="category">
+          <button type="button" class="search-chip font-label-sm" data-on-click="applyQuickCategory-category" data-bind="class.is-chip-active:categoryId-is-category.id"><span data-text="category.name"></span></button>
+        </template>
+      </div>
+    
+  </div>
+</section>
+
+<div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop pb-16 w-full">
+  <div class="flex items-center justify-between gap-3 mb-5 lg:hidden">
+    <button type="button" class="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 font-label-md text-on-surface" data-on-click="filtersOpen-true">
+      <span class="material-symbols-outlined text-primary">tune</span>
+      Filtres
+      
+        <span class="min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-caption font-bold inline-flex items-center justify-center" data-if="activeFilters-.length"><span data-text="activeFilters-.length"></span></span>
+      
+    </button>
+    <p class="font-label-sm text-secondary"><span data-text="total"></span> résultat<span data-text="total-gt-1-s"></span></p>
+  </div>
+
+  
+    <button type="button" class="search-filters-backdrop lg:hidden" data-on-click="filtersOpen-false" aria-label="Fermer les filtres" data-if="filtersOpen"></button>
+  
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <aside class="search-filters lg:col-span-4 xl:col-span-3 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 p-5 lg:sticky lg:top-24" data-bind="class.is-open:filtersOpen">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">tune</span>
+          <h2 class="font-title text-on-surface font-bold">Filtres</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="font-label-sm text-primary inline-flex items-center gap-1" type="button" data-on-click="reset">
+            <span class="material-symbols-outlined text-sm">refresh</span>
+            Réinitialiser
+          </button>
+          <button type="button" class="lg:hidden w-9 h-9 rounded-lg hover:bg-surface-container inline-flex items-center justify-center" data-on-click="filtersOpen-false" aria-label="Fermer">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Métier</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="category" type="radio" data-on-change="applyCategory-0" data-bind="checked:categoryId-is-0"/>
+          <span>Tous les métiers</span>
+        </label>
+        <div class="flex flex-col gap-1 max-h-56 overflow-y-auto pr-1">
+          <template data-list="filterCategories" data-item="category">
+            <label class="flex items-center gap-2 font-body-sm text-on-surface-variant hover:text-on-surface cursor-pointer py-1">
+              <input class="accent-primary" name="category" type="radio" data-on-change="applyCategory-category.id" data-bind="checked:categoryId-is-category.id"/>
+              <span><span data-text="category.name"></span></span>
+            </label>
+          </template>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Localisation</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="loc" type="radio" data-on-change="applyCity" data-bind="checked:not-city"/>
+          <span>Tout le Bénin</span>
+        </label>
+        <template data-list="cities" data-item="place">
+          <label class="flex items-center gap-2 font-body-sm text-on-surface-variant hover:text-on-surface cursor-pointer py-1">
+            <input class="accent-primary" name="loc" type="radio" data-on-change="applyCity-place" data-bind="checked:city-is-place"/>
+            <span><span data-text="place"></span></span>
+          </label>
+        </template>
+        
+          <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1" data-if="city-and-not-cities.includes-city">
+            <input class="accent-primary" name="loc" type="radio" data-bind="checked:custom-city"/>
+            <span><span data-text="city"></span></span>
+          </label>
+        
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Disponibilité</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="avail" type="radio" data-on-change="applyOnline-false" data-bind="checked:not-onlineOnly"/>
+          <span>Tous les profils</span>
+        </label>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="avail" type="radio" data-on-change="applyOnline-true" data-bind="checked:onlineOnly"/>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            En ligne maintenant
+          </span>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-2 mb-6">
+        <h3 class="font-label-sm text-on-surface uppercase tracking-wider font-bold">Note minimale</h3>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="rating" type="radio" data-on-change="applyMinRating-0" data-bind="checked:minRating-is-0"/>
+          <span>Toutes les notes</span>
+        </label>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="rating" type="radio" data-on-change="applyMinRating-4" data-bind="checked:minRating-is-4"/>
+          <span>4.0★ et plus</span>
+        </label>
+        <label class="flex items-center gap-2 font-body-sm text-on-surface cursor-pointer py-1">
+          <input class="accent-primary" name="rating" type="radio" data-on-change="applyMinRating-4.5" data-bind="checked:minRating-is-4.5"/>
+          <span>4.5★ et plus</span>
+        </label>
+      </div>
+
+      <div class="p-4 rounded-xl bg-primary/5">
+        <p class="font-label-sm text-primary font-bold mb-1">Mise en relation directe</p>
+        <p class="font-caption text-on-surface-variant leading-relaxed">Aucun paiement d’artisan en ligne. Vous convenez du devis et du règlement avec le professionnel.</p>
+      </div>
+    </aside>
+
+    <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-5">
+      <div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/25 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline-sm text-on-surface font-bold">
+              <span class="text-primary"><span data-text="total"></span></span> artisan<span data-text="total-gt-1-s"></span> trouvé<span data-text="total-gt-1-s"></span>
+            </h2>
+            <p class="font-body-sm text-secondary"><span data-text="resultsLabel"></span></p>
+          </div>
+          <label class="flex items-center gap-2 font-label-sm text-secondary">
+            <span>Trier</span>
+            <select class="bg-surface-container-low font-label-sm text-on-surface py-2 px-3 rounded-xl focus:outline-none" name="sort" name="sort" data-on-change="applySort">
+              <option value="featured">Premium &amp; en ligne</option>
+              <option value="rating">Mieux notés</option>
+              <option value="reviews">Plus d’avis</option>
+            </select>
+          </label>
+        </div>
+        
+          <div class="flex flex-wrap items-center gap-2" data-if="activeFilters-.length">
+            <template data-list="activeFilters" data-item="chip">
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-caption font-semibold" data-on-click="clearChip-chip.key">
+                <span data-text="chip.label"></span>
+                <span class="material-symbols-outlined text-sm">close</span>
+              </button>
+            </template>
+          </div>
+        
+      </div>
+
+      
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-if="loading-and-not-artisans.length">
+          <template data-list="1-2-3-4" data-item="n">
+            <div class="h-64 rounded-2xl bg-surface-container-low animate-pulse"></div>
+          </template>
+        </div>
+      
+
+      
+        <p class="font-body-md text-error" data-if="error"><span data-text="error"></span></p>
+      
+
+      
+        <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-8 text-center" data-if="loaded-and-not-loading-and-not-error-and-artisans.length-is-0">
+          <span class="material-symbols-outlined text-4xl text-primary mb-3">person_search</span>
+          <p class="font-title text-on-surface mb-2">Aucun artisan ne correspond à ces critères.</p>
+          <p class="font-body-md text-secondary mb-5">Élargissez la ville, retirez un filtre ou parcourez tout l’annuaire.</p>
+          <button type="button" class="inline-flex h-11 px-5 items-center rounded-xl bg-primary text-on-primary font-label-md" data-on-click="reset">Réinitialiser les filtres</button>
+        </div>
+      
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal data-bind="class.opacity-60:loading-and-artisans.length">
+        <template data-list="artisans" data-item="a">
+          <a class="home-card home-card-link group bg-surface-container-lowest rounded-2xl border border-outline-variant/25 hover:border-primary/25 hover:shadow-lg transition-all overflow-hidden flex flex-col" data-bind="style.--d:i-times-50-plus-ms href:artisans-a.id aria-label:Voir-le-profil-de-plus-a.display_name">
+            <div class="relative h-36 bg-surface-container">
+              <img class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-on-load="onPhotoLoad-event-a" data-on-error="onPhotoError-event-a" data-bind="src:photoSrc-a alt:a.display_name"/>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-caption font-semibold" data-if="a.is_premium">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    Premium
+                  </span>
+                
+                
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-caption font-semibold" data-if="a.is_online">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    En ligne
+                  </span>
+                
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h3 class="font-title text-on-surface font-bold truncate"><span data-text="a.display_name"></span></h3>
+                <div class="inline-flex items-center gap-0.5 shrink-0">
+                  <span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-label-sm font-bold"><span data-text="ratingLabel-a.rating_average"></span></span>
+                </div>
+              </div>
+              <p class="font-label-sm text-secondary truncate mb-2"><span data-text="a.category.name-or-Artisan"></span></p>
+              <p class="font-caption text-on-surface-variant inline-flex items-center gap-1 mb-3">
+                <span class="material-symbols-outlined text-sm">location_on</span>
+                <span class="truncate"><span data-text="locationLabel-a"></span></span>
+              </p>
+              
+                <div class="flex flex-wrap gap-1 mb-3" data-if="specialties-a-.length">
+                  <template data-list="specialties-a" data-item="tag">
+                    <span class="px-2 py-0.5 rounded-md bg-surface-container-low text-secondary font-caption"><span data-text="tag"></span></span>
+                  </template>
+                </div>
+              
+              <p class="font-caption text-secondary mb-4"><span data-text="a.reviews_count"></span> avis · <span data-text="a.presence_label-or-Hors-ligne"></span></p>
+              <span class="mt-auto w-full h-10 rounded-xl bg-surface-container-low group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-md inline-flex items-center justify-center gap-1 transition-colors">
+                Voir le profil
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+              </span>
+            </div>
+          </a>
+        </template>
+      </div>
+
+      
+        <div class="flex items-center justify-center gap-3 pt-2" data-if="lastPage-gt-1">
+          <button type="button" class="h-10 px-4 rounded-xl bg-surface-container-low font-label-sm disabled:opacity-40" data-on-click="goPage-page-minus-1" data-bind="disabled:page-lte-1">Précédent</button>
+          <span class="font-label-sm text-secondary">Page <span data-text="page"></span> / <span data-text="lastPage"></span></span>
+          <button type="button" class="h-10 px-4 rounded-xl bg-surface-container-low font-label-sm disabled:opacity-40" data-on-click="goPage-page-plus-1" data-bind="disabled:page-gte-lastPage">Suivant</button>
+        </div>
+      
+
+      <div class="rounded-2xl bg-[#213145] text-white p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <p class="font-title font-bold">Vous ne trouvez pas le bon profil ?</p>
+          <p class="font-body-sm text-white/75 mt-1 max-w-xl">Créez un compte client et envoyez une demande à un artisan de votre quartier. Le règlement se fait ensuite en direct.</p>
+        </div>
+        <a class="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-primary text-on-primary font-label-md font-semibold shrink-0" href="/register/client">Déposer une demande</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</main>

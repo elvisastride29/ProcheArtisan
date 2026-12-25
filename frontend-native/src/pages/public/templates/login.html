@@ -1,0 +1,147 @@
+<main class="w-full min-h-screen bg-surface">
+<div class="min-h-screen grid lg:grid-cols-2">
+<section class="relative hidden lg:block sticky top-0 h-screen overflow-hidden">
+<img alt="Motifs d’outils et métiers ProcheArtisan" class="auth-photo-login-pattern absolute inset-0 w-full h-full" src="/assets/login-pattern.jpg"/>
+<div class="auth-hero-overlay-pattern absolute inset-0"></div>
+<div class="relative z-10 h-screen flex flex-col justify-between p-8 xl:p-10 text-white">
+<a class="inline-flex items-center gap-3 shrink-0" href="/">
+<span class="inline-flex items-center max-w-full" data-logo data-compact data-class="h-12 w-12 rounded-xl block shadow-md"></span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm tracking-tight leading-tight">ProcheArtisan</span>
+<span class="font-caption text-caption uppercase tracking-widest text-white/80">Réseau d'excellence certifié</span>
+</div>
+</a>
+<div class="auth-hero-copy max-w-md space-y-3">
+<p class="font-label-sm uppercase tracking-wider text-white/85">Savoir-faire local</p>
+<p class="font-headline-md text-headline-md font-bold leading-tight">Trouvez l’artisan de confiance des professionnels</p>
+<p class="font-body-md text-body-md text-white/90">Des professionnels vérifiés au Bénin, avec photo complète et carte CIP contrôlées par l’équipe ProcheArtisan.</p>
+</div>
+</div>
+</section>
+<section class="flex flex-col min-h-screen bg-surface">
+<div class="lg:hidden relative overflow-hidden">
+<img alt="Motifs d’outils et métiers ProcheArtisan" class="auth-photo-login-pattern-mobile absolute inset-0 w-full h-full" src="/assets/login-pattern.jpg"/>
+<div class="auth-hero-overlay-pattern absolute inset-0"></div>
+<div class="relative z-10 flex flex-col justify-between gap-6 p-5 text-white min-h-[280px] sm:min-h-[300px]">
+<a class="inline-flex items-center gap-3 shrink-0" href="/">
+<span class="inline-flex items-center max-w-full" data-logo data-compact data-class="h-10 w-10 rounded-xl block shadow-md"></span>
+<span class="font-title text-title font-bold tracking-tight">ProcheArtisan</span>
+</a>
+<div class="auth-hero-copy max-w-md space-y-2">
+<p class="font-label-sm uppercase tracking-wider text-white/85">Savoir-faire local</p>
+<p class="font-headline-sm font-bold leading-tight">Trouvez l’artisan de confiance des professionnels</p>
+<p class="font-body-sm text-white/90">Des professionnels vérifiés au Bénin, avec photo complète et carte CIP contrôlées par l’équipe ProcheArtisan.</p>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center p-md sm:p-lg">
+<div class="w-full max-w-[460px] flex flex-col">
+<div class="lg:hidden flex flex-col items-center text-center mb-6">
+<p class="font-body-sm text-secondary">Réseau d'excellence certifié</p>
+</div>
+<div class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-2">Bon retour sur ProcheArtisan</h1>
+<p class="font-body-md text-body-md text-secondary">
+        Accédez à votre espace sécurisé pour gérer vos demandes ou votre vitrine professionnelle.
+      </p>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl shadow-slate-900/5 p-6 sm:p-8">
+<div class="grid grid-cols-2 p-1 bg-surface-container-low rounded-lg mb-7" role="tablist">
+<button data-on-click="tab-client" id="tab-client" role="tab" type="button" data-bind="aria-selected:tab-is-client class:tabClass-client">
+<span class="material-symbols-outlined text-lg">person</span>
+<span>Espace Client</span>
+</button>
+<button data-on-click="tab-artisan" id="tab-artisan" role="tab" type="button" data-bind="aria-selected:tab-is-artisan class:tabClass-artisan">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span>Espace Artisan</span>
+</button>
+</div>
+<form class="space-y-5" id="auth-form" data-on-submit="submit">
+<div class="space-y-1.5">
+<label class="block font-label-sm text-label-sm text-on-surface font-semibold" for="identifier">
+            Identifiant
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-secondary pointer-events-none text-xl">
+              badge
+            </span>
+<input class="w-full h-11 pl-11 pr-4 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface placeholder:text-secondary/60 focus:bg-surface-container-low/40 focus:outline-none focus:shadow-[0_0_0_2px_#006a42] transition-all" id="identifier" required type="email" name="email" data-bind="placeholder:tab-is-client-Adresse-e-mail-ou-numéro-de-téléphone-E-mail-professionnel"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="block font-label-sm text-label-sm text-on-surface font-semibold" for="password">
+              Mot de passe
+            </label>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-secondary pointer-events-none text-xl">
+              lock
+            </span>
+<input class="w-full h-11 pl-11 pr-11 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface placeholder:text-secondary/60 focus:bg-surface-container-low/40 focus:outline-none focus:shadow-[0_0_0_2px_#006a42] transition-all" id="password" placeholder="••••••••••••" required name="password" data-bind="type:showPassword-text-password"/>
+<button aria-label="Afficher ou masquer le mot de passe" class="absolute right-3 p-1 rounded-md text-secondary hover:text-on-surface focus:outline-none" id="toggle-pwd-btn" type="button" data-on-click="showPassword-not-showPassword">
+<span class="material-symbols-outlined text-xl" id="toggle-pwd-icon"><span data-text="showPassword-visibility_off-visibility"></span></span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 text-sm">
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-primary bg-surface-container-low focus:ring-primary focus:ring-offset-0 transition cursor-pointer" id="remember-me" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-secondary hover:text-on-surface">Se souvenir pendant 30 jours</span>
+</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-container font-semibold transition-colors" href="/mot-de-passe-oublie">
+            Mot de passe oublié ?
+          </a>
+</div>
+<button class="w-full h-12 bg-primary hover:bg-primary-container active:scale-[0.99] text-on-primary rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md shadow-primary/25 transition-all mt-6" id="submit-btn" type="submit" data-bind="disabled:form.invalid-or-loading">
+<span>Se connecter</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+ <p class="font-body-sm text-error" data-if="error"><span data-text="error"></span></p> 
+</form>
+<div class="relative my-6">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full bg-surface-variant/60 h-[1px]"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="bg-surface-container-lowest px-3 font-caption text-caption uppercase text-secondary tracking-widest">ou</span>
+</div>
+</div>
+<div data-google></div>
+<div class="relative my-7">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full bg-surface-variant/60 h-[1px]"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="bg-surface-container-lowest px-3 font-caption text-caption uppercase text-secondary tracking-widest">
+            ou
+          </span>
+</div>
+</div>
+<div class="text-center space-y-3">
+<p class="font-body-sm text-body-sm text-secondary">
+          Vous n'avez pas encore de compte ?
+        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<a class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container font-label-sm text-label-sm text-on-surface transition-colors" href="/register/client">
+<span class="material-symbols-outlined text-base text-primary">person_add</span>
+<span>Créer un compte Client</span>
+</a>
+<a class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container font-label-sm text-label-sm text-on-surface transition-colors" href="/register/artisan">
+<span class="material-symbols-outlined text-base text-tertiary">construction</span>
+<span>Rejoindre en Artisan</span>
+</a>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-6 text-secondary/80">
+<span class="material-symbols-outlined text-base text-primary">lock</span>
+<span class="font-caption text-caption font-medium tracking-wide">
+        Connexion sécurisée par chiffrement SSL 256-bit
+      </span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>

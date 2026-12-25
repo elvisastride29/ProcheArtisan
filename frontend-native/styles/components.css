@@ -1,0 +1,42 @@
+.pa-container { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1rem; min-height: 60vh; }
+.pa-below-header { padding-top: 5.5rem; }
+.pa-narrow { max-width: 28rem; padding-top: 4rem; }
+.pa-card { background: var(--pa-surface-container-lowest); border-radius: 0.75rem; box-shadow: var(--pa-shadow); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.pa-title { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; color: var(--pa-on-surface); }
+.pa-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.pa-form { display: flex; flex-direction: column; gap: 1rem; }
+.pa-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 12px; font-weight: 600; }
+.pa-input { height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--pa-outline-variant); border-radius: var(--pa-radius); background: var(--pa-surface-container-lowest); font: 400 14px var(--pa-font); color: var(--pa-on-surface); }
+.pa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: var(--pa-radius); font: 600 14px var(--pa-font); cursor: pointer; transition: background-color .2s, transform .1s; }
+.pa-btn:active { transform: scale(0.98); }
+.pa-btn:disabled { opacity: .6; cursor: not-allowed; }
+.pa-btn-primary { background: var(--pa-primary); color: var(--pa-on-primary); }
+.pa-btn-primary:hover { background: var(--pa-primary-container); }
+.pa-btn-secondary { background: var(--pa-surface-container); color: var(--pa-on-surface); }
+.pa-btn-secondary:hover { background: var(--pa-surface-container-highest); }
+.pa-btn-danger { background: var(--pa-error); color: var(--pa-on-error); }
+.pa-alert { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.75rem 1rem; border-radius: var(--pa-radius); font-size: 13px; }
+.pa-alert-error { background: var(--pa-error-container); color: var(--pa-on-error-container); }
+.pa-alert-success { background: var(--pa-primary-light); color: var(--pa-primary); }
+.pa-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.pa-chip { padding: 0.25rem 0.75rem; border-radius: 9999px; background: var(--pa-surface-container); font-size: 13px; }
+.pa-state { display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.5rem; color: var(--pa-secondary); }
+.pa-spinner { width: 1.25rem; height: 1.25rem; border: 2px solid var(--pa-outline-variant); border-top-color: var(--pa-primary); border-radius: 50%; animation: pa-spin .8s linear infinite; }
+.pa-modal { width: min(28rem, calc(100vw - 2rem)); border: 0; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.2); animation: pa-in .2s ease; }
+.pa-modal::backdrop { background: rgb(11 28 48 / 0.4); }
+.pa-modal form { display: flex; flex-direction: column; gap: 1rem; }
+.pa-toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 100; display: flex; flex-direction: column; gap: 0.5rem; }
+.pa-toast { padding: 0.75rem 1rem; border-radius: var(--pa-radius); background: var(--pa-inverse-surface); color: var(--pa-inverse-on-surface); font-size: 13px; box-shadow: var(--pa-shadow); animation: pa-in .2s ease; }
+.pa-toast-success { background: var(--pa-primary); color: var(--pa-on-primary); }
+.pa-toast-error { background: var(--pa-error); color: var(--pa-on-error); }
+body.pa-navigating::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 200; background: var(--pa-primary); animation: pa-bar 1s ease-in-out infinite; }
+
+/* Entrée active des menus latéraux (styles des layouts Angular) */
+a.admin-nav-active, a.admin-nav-active > div span, a.admin-nav-active .material-symbols-outlined { color: #fff !important; }
+a.admin-nav-active { background-color: #006a42 !important; }
+a.admin-nav-active .admin-nav-badge { background: #fff !important; color: #006a42 !important; }
+
+@keyframes pa-spin { to { transform: rotate(360deg); } }
+@keyframes pa-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pa-bar { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+@media (prefers-reduced-motion: reduce) { .pa-modal, .pa-toast, body.pa-navigating::before { animation: none; } }
