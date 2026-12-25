@@ -8,6 +8,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // En production, jamais de comptes ni de données de démonstration.
+        if (app()->isProduction()) {
+            $this->call(ProductionSeeder::class);
+
+            return;
+        }
+
         $this->call([
             SettingsSeeder::class,
             AdminUserSeeder::class,

@@ -7,9 +7,10 @@ use Illuminate\Database\Seeder;
 
 class SettingsSeeder extends Seeder
 {
-    public function run(): void
+    /** @return list<array<string, string>> */
+    public static function settings(): array
     {
-        $settings = [
+        return [
             [
                 'key' => 'platform.maintenance_mode',
                 'value' => 'false',
@@ -53,8 +54,11 @@ class SettingsSeeder extends Seeder
                 'description' => 'Durée d’exclusivité (heures) accordée aux artisans Premium après validation d’une demande ouverte.',
             ],
         ];
+    }
 
-        foreach ($settings as $setting) {
+    public function run(): void
+    {
+        foreach (self::settings() as $setting) {
             Setting::query()->updateOrCreate(
                 ['key' => $setting['key']],
                 $setting

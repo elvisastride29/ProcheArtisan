@@ -20,7 +20,7 @@ php artisan storage:link --force
 i=1
 while [ "$i" -le 30 ]; do
   if php artisan migrate --force; then
-    php artisan db:seed --force
+    php artisan db:seed --class=ProductionSeeder --force
     break
   fi
   echo "MySQL pas encore prêt, nouvel essai ($i/30)…"

@@ -1,6 +1,12 @@
 <?php
 
 return [
+    /* Premier compte administrateur, créé en production par ProductionSeeder. */
+    'admin' => [
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
     'requests' => [
         /*
          * Heures d’exclusivité accordées aux artisans Premium après validation

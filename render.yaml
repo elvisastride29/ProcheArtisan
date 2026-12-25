@@ -1,7 +1,7 @@
 # Blueprint Render — ProcheArtisan
 # Dashboard : New + Blueprint → ce dépôt.
 #
-# Coût : le site Angular est gratuit. L’API peut rester sur le plan free
+# Coût : le site statique est gratuit. L’API peut rester sur le plan free
 # (elle s’endort après inactivité). MySQL Render exige un disque (payant).
 # Sans MySQL persistant, l’application ne peut pas tourner.
 
@@ -86,13 +86,18 @@ services:
         value: local
       - key: MAIL_MAILER
         value: log
+      # Premier administrateur : valeurs saisies dans le tableau de bord, jamais dans le dépôt.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
 
   - type: web
     name: procheartisan-web
     runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build:render
-    staticPublishPath: dist/frontend/browser
+    rootDir: frontend-native
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
     routes:
       - type: rewrite
         source: /*
