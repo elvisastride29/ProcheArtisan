@@ -7,8 +7,8 @@ import { AppNotification, ClientReview, ClientServiceRequest, Paginated } from '
 export class ClientApiService {
   constructor(private readonly http: HttpClient) {}
 
-  requests(status?: string) {
-    let params = new HttpParams().set('per_page', '50');
+  requests(status?: string, page = 1) {
+    let params = new HttpParams().set('per_page', '50').set('page', String(page));
     if (status) {
       params = params.set('status', status);
     }
@@ -22,11 +22,15 @@ export class ClientApiService {
     return this.http.get<{ request: ClientServiceRequest }>(`${environment.apiUrl}/client/requests/${id}`);
   }
 
-  createRequest(data: Record<string, string | number | File[]>) {
+  createRequest(data: Record<string, string | number | File | File[] | null | undefined>) {
     const body = new FormData();
     Object.entries(data).forEach(([key, value]) => {
       if (key === 'photos' && Array.isArray(value)) {
         value.forEach((file) => body.append('photos[]', file));
+        return;
+      }
+      if (value instanceof File) {
+        body.append(key, value);
         return;
       }
       if (value !== undefined && value !== null && value !== '') {
@@ -43,9 +47,11 @@ export class ClientApiService {
     );
   }
 
-  reviews() {
+  reviews(page = 1) {
+    const params = new HttpParams().set('per_page', '50').set('page', String(page));
     return this.http.get<{ reviews: ClientReview[]; meta: Paginated<unknown>['meta'] }>(
       `${environment.apiUrl}/client/reviews`,
+      { params },
     );
   }
 
@@ -56,12 +62,13 @@ export class ClientApiService {
     );
   }
 
-  notifications() {
+  notifications(page = 1) {
+    const params = new HttpParams().set('per_page', '40').set('page', String(page));
     return this.http.get<{
       notifications: AppNotification[];
       unread_count: number;
       meta: Paginated<unknown>['meta'];
-    }>(`${environment.apiUrl}/notifications`);
+    }>(`${environment.apiUrl}/notifications`, { params });
   }
 
   unreadCount() {

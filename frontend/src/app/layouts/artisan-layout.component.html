@@ -1,129 +1,144 @@
-<div class="h-screen font-sans text-slate-800 antialiased bg-slate-50 flex overflow-hidden">
+<div class="min-h-screen bg-surface font-body-md text-on-surface antialiased">
   @if (menuOpen) {
-    <button type="button" class="fixed inset-0 bg-slate-900/40 z-20 lg:hidden" (click)="menuOpen = false" aria-label="Fermer le menu"></button>
+    <button type="button" class="fixed inset-0 bg-on-surface/40 z-40 lg:hidden" (click)="menuOpen = false" aria-label="Fermer le menu"></button>
   }
   <aside [class]="asideClass()">
-    <div class="flex flex-col flex-1 overflow-y-auto">
-      <div class="p-6 pb-4 border-b border-slate-100 flex items-center justify-between">
-        <a class="flex items-center gap-3" routerLink="/artisan/dashboard" (click)="menuOpen = false">
-          <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white shadow-sm shadow-brand-500/20">
-            <span class="material-symbols-outlined text-[22px]">handyman</span>
-          </div>
-          <div>
-            <span class="text-lg font-bold tracking-tight text-slate-900 block leading-tight">ProcheArtisan</span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-brand-600 border border-emerald-200">Espace artisan</span>
-          </div>
+    <div class="p-md">
+      <div class="flex items-center gap-xs mb-lg">
+        <a class="flex items-center gap-xs" routerLink="/artisan/dashboard" (click)="menuOpen = false">
+          <app-brand-logo />
         </a>
       </div>
-      <nav class="p-4 space-y-6 text-sm">
-        <div>
-          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Activité</div>
-          <div class="space-y-1">
-            <a routerLink="/artisan/dashboard" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">grid_view</span>
-              <span>Tableau de bord</span>
-            </a>
-            <a routerLink="/artisan/profile" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">person</span>
-              <span>Mon profil professionnel</span>
-            </a>
-            <a routerLink="/artisan/services" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">home_repair_service</span>
-              <span>Mes services</span>
-            </a>
-            <a routerLink="/artisan/achievements" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">photo_library</span>
-              <span>Mes réalisations</span>
-            </a>
-            <a routerLink="/artisan/requests" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">assignment</span>Mes demandes</span>
-              @if (pendingRequests > 0) {
-                <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-brand-700">{{ pendingRequests }}</span>
-              }
-            </a>
-            <a routerLink="/artisan/reviews" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">star</span>
-              <span>Mes avis</span>
-            </a>
+      <nav class="flex flex-col gap-xs">
+        <div class="mt-xs mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Vue d'ensemble</div>
+        <a routerLink="/artisan/dashboard" routerLinkActive="admin-nav-active font-bold" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">dashboard</span>
+            <span class="font-label-md text-label-md">Tableau de bord</span>
           </div>
-        </div>
-        <div>
-          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Mon activité</div>
-          <div class="space-y-1">
-            <a routerLink="/artisan/locations" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">location_on</span>
-              <span>Zones d'intervention</span>
-            </a>
-            <a routerLink="/artisan/notifications" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">notifications</span>Notifications</span>
-              @if (unread > 0) {
-                <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800">{{ unread }}</span>
-              }
-            </a>
+        </a>
+        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Mon activité</div>
+        <a routerLink="/artisan/profile" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">person</span>
+            <span class="font-label-md text-label-md">Mon profil</span>
           </div>
-        </div>
-        <div>
-          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Abonnement</div>
-          <a routerLink="/artisan/subscription" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">credit_card</span>Mon abonnement</span>
-            @if (subActive) {
-              <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-emerald-50 text-brand-600 border border-emerald-200">Actif</span>
-            }
-          </a>
-        </div>
-        <div>
-          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Compte</div>
-          <div class="space-y-1">
-            <a routerLink="/artisan/account" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">account_circle</span>
-              <span>Mon compte</span>
-            </a>
-            <a routerLink="/artisan/security" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">shield</span>
-              <span>Sécurité</span>
-            </a>
-            <a routerLink="/artisan/settings" routerLinkActive="bg-emerald-50 text-brand-700 font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900" (click)="menuOpen = false">
-              <span class="material-symbols-outlined text-[20px]">settings</span>
-              <span>Paramètres</span>
-            </a>
+        </a>
+        <a routerLink="/artisan/services" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">handyman</span>
+            <span class="font-label-md text-label-md">Mes services</span>
           </div>
-        </div>
+        </a>
+        <a routerLink="/artisan/achievements" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">photo_library</span>
+            <span class="font-label-md text-label-md">Réalisations</span>
+          </div>
+        </a>
+        <a routerLink="/artisan/requests/available" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">travel_explore</span>
+            <span class="font-label-md text-label-md">Demandes disponibles</span>
+          </div>
+          @if (availableRequests > 0) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption font-semibold">{{ availableRequests }}</span>
+          }
+        </a>
+        <a routerLink="/artisan/requests" routerLinkActive="admin-nav-active font-bold" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">assignment</span>
+            <span class="font-label-md text-label-md">Mes demandes</span>
+          </div>
+          @if (pendingRequests > 0) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption font-semibold">{{ pendingRequests }}</span>
+          }
+        </a>
+        <a routerLink="/artisan/reviews" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">star</span>
+            <span class="font-label-md text-label-md">Avis</span>
+          </div>
+        </a>
+        <a routerLink="/artisan/locations" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">location_on</span>
+            <span class="font-label-md text-label-md">Zones d'intervention</span>
+          </div>
+        </a>
+        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Abonnement</div>
+        <a routerLink="/artisan/subscription" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">card_membership</span>
+            <span class="font-label-md text-label-md">Mon abonnement</span>
+          </div>
+          @if (subActive) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-primary/15 text-primary font-caption text-caption font-semibold">Actif</span>
+          }
+        </a>
+        <div class="mt-sm mb-xxs px-xs font-caption text-caption text-secondary uppercase tracking-wider">Système</div>
+        <a routerLink="/artisan/notifications" routerLinkActive="admin-nav-active font-bold" class="flex items-center justify-between px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-lg">notifications</span>
+            <span class="font-label-md text-label-md">Notifications</span>
+          </div>
+          @if (unread > 0) {
+            <span class="admin-nav-badge px-xs py-xxs rounded-full bg-error-container text-on-error-container font-caption text-caption font-semibold">{{ unread }}</span>
+          }
+        </a>
       </nav>
     </div>
-    <div class="p-4 border-t border-slate-100 shrink-0 bg-white">
-      <button type="button" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-600 hover:bg-rose-50 font-medium text-sm w-full" (click)="auth.logout()">
-        <span class="material-symbols-outlined text-[20px]">logout</span>
-        <span>Déconnexion</span>
+    <div class="p-md border-t border-outline-variant/30 flex flex-col gap-xs">
+      <div class="px-xs font-caption text-caption text-secondary uppercase tracking-wider">Compte</div>
+      <a routerLink="/artisan/account" routerLinkActive="admin-nav-active font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+        <span class="material-symbols-outlined text-lg">account_circle</span>
+        <span class="font-label-md text-label-md">Mon compte</span>
+      </a>
+      <a routerLink="/artisan/security" routerLinkActive="admin-nav-active font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+        <span class="material-symbols-outlined text-lg">lock</span>
+        <span class="font-label-md text-label-md">Sécurité</span>
+      </a>
+      <a routerLink="/artisan/settings" routerLinkActive="admin-nav-active font-bold" class="flex items-center gap-xs px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" (click)="menuOpen = false">
+        <span class="material-symbols-outlined text-lg">settings</span>
+        <span class="font-label-md text-label-md">Paramètres</span>
+      </a>
+      <button type="button" class="flex items-center gap-xs px-sm py-xs rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors" (click)="auth.logout()">
+        <span class="material-symbols-outlined text-lg">logout</span>
+        <span class="font-label-md text-label-md">Déconnexion</span>
       </button>
     </div>
   </aside>
-  <div class="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
-    <header class="h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 z-20">
-      <div class="flex items-center gap-3">
-        <button type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" (click)="menuOpen = !menuOpen" aria-label="Menu principal">
+  <div class="lg:pl-72 min-h-screen">
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" class="lg:hidden p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high" (click)="menuOpen = !menuOpen" aria-label="Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <span class="text-sm font-semibold text-slate-500">Espace artisan</span>
+        <div class="hidden sm:flex items-center gap-xs px-xs py-xxs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span>Espace artisan (Cotonou / Bénin)</span>
+        </div>
       </div>
-      <div class="flex items-center gap-4">
-        <a class="relative p-2 rounded-full hover:bg-slate-100 text-slate-500" routerLink="/artisan/notifications">
-          <span class="material-symbols-outlined text-[22px]">notifications</span>
+      <div class="flex items-center gap-md">
+        <a class="relative p-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" routerLink="/artisan/notifications">
+          <span class="material-symbols-outlined">notifications</span>
           @if (unread > 0) {
-            <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-white"></span>
+            <span class="absolute top-xs right-xs w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span>
           }
         </a>
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm font-semibold">
-            {{ fullName().charAt(0) }}
+        <div class="flex items-center gap-sm pl-xs">
+          <div class="text-right hidden sm:block">
+            <div class="font-label-md text-label-md text-on-surface leading-tight">{{ fullName() }}</div>
+            <div class="font-caption text-caption text-secondary leading-tight">Artisan</div>
           </div>
-          <div class="hidden md:flex flex-col text-left">
-            <span class="text-sm font-semibold text-slate-900">{{ fullName() }}</span>
-            <span class="text-xs text-slate-400">Compte artisan</span>
+          <div class="relative w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm ring-1 ring-outline-variant">
+            {{ initial() }}
+            <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface" title="En ligne"></span>
           </div>
         </div>
       </div>
     </header>
-    <div class="flex-1 overflow-y-auto">
+    <div class="pt-16">
       <router-outlet />
     </div>
   </div>

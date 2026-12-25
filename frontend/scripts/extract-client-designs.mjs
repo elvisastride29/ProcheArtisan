@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const srcDir = path.resolve('Client');
+const srcDir = 'C:/Users/HP/Downloads/ProcheArtisan/Client';
+const fallbackDir = path.resolve('Client');
 const outDir = path.resolve('src/app/features/client/templates');
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -16,6 +17,10 @@ const pathMap = {
   securite: '/client/security',
   deconnexion: '/login',
 };
+
+function pretty(html) {
+  return html.replace(/></g, '>\n<');
+}
 
 function extractBetween(html, startTag, endTag) {
   const start = html.indexOf(startTag);
@@ -36,11 +41,18 @@ function angularize(html) {
       return `<a${a}${b} routerLink="${route}"${c}>`;
     },
   );
-  html = html.replace(/href="#\/client\/([^"]+)"/g, 'routerLink="/client/$1"');
-  html = html.replace(/href="\/client\/([^"]+)"/g, 'routerLink="/client/$1"');
+  html = html.replace(
+    /<a([^>]*?)href="[^"]*"([^>]*?)data-path="([^"]+)"([^>]*)>/gi,
+    (m, a, b, dp, c) => {
+      const route = pathMap[dp];
+      if (!route) return `<a${a}${b} href="#"${c}>`;
+      return `<a${a}${b} routerLink="${route}"${c}>`;
+    },
+  );
   html = html.replace(/patternunits=/gi, 'patternUnits=');
   html = html.replace(/preserveaspectratio=/gi, 'preserveAspectRatio=');
   html = html.replace(/viewbox=/gi, 'viewBox=');
+  html = html.replace(/clippath=/gi, 'clipPath=');
   html = html.replace(/([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '$1&#64;$2');
   return html.trim();
 }
@@ -58,13 +70,16 @@ const files = {
   settings: 'parametres_espace_client.html',
 };
 
+const dir = fs.existsSync(srcDir) ? srcDir : fallbackDir;
+
 for (const [key, file] of Object.entries(files)) {
-  const raw = fs.readFileSync(path.join(srcDir, file), 'utf8');
+  const full = path.join(dir, file);
+  const raw = fs.readFileSync(full, 'utf8');
   const main = extractBetween(raw, '<main', '</main>');
   if (!main) {
-    console.log('NO MAIN', key);
+    console.error('NO MAIN', file);
     continue;
   }
-  fs.writeFileSync(path.join(outDir, `${key}.html`), angularize(main));
-  console.log(key, angularize(main).length);
+  fs.writeFileSync(path.join(outDir, `${key}.html`), pretty(angularize(main)));
+  console.log(key, file, main.length);
 }

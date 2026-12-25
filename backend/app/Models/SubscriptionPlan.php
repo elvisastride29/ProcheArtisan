@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\PlanCatalog;
+use App\Support\PlanEntitlements;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -33,5 +35,15 @@ class SubscriptionPlan extends Model
     public function subscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class);
+    }
+
+    public function isFree(): bool
+    {
+        return $this->slug === PlanCatalog::FREE || (float) $this->price_amount <= 0;
+    }
+
+    public function entitlements(): PlanEntitlements
+    {
+        return PlanEntitlements::fromPlan($this);
     }
 }

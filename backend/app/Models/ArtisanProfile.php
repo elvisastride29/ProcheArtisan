@@ -19,6 +19,7 @@ class ArtisanProfile extends Model
         'category_id',
         'display_name',
         'photo_path',
+        'cip_photo_path',
         'description',
         'years_of_experience',
         'specialties',

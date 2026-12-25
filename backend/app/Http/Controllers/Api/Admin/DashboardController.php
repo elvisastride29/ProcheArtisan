@@ -31,6 +31,15 @@ class DashboardController extends Controller
                 'artisans_suspended' => ArtisanProfile::query()
                     ->where('verification_status', ArtisanVerificationStatus::Suspended)
                     ->count(),
+                'artisans_created_this_month' => ArtisanProfile::query()
+                    ->where('created_at', '>=', now()->startOfMonth())
+                    ->count(),
+                'artisans_with_cip' => ArtisanProfile::query()
+                    ->whereNotNull('cip_photo_path')
+                    ->count(),
+                'artisans_with_full_photo' => ArtisanProfile::query()
+                    ->whereNotNull('photo_path')
+                    ->count(),
                 'clients_total' => User::query()->where('role', UserRole::Client)->count(),
                 'requests_total' => ServiceRequest::query()->count(),
                 'requests_pending' => ServiceRequest::query()
@@ -42,15 +51,31 @@ class DashboardController extends Controller
                 'requests_completed' => ServiceRequest::query()
                     ->where('status', ServiceRequestStatus::Completed)
                     ->count(),
+                'requests_rejected' => ServiceRequest::query()
+                    ->where('status', ServiceRequestStatus::Rejected)
+                    ->count(),
+                'requests_cancelled' => ServiceRequest::query()
+                    ->where('status', ServiceRequestStatus::Cancelled)
+                    ->count(),
                 'reviews_total' => Review::query()->count(),
                 'reviews_hidden' => Review::query()
                     ->where('moderation_status', ReviewModerationStatus::Hidden)
+                    ->count(),
+                'reviews_published' => Review::query()
+                    ->where('moderation_status', ReviewModerationStatus::Published)
                     ->count(),
                 'subscriptions_active' => Subscription::query()
                     ->where('status', SubscriptionStatus::Active)
                     ->count(),
                 'subscriptions_pending' => Subscription::query()
                     ->where('status', SubscriptionStatus::Pending)
+                    ->count(),
+                'subscriptions_expired' => Subscription::query()
+                    ->where('status', SubscriptionStatus::Expired)
+                    ->count(),
+                'subscriptions_expiring_soon' => Subscription::query()
+                    ->where('status', SubscriptionStatus::Active)
+                    ->whereBetween('ends_at', [now(), now()->addDays(15)])
                     ->count(),
             ],
         ]);

@@ -30,6 +30,9 @@
         </div>
         <div class="flex items-center gap-3">
           <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-xs font-bold">{{ statusLabel(r.status) }}</span>
+          @if (r.unread_messages_count) {
+            <span class="px-2.5 py-0.5 rounded-full bg-brand-500 text-white text-xs font-bold">{{ r.unread_messages_count }}</span>
+          }
           <a class="px-4 py-2 rounded-lg bg-brand-500 text-white text-sm font-semibold" [routerLink]="['/artisan/requests', r.id]">Détails</a>
         </div>
       </article>

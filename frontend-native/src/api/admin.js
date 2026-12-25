@@ -1,0 +1,42 @@
+// Espace administrateur (mêmes routes et paramètres que admin-api.service.ts).
+import { http } from './client.js';
+
+const list = (path, params) => (options) => http.get(path, { ...options, params });
+
+export const adminApi = {
+  stats: list('/admin/stats'),
+  artisans: (verification_status, options) => http.get('/admin/artisans', { ...options, params: { verification_status } }),
+  pendingArtisans: list('/admin/artisans/pending'),
+  artisan: (id, options) => http.get(`/admin/artisans/${id}`, options),
+  verifyArtisan: (id) => http.post(`/admin/artisans/${id}/verify`, {}),
+  rejectArtisan: (id, reason) => http.post(`/admin/artisans/${id}/reject`, { rejection_reason: reason || null }),
+  suspendArtisan: (id) => http.post(`/admin/artisans/${id}/suspend`, {}),
+  reopenArtisan: (id) => http.post(`/admin/artisans/${id}/reopen`, {}),
+  restoreArtisan: (id) => http.post(`/admin/artisans/${id}/restore`, {}),
+  clients: list('/admin/clients'),
+  client: (id, options) => http.get(`/admin/clients/${id}`, options),
+  updateClient: (id, payload) => http.put(`/admin/clients/${id}`, payload),
+  categories: list('/admin/categories'),
+  createCategory: (payload) => http.post('/admin/categories', payload),
+  updateCategory: (id, payload) => http.put(`/admin/categories/${id}`, payload),
+  services: list('/admin/services'),
+  createService: (payload) => http.post('/admin/services', payload),
+  updateService: (id, payload) => http.put(`/admin/services/${id}`, payload),
+  requests: list('/admin/requests', { per_page: 200 }),
+  request: (id, options) => http.get(`/admin/requests/${id}`, options),
+  approveRequest: (id) => http.post(`/admin/requests/${id}/approve`, {}),
+  rejectRequest: (id, reason) => http.post(`/admin/requests/${id}/reject`, { reason }),
+  reviews: (moderation_status, options) => http.get('/admin/reviews', { ...options, params: { per_page: 50, moderation_status } }),
+  hideReview: (id) => http.post(`/admin/reviews/${id}/hide`, {}),
+  publishReview: (id) => http.post(`/admin/reviews/${id}/publish`, {}),
+  subscriptions: list('/admin/subscriptions', { per_page: 50 }),
+  activateSubscription: (id) => http.post(`/admin/subscriptions/${id}/activate`, {}),
+  plans: list('/admin/subscription-plans'),
+  createPlan: (payload) => http.post('/admin/subscription-plans', payload),
+  deactivatePlan: (id) => http.post(`/admin/subscription-plans/${id}/deactivate`, {}),
+  settings: list('/admin/settings'),
+  updateSettings: (settings) => http.put('/admin/settings', { settings }),
+  notifications: list('/notifications', { per_page: 100 }),
+  markRead: (id) => http.post(`/notifications/${id}/read`, {}),
+  markAllRead: () => http.post('/notifications/read-all', {}),
+};

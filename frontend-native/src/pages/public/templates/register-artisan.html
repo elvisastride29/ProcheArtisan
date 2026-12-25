@@ -1,0 +1,404 @@
+<main class="w-full min-h-screen bg-surface">
+<div class="min-h-screen grid lg:grid-cols-[minmax(280px,38%)_1fr]">
+<section class="relative hidden lg:block min-h-screen sticky top-0 h-screen overflow-hidden">
+  <img alt="Charpentier sur un chantier, marteau à la main" class="auth-photo-charpentier absolute inset-0 w-full h-full" src="/assets/register-charpentier.jpg"/>
+  <div class="auth-hero-overlay absolute inset-0"></div>
+  <div class="relative z-10 h-full flex flex-col justify-between p-8 xl:p-10 text-white">
+    <a class="inline-flex items-center gap-3" href="/">
+      <span class="inline-flex items-center max-w-full" data-logo data-compact data-class="h-12 w-12 rounded-xl block shadow-md"></span>
+      <div class="flex flex-col">
+        <span class="font-headline-sm text-headline-sm tracking-tight leading-tight">ProcheArtisan</span>
+        <span class="font-caption text-caption uppercase tracking-widest text-white/80">Réseau d'excellence certifié</span>
+      </div>
+    </a>
+    <div class="max-w-md space-y-3">
+      <p class="font-label-sm uppercase tracking-wider text-white/80">Identité artisan</p>
+      <p class="font-headline-md text-headline-md font-bold leading-tight">Mettez votre savoir-faire en avant, auprès de vrais clients.</p>
+      <p class="font-body-md text-body-md text-white/85">Rejoignez les artisans vérifiés du Bénin. Votre atelier, vos services, votre réputation.</p>
+    </div>
+  </div>
+</section>
+<div class="flex flex-col min-h-screen bg-background">
+  <div class="lg:hidden relative h-48 sm:h-56 overflow-hidden">
+    <img alt="Charpentier sur un chantier" class="auth-photo-charpentier-mobile absolute inset-0 w-full h-full" src="/assets/register-charpentier.jpg"/>
+    <div class="auth-hero-overlay absolute inset-0"></div>
+    <a class="relative z-10 inline-flex items-center gap-3 p-5 text-white" href="/">
+      <span class="inline-flex items-center max-w-full" data-logo data-compact data-class="h-10 w-10 rounded-xl block shadow-md"></span>
+      <span class="font-title text-title font-bold tracking-tight">ProcheArtisan</span>
+    </a>
+  </div>
+  <header class="w-full bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 px-gutter-mobile md:px-gutter-desktop flex items-center justify-between">
+      <a class="hidden lg:inline-flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors" href="/register">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span class="font-label-sm font-semibold">Changer de profil</span>
+      </a>
+      <a class="lg:hidden inline-flex items-center gap-xs text-on-surface-variant" href="/register">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span class="font-label-sm font-semibold">Changer de profil</span>
+      </a>
+      <div class="flex items-center gap-md">
+        <span class="hidden sm:inline font-body-sm text-body-sm text-on-surface-variant">Déjà inscrit ?</span>
+        <a class="font-label-md text-label-md text-primary hover:bg-surface-container-low px-md py-xs rounded-lg transition-colors" href="/login">Se connecter</a>
+      </div>
+    </div>
+  </header>
+  <section class="w-full bg-surface-container-lowest shadow-sm">
+    <div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop py-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-md">
+        <div>
+          <div class="flex items-center gap-xs">
+            <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              <span>Étape <span data-text="step"></span> sur 5</span>
+            </span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Inscription réservée aux professionnels</span>
+          </div>
+          <h1 class="font-headline-sm text-headline-sm text-on-surface mt-xxs">Configuration de votre activité</h1>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Progression globale</span>
+          <span class="font-title text-title text-primary font-bold"><span data-text="step-times-20"></span>%</span>
+        </div>
+      </div>
+      <div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden mb-lg">
+        <div class="bg-primary h-full transition-all duration-300 ease-out" data-bind="style.width:step-percent"></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-xs md:gap-sm">
+        <template data-list="Votre-compte-Votre-activité-Vos-services-Votre-zone-Finalisation" data-item="label">
+          <button type="button" data-on-click="goToStep-index-plus-1" data-bind="class:stepClass-index-plus-1">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 font-label-sm text-label-sm" data-bind="class:step-gt-index-plus-1-bg-primary-text-on-primary-step-is-index-plus-1-bg-primary-text-on-primary-font-semibold-bg-surface-container-highest-text-on-surface-variant">
+              
+                <span class="material-symbols-outlined text-[16px]" data-if="step-gt-index-plus-1">check</span>
+              <span data-unless="step-gt-index-plus-1"><span data-text="index-plus-1"></span></span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-caption text-caption truncate" data-bind="class.text-primary:step-is-index-plus-1">Étape <span data-text="index-plus-1"></span></p>
+              <p class="font-label-md text-label-md truncate" data-bind="class.font-semibold:step-is-index-plus-1"><span data-text="label"></span></p>
+            </div>
+          </button>
+        </template>
+      </div>
+    </div>
+  </section>
+  <section class="max-w-[80rem] mx-auto w-full px-gutter-mobile md:px-gutter-desktop py-xl md:py-2xl">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+      <div class="xl:col-span-8 bg-surface-container-lowest rounded-xl p-md sm:p-xl shadow-sm">
+        
+          <p class="font-body-sm text-error mb-md" data-if="error"><span data-text="error"></span></p>
+        
+        
+          <div class="flex flex-col gap-lg" data-if="not-done-and-step-is-1">
+            <div>
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 1 • Identification</span>
+              <h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Créez votre compte artisan</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Renseignez vos informations de connexion pour sécuriser votre espace.</p>
+            </div>
+            <form class="flex flex-col gap-md" data-on-submit="nextFromAccount">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-prenom">Prénom <span class="text-error">*</span></label>
+                  <input class="w-full h-11 px-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-prenom" name="first_name" placeholder="Ex: Jean" type="text" />
+                </div>
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-nom">Nom de famille <span class="text-error">*</span></label>
+                  <input class="w-full h-11 px-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-nom" name="last_name" placeholder="Ex: Dossou" type="text" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md mb-xxs" for="input-email">Adresse e-mail professionnelle <span class="text-error">*</span></label>
+                <div class="relative">
+                  <input class="w-full h-11 pl-11 pr-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-email" name="email" placeholder="contact&#64;votre-activite.bj" type="email" />
+                  <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">mail</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md mb-xxs" for="input-phone">Numéro de téléphone WhatsApp <span class="text-error">*</span></label>
+                <div class="flex rounded-lg shadow-sm">
+                  <span class="inline-flex items-center gap-xs px-sm rounded-l-lg bg-surface-container-low font-label-md">🇧🇯 +229</span>
+                  <input class="w-full h-11 px-sm rounded-r-lg focus:outline-none focus:ring-2 focus:ring-primary" id="input-phone" name="phone" placeholder="97 00 00 00" type="tel" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-password">Mot de passe <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <input class="w-full h-11 pl-sm pr-10 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-password" name="password" placeholder="8 caractères minimum"  data-bind="type:showPassword-text-password"/>
+                    <button class="absolute right-2.5 top-2.5 text-on-surface-variant" type="button" data-on-click="showPassword-not-showPassword" aria-label="Afficher le mot de passe">
+                      <span class="material-symbols-outlined text-[20px]"><span data-text="showPassword-visibility_off-visibility"></span></span>
+                    </button>
+                  </div>
+                  <div class="mt-xs flex items-center gap-xxs">
+                    <div data-bind="class:barClass-1"></div>
+                    <div data-bind="class:barClass-2"></div>
+                    <div data-bind="class:barClass-3"></div>
+                    <span class="font-caption text-primary ml-xs font-semibold"><span data-text="strengthLabel"></span></span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-confirm">Confirmer mot de passe <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <input class="w-full h-11 pl-sm pr-10 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-confirm" name="password_confirmation" placeholder="Répétez le mot de passe"  data-bind="type:showConfirm-text-password"/>
+                    <button class="absolute right-2.5 top-2.5 text-on-surface-variant" type="button" data-on-click="showConfirm-not-showConfirm" aria-label="Afficher la confirmation">
+                      <span class="material-symbols-outlined text-[20px]"><span data-text="showConfirm-visibility_off-visibility"></span></span>
+                    </button>
+                  </div>
+                  
+                    <p class="font-caption text-primary mt-xxs flex items-center gap-xxs" data-if="passwordsMatch"><span class="material-symbols-outlined text-[14px]">check_circle</span> Conforme</p>
+                  
+                </div>
+              </div>
+              <div class="pt-md flex justify-end">
+                <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="submit">
+                  Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+              </div>
+              <div class="relative my-1">
+                <div class="absolute inset-0 flex items-center"><div class="w-full bg-surface-variant/60 h-[1px]"></div></div>
+                <div class="relative flex justify-center"><span class="bg-surface-container-lowest px-3 font-caption text-caption uppercase text-secondary tracking-widest">ou</span></div>
+              </div>
+              <div data-google data-role="artisan" data-intent="register"></div>
+            </form>
+          </div>
+        
+        
+          <form class="flex flex-col gap-md" data-on-submit="nextFromActivity" data-if="not-done-and-step-is-2">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 2 • Métier</span>
+              <h2 class="font-headline-md mt-xxs">Parlez-nous de votre activité</h2>
+            </div>
+            <div>
+              <label class="block font-label-md mb-xxs" for="input-business-name">Nom professionnel <span class="text-error">*</span></label>
+              <div class="relative">
+                <input class="w-full h-11 pl-11 pr-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-business-name" name="display_name" placeholder="ex: Atelier Houessou Électricité" type="text" />
+                <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">store</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div>
+                <label class="block font-label-md mb-xxs" for="select-profession">Métier principal <span class="text-error">*</span></label>
+                <div class="relative">
+                  <select class="w-full h-11 px-sm rounded-lg shadow-sm appearance-none pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="select-profession" name="category_id" data-on-change="onCategoryChange">
+                    <option disabled data-bind="value:null">Choisir un métier</option>
+                    <template data-list="categories" data-item="c">
+                      <option data-bind="value:c.id"><span data-text="c.name"></span></option>
+                    </template>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[20px]">expand_more</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md mb-xxs" for="select-experience">Années d'expérience <span class="text-error">*</span></label>
+                <div class="relative">
+                  <select class="w-full h-11 px-sm rounded-lg shadow-sm appearance-none pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="select-experience" name="years_of_experience">
+                    <option data-bind="value:2">1 à 3 ans</option>
+                    <option data-bind="value:5">4 à 7 ans</option>
+                    <option data-bind="value:10">10 ans (Expert)</option>
+                    <option data-bind="value:16">Plus de 15 ans (Maître artisan)</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[20px]">expand_more</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-xxs">
+                <label class="font-label-md" for="textarea-description">Description <span class="text-error">*</span></label>
+                <span class="font-caption text-primary font-semibold"><span data-text="activity.controls.description.value-or-.length"></span> car.</span>
+              </div>
+              <textarea class="w-full p-sm rounded-lg shadow-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary" id="textarea-description" name="description" rows="4" placeholder="Présentez votre activité (20 caractères min.)"></textarea>
+            </div>
+            <div class="pt-md flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" data-on-click="goToStep-1"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="submit">Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </form>
+        
+        
+          <div class="flex flex-col gap-lg" data-if="not-done-and-step-is-3">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 3 • Prestations</span>
+              <h2 class="font-headline-md mt-xxs">Quels services proposez-vous ?</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-xs">
+              <template data-list="catalogServices" data-item="s">
+                <label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 cursor-pointer">
+                  <input class="mt-1 w-4 h-4 accent-primary" type="checkbox" data-on-change="toggleService-s.id"  data-bind="checked:selectedServiceIds.has-s.id"/>
+                  <span class="font-label-md font-semibold"><span data-text="s.name"></span></span>
+                </label>
+              </template>
+              
+                <p class="font-body-sm text-on-surface-variant" data-if="catalogServices.length-is-0">Choisissez d’abord un métier à l’étape 2.</p>
+              
+            </div>
+            <div class="flex flex-col sm:flex-row gap-xs">
+              <input class="flex-1 h-11 px-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" name="customService" placeholder="Ajouter un service personnalisé" data-on-keyup-enter="addCustomService" />
+              <button class="inline-flex items-center gap-xs text-primary font-label-md" type="button" data-on-click="addCustomService">
+                <span class="material-symbols-outlined text-[18px]">add_circle</span> Ajouter
+              </button>
+            </div>
+            
+              <div class="flex flex-wrap gap-xs" data-if="customServices.length">
+                <template data-list="customServices" data-item="name">
+                  <button class="inline-flex items-center gap-xxs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm" type="button" data-on-click="removeCustomService-name">
+                    <span data-text="name"></span> <span class="material-symbols-outlined text-[14px]">close</span>
+                  </button>
+                </template>
+              </div>
+            
+            <div class="pt-md flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" data-on-click="goToStep-2"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="button" data-on-click="nextFromServices">Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </div>
+        
+        
+          <form class="flex flex-col gap-md" data-on-submit="nextFromZone" data-if="not-done-and-step-is-4">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 4 • Zone</span>
+              <h2 class="font-headline-md mt-xxs">Dans quelles zones intervenez-vous ?</h2>
+            </div>
+            <div>
+              <label class="block font-label-md mb-xxs" for="select-main-city">Ville principale <span class="text-error">*</span></label>
+              <div class="relative">
+                <select class="w-full h-11 px-sm rounded-lg shadow-sm appearance-none pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="select-main-city" name="city" data-on-change="onCityChange">
+                  <template data-list="cities" data-item="city">
+                    <option data-bind="value:city"><span data-text="city"></span></option>
+                  </template>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[20px]">expand_more</span>
+              </div>
+            </div>
+            <div>
+              <p class="font-label-md mb-xs">Quartiers d'intervention</p>
+              <div class="flex flex-wrap gap-xs">
+                <template data-list="districts" data-item="d">
+                  <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label-sm" data-on-click="toggleDistrict-d" data-bind="class:selectedDistricts.has-d-bg-primary-text-on-primary-bg-surface-container-low">
+                    
+                      <span class="material-symbols-outlined text-[16px]" data-if="selectedDistricts.has-d">check</span>
+                    
+                    <span data-text="d"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+            <div class="p-sm rounded-lg bg-surface-container-low flex flex-col gap-xs">
+              <p class="font-label-md font-semibold">Pouvez-vous vous déplacer sur le chantier ?</p>
+              <label class="flex items-center gap-xs cursor-pointer"><input class="accent-primary" type="radio" value="yes" name="can_travel" /> Oui, je me déplace</label>
+              <label class="flex items-center gap-xs cursor-pointer"><input class="accent-primary" type="radio" value="no" name="can_travel" /> Uniquement en atelier fixe</label>
+            </div>
+            <div class="pt-md flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" data-on-click="goToStep-3"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="submit">Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </form>
+        
+        
+          <div class="flex flex-col gap-lg" data-if="not-done-and-step-is-5">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 5 • Validation</span>
+              <h2 class="font-headline-md mt-xxs">Finalisez votre profil artisan</h2>
+            </div>
+            <div class="p-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center gap-md">
+              <div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container flex items-center justify-center">
+                
+                  <img class="w-full h-full object-cover" alt="Aperçu"  data-if="photoPreview" data-bind="src:photoPreview"/>
+                
+                  <span class="material-symbols-outlined text-[36px] text-primary" data-unless="photoPreview">person</span>
+                
+              </div>
+              <div class="flex-1 text-center sm:text-left">
+                <p class="font-title font-semibold">Photo de profil</p>
+                <p class="font-caption text-on-surface-variant">Optionnel • JPG, PNG ou WebP, 2 Mo max.</p>
+                <div class="flex flex-wrap gap-xs mt-xs justify-center sm:justify-start">
+                  <label class="px-sm py-xs rounded-lg bg-surface-container-lowest shadow-sm font-label-sm cursor-pointer">
+                    <span data-text="photo-Remplacer-Ajouter-une-photo"></span>
+                    <input class="hidden" type="file" accept="image/jpeg,image/png,image/webp" data-on-change="onPhoto-event" />
+                  </label>
+                  
+                    <button class="px-sm py-xs text-error font-label-sm" type="button" data-on-click="clearPhoto" data-if="photo">Supprimer</button>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl shadow-sm overflow-hidden">
+              <div class="px-md py-sm bg-surface-container-low flex justify-between">
+                <span class="font-label-md font-semibold">Récapitulatif</span>
+                <button class="font-label-sm text-primary" type="button" data-on-click="goToStep-1">Modifier</button>
+              </div>
+              <div class="p-md grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <div>
+                  <p class="font-caption text-on-surface-variant">Identité</p>
+                  <p class="font-label-md font-semibold"><span data-text="account.controls.first_name.value"></span> <span data-text="account.controls.last_name.value"></span></p>
+                  <p class="font-body-sm"><span data-text="activity.controls.display_name.value"></span></p>
+                </div>
+                <div>
+                  <p class="font-caption text-on-surface-variant">Contact</p>
+                  <p class="font-label-md font-semibold">+229 <span data-text="account.controls.phone.value"></span></p>
+                  <p class="font-body-sm"><span data-text="account.controls.email.value"></span></p>
+                </div>
+                <div>
+                  <p class="font-caption text-on-surface-variant">Métier</p>
+                  <p class="font-label-md font-semibold"><span data-text="categoryName"></span></p>
+                  <p class="font-body-sm"><span data-text="experienceLabel"></span></p>
+                </div>
+                <div>
+                  <p class="font-caption text-on-surface-variant">Zone</p>
+                  <p class="font-label-md font-semibold"><span data-text="zone.controls.city.value"></span></p>
+                  <p class="font-body-sm"><span data-text="districtList-.length-districtList-.join-Ville-entière"></span></p>
+                </div>
+              </div>
+              <div class="px-md py-xs bg-surface-container-low/40 font-caption"><span data-text="selectedServiceIds.size"></span> service(s) : <span data-text="selectedServiceNames"></span></div>
+            </div>
+            <label class="flex items-start gap-xs cursor-pointer">
+              <input class="mt-1 w-4 h-4 accent-primary" type="checkbox" name="accepted" />
+              <span class="font-body-sm">J'accepte les <a class="text-primary underline" href="/conditions">conditions générales</a> et la <a class="text-primary underline" href="/confidentialite">politique de confidentialité</a>.</span>
+            </label>
+            <div class="flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" data-on-click="goToStep-4"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-2xl h-12 rounded-lg bg-primary text-on-primary font-semibold disabled:opacity-60" type="button" data-on-click="submit" data-bind="disabled:loading">
+                <span data-text="loading-Création-Créer-mon-compte-artisan"></span>
+                <span class="material-symbols-outlined text-[20px]">verified</span>
+              </button>
+            </div>
+          </div>
+        
+        
+          <div class="flex flex-col items-center text-center py-xl gap-md" data-if="done">
+            <div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[36px]">task_alt</span>
+            </div>
+            <h2 class="font-headline-md">Votre compte artisan a été créé</h2>
+            <p class="font-body-md text-on-surface-variant max-w-md">Votre profil est enregistré. Validation sous 24h ouvrées avant parution publique.</p>
+            <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="button" data-on-click="goDashboard">
+              Accéder à mon espace artisan <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+          </div>
+        
+      </div>
+      <div class="xl:col-span-4 flex flex-col gap-md">
+        <div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm">
+          <div class="flex items-center gap-xs mb-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]">help_outline</span>
+            <h3 class="font-title font-bold">Pourquoi ces informations ?</h3>
+          </div>
+          <p class="font-body-sm text-on-surface-variant">Votre fiche montre votre métier, votre zone et vos services, sans commission sur vos devis.</p>
+        </div>
+        <a class="inline-flex items-center justify-between p-sm rounded-lg bg-surface-container-lowest shadow-sm text-primary font-label-md font-semibold" href="https://wa.me/22997000000" rel="noopener noreferrer" target="_blank">
+          <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">call</span> WhatsApp : +229 97 00 00 00</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward_ios</span>
+        </a>
+      </div>
+    </div>
+  </section>
+<footer class="w-full bg-surface-container-lowest py-xl">
+  <div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-md">
+    <p class="font-label-md font-semibold">ProcheArtisan</p>
+    <nav class="flex flex-wrap gap-md">
+      <a class="font-body-sm text-on-surface-variant" href="/conditions">Conditions d'utilisation</a>
+      <a class="font-body-sm text-on-surface-variant" href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+</div>
+</div>
+</main>

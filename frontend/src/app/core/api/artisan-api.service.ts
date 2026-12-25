@@ -11,6 +11,8 @@ import {
   ClientReview,
   ClientServiceRequest,
   Paginated,
+  PlanLimits,
+  PlanUsage,
 } from '../models';
 
 @Injectable({ providedIn: 'root' })
@@ -23,15 +25,23 @@ export class ArtisanApiService {
     );
   }
 
-  createProfile(fields: Record<string, string | number | string[] | null>, photo?: File | null) {
+  createProfile(
+    fields: Record<string, string | number | string[] | null>,
+    photo?: File | null,
+    cipPhoto?: File | null,
+  ) {
     return this.http.post<{ profile: ArtisanProfile }>(
       `${environment.apiUrl}/artisan/profile`,
-      this.profileBody(fields, photo),
+      this.profileBody(fields, photo, cipPhoto),
     );
   }
 
-  updateProfile(fields: Record<string, string | number | string[] | null>, photo?: File | null) {
-    const body = this.profileBody(fields, photo);
+  updateProfile(
+    fields: Record<string, string | number | string[] | null>,
+    photo?: File | null,
+    cipPhoto?: File | null,
+  ) {
+    const body = this.profileBody(fields, photo, cipPhoto);
     if (body instanceof FormData) {
       return this.http.post<{ profile: ArtisanProfile }>(
         `${environment.apiUrl}/artisan/profile/update`,
@@ -104,8 +114,8 @@ export class ArtisanApiService {
     return this.http.delete<{ message: string }>(`${environment.apiUrl}/artisan/achievements/${id}`);
   }
 
-  requests(status?: string) {
-    let params = new HttpParams().set('per_page', '50');
+  requests(status?: string, page = 1) {
+    let params = new HttpParams().set('per_page', '200').set('page', String(page));
     if (status) {
       params = params.set('status', status);
     }
@@ -117,6 +127,21 @@ export class ArtisanApiService {
 
   request(id: number) {
     return this.http.get<{ request: ClientServiceRequest }>(`${environment.apiUrl}/artisan/requests/${id}`);
+  }
+
+  availableRequests(page = 1) {
+    const params = new HttpParams().set('per_page', '50').set('page', String(page));
+    return this.http.get<{ requests: ClientServiceRequest[]; meta: Paginated<unknown>['meta'] }>(
+      `${environment.apiUrl}/artisan/requests/available`,
+      { params },
+    );
+  }
+
+  expressInterest(id: number, message?: string) {
+    return this.http.post<{ request: ClientServiceRequest }>(
+      `${environment.apiUrl}/artisan/requests/${id}/interest`,
+      { message: message || null },
+    );
   }
 
   acceptRequest(id: number) {
@@ -154,9 +179,11 @@ export class ArtisanApiService {
   }
 
   currentSubscription() {
-    return this.http.get<{ subscription: ArtisanSubscription | null }>(
-      `${environment.apiUrl}/artisan/subscription`,
-    );
+    return this.http.get<{
+      subscription: ArtisanSubscription | null;
+      usage?: PlanUsage;
+      entitlements?: PlanLimits;
+    }>(`${environment.apiUrl}/artisan/subscription`);
   }
 
   subscriptions() {
@@ -200,8 +227,12 @@ export class ArtisanApiService {
     return this.http.post(`${environment.apiUrl}/notifications/read-all`, {});
   }
 
-  private profileBody(fields: Record<string, string | number | string[] | null>, photo?: File | null) {
-    if (photo) {
+  private profileBody(
+    fields: Record<string, string | number | string[] | null>,
+    photo?: File | null,
+    cipPhoto?: File | null,
+  ) {
+    if (photo || cipPhoto) {
       const body = new FormData();
       Object.entries(fields).forEach(([key, value]) => {
         if (key === 'specialties' && Array.isArray(value)) {
@@ -212,7 +243,12 @@ export class ArtisanApiService {
           body.append(key, String(value));
         }
       });
-      body.append('photo', photo);
+      if (photo) {
+        body.append('photo', photo);
+      }
+      if (cipPhoto) {
+        body.append('cip_photo', cipPhoto);
+      }
       return body;
     }
     return fields;

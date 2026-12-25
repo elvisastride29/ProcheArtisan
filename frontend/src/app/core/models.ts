@@ -6,6 +6,14 @@ export interface User {
   last_name: string;
   email: string;
   phone: string | null;
+  profile_complete?: boolean;
+  auth_provider?: string;
+  is_online?: boolean;
+  presence_label?: string;
+  last_seen_at?: string | null;
+  created_at?: string;
+  requests_count?: number;
+  reviews_count?: number;
   artisan_profile?: {
     id: number;
     display_name: string;
@@ -43,6 +51,7 @@ export interface Service {
   slug: string;
   description: string | null;
   is_active: boolean;
+  category?: Category | null;
 }
 
 export interface PublicArtisan {
@@ -55,21 +64,59 @@ export interface PublicArtisan {
   contact_phone: string | null;
   can_contact: boolean;
   is_verified: boolean;
+  is_premium?: boolean;
+  certified_reviews?: boolean;
+  plan_name?: string | null;
+  is_online?: boolean;
+  presence_label?: string;
+  last_seen_at?: string | null;
   rating_average: string | number;
   reviews_count: number;
   category: Category | null;
   primary_location: { id: number; city: string; district: string | null; is_primary: boolean } | null;
   services?: { id: number; is_active: boolean; service: Service }[];
   locations?: { id: number; city: string; district: string | null; is_primary: boolean }[];
-  achievements?: unknown[];
-  reviews?: unknown[];
+  achievements?: ArtisanAchievement[];
+  reviews?: PublicArtisanReview[];
+}
+
+export interface PublicServiceRequest {
+  id: number;
+  title: string;
+  description: string;
+  city: string;
+  district: string | null;
+  preferred_date: string | null;
+  created_at: string;
+  visibility?: 'direct' | 'open';
+  is_open?: boolean;
+  photo_urls: string[];
+  service?: Service | null;
+}
+
+export interface PublicArtisanReview {
+  id: number;
+  rating: number;
+  comment: string | null;
+  created_at: string;
+  author_name?: string | null;
 }
 
 export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'completed' | 'cancelled';
+export type RequestModerationStatus = 'pending' | 'approved' | 'rejected';
 
 export interface ClientServiceRequest {
   id: number;
   status: RequestStatus;
+  moderation_status?: RequestModerationStatus;
+  moderation_rejection_reason?: string | null;
+  moderated_at?: string | null;
+  premium_exclusive_until?: string | null;
+  is_premium_exclusive?: boolean;
+  premium_priority?: boolean;
+  visibility?: 'direct' | 'open';
+  is_open?: boolean;
+  can_express_interest?: boolean;
   title: string;
   description: string;
   city: string;
@@ -77,6 +124,8 @@ export interface ClientServiceRequest {
   preferred_date: string | null;
   preferred_time: string | null;
   photo_urls: string[];
+  has_voice?: boolean;
+  unread_messages_count?: number;
   rejection_reason: string | null;
   cancellation_reason: string | null;
   accepted_at: string | null;
@@ -89,8 +138,25 @@ export interface ClientServiceRequest {
   client_phone_snapshot?: string | null;
   client_email_snapshot?: string | null;
   service?: Service | null;
-  artisan_profile?: { id: number; display_name: string } | null;
-  events?: { id: number; type: string; created_at: string }[];
+  artisan_profile?: {
+    id: number;
+    display_name: string;
+    photo_url?: string | null;
+    contact_phone?: string | null;
+    verification_status?: string;
+    is_online?: boolean;
+    presence_label?: string;
+    last_seen_at?: string | null;
+  } | null;
+  events?: {
+    id: number;
+    event_type?: string;
+    event_label?: string;
+    type?: string;
+    comment?: string | null;
+    created_at: string;
+    actor?: { id: number; first_name: string; last_name: string; role: string } | null;
+  }[];
   review?: ClientReview | null;
 }
 
@@ -98,6 +164,7 @@ export interface ArtisanProfile {
   id: number;
   display_name: string;
   photo_url: string | null;
+  cip_photo_url?: string | null;
   description: string | null;
   years_of_experience: number | null;
   specialties: string[] | null;
@@ -114,6 +181,8 @@ export interface ArtisanProfile {
     has_category: boolean;
     has_active_service: boolean;
     has_primary_location: boolean;
+    has_full_photo?: boolean;
+    has_cip_photo?: boolean;
     is_ready_for_validation: boolean;
   };
 }
@@ -135,16 +204,44 @@ export interface ArtisanAchievement {
   service?: Service | null;
 }
 
+export interface PlanLimits {
+  max_services: number | null;
+  max_locations: number | null;
+  max_achievements: number | null;
+  max_requests_per_month: number | null;
+  priority_listing: boolean;
+  verified_badge: boolean;
+  permanent_visibility: boolean;
+  certified_reviews: boolean;
+}
+
+export interface PlanUsageBucket {
+  used: number;
+  max: number | null;
+}
+
+export interface PlanUsage {
+  services: PlanUsageBucket;
+  locations: PlanUsageBucket;
+  achievements: PlanUsageBucket;
+  requests_month: PlanUsageBucket;
+}
+
 export interface SubscriptionPlan {
   id: number;
   name: string;
   slug: string;
   description: string | null;
   price_amount: number;
+  compare_at_amount?: number | null;
   currency: string;
+  display_currency?: string;
   duration_days: number;
   features: string[] | null;
+  limits?: PlanLimits | null;
+  is_free?: boolean;
   is_active: boolean;
+  sort_order?: number;
 }
 
 export interface ArtisanSubscription {
@@ -166,6 +263,7 @@ export interface AdminArtisan {
   id: number;
   display_name: string;
   photo_url: string | null;
+  cip_photo_url?: string | null;
   description: string | null;
   years_of_experience: number | null;
   specialties: string[] | null;
@@ -183,6 +281,9 @@ export interface AdminArtisan {
     email: string;
     phone: string | null;
     account_status: string;
+    is_online?: boolean;
+    presence_label?: string;
+    last_seen_at?: string | null;
   } | null;
   category: Category | null;
   services?: ArtisanServiceOffer[];
@@ -192,6 +293,8 @@ export interface AdminArtisan {
     has_category: boolean;
     has_active_service: boolean;
     has_primary_location: boolean;
+    has_full_photo?: boolean;
+    has_cip_photo?: boolean;
     is_ready_for_validation: boolean;
   };
 }
@@ -211,15 +314,23 @@ export interface AdminStats {
   artisans_pending: number;
   artisans_verified: number;
   artisans_suspended: number;
+  artisans_created_this_month?: number;
+  artisans_with_cip?: number;
+  artisans_with_full_photo?: number;
   clients_total: number;
   requests_total: number;
   requests_pending: number;
   requests_accepted: number;
   requests_completed: number;
+  requests_rejected: number;
+  requests_cancelled: number;
   reviews_total: number;
   reviews_hidden: number;
+  reviews_published?: number;
   subscriptions_active: number;
   subscriptions_pending: number;
+  subscriptions_expired?: number;
+  subscriptions_expiring_soon?: number;
 }
 
 export interface ArtisanServiceOffer {
@@ -250,4 +361,28 @@ export interface AppNotification {
   data: Record<string, unknown> | null;
   read_at: string | null;
   created_at: string;
+}
+
+export interface RequestMessage {
+  id: number;
+  service_request_id: number;
+  sender_id: number;
+  body: string | null;
+  type: 'text' | 'audio' | 'image' | 'file';
+  attachment: {
+    name: string | null;
+    mime: string | null;
+    size: number | null;
+    kind: 'audio' | 'image' | 'file';
+  } | null;
+  created_at: string;
+  read_at: string | null;
+  is_mine: boolean;
+  is_read: boolean;
+  sender?: {
+    id: number;
+    first_name: string;
+    last_name: string;
+    role: string;
+  } | null;
 }

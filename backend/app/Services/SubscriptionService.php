@@ -3,9 +3,15 @@
 namespace App\Services;
 
 use App\Enums\SubscriptionStatus;
+use App\Models\Achievement;
+use App\Models\ArtisanService;
+use App\Models\Location;
+use App\Models\ServiceRequest;
 use App\Models\Subscription;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
+use App\Support\PlanCatalog;
+use App\Support\PlanEntitlements;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -13,9 +19,7 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class SubscriptionService
 {
-    public function __construct(private readonly NotificationService $notifications)
-    {
-    }
+    public function __construct(private readonly NotificationService $notifications) {}
 
     public function expireOverdue(): void
     {
@@ -30,11 +34,13 @@ class SubscriptionService
             $subscription->update(['status' => SubscriptionStatus::Expired]);
 
             if ($subscription->artisan) {
+                $this->ensureFreePlan($subscription->artisan);
+
                 $this->notifications->notify(
                     $subscription->artisan,
                     NotificationService::SUBSCRIPTION_EXPIRED,
                     'Abonnement expiré',
-                    'Votre abonnement plateforme est arrivé à échéance.',
+                    'Votre formule Premium est arrivée à échéance. Votre compte reste actif en formule Gratuite.',
                     ['subscription_id' => $subscription->id],
                 );
             }
@@ -54,7 +60,7 @@ class SubscriptionService
             ]);
         }
 
-        return DB::transaction(function () use ($artisan, $plan): Subscription {
+        $subscription = DB::transaction(function () use ($artisan, $plan): Subscription {
             Subscription::query()->where('artisan_id', $artisan->id)->lockForUpdate()->get();
 
             $hasPending = Subscription::query()
@@ -62,8 +68,20 @@ class SubscriptionService
                 ->where('status', SubscriptionStatus::Pending)
                 ->exists();
 
-            if ($hasPending) {
+            if ($hasPending && ! $plan->isFree()) {
                 throw new ConflictHttpException('Une demande d’abonnement est déjà en attente.');
+            }
+
+            $activeSamePlan = Subscription::query()
+                ->where('artisan_id', $artisan->id)
+                ->where('subscription_plan_id', $plan->id)
+                ->where('status', SubscriptionStatus::Active)
+                ->exists();
+
+            if ($activeSamePlan) {
+                throw ValidationException::withMessages([
+                    'subscription_plan_id' => ['Cette formule est déjà active.'],
+                ]);
             }
 
             return Subscription::query()->create([
@@ -72,6 +90,10 @@ class SubscriptionService
                 'status' => SubscriptionStatus::Pending,
             ])->load('subscriptionPlan');
         });
+
+        return $plan->isFree()
+            ? $this->activate($subscription)
+            : $subscription;
     }
 
     public function activate(Subscription $subscription): Subscription
@@ -101,13 +123,24 @@ class SubscriptionService
                 ]);
             }
 
+            Subscription::query()
+                ->where('artisan_id', $locked->artisan_id)
+                ->where('status', SubscriptionStatus::Pending)
+                ->where('id', '!=', $locked->id)
+                ->update([
+                    'status' => SubscriptionStatus::Cancelled,
+                    'cancelled_at' => now(),
+                ]);
+
             $plan = $locked->subscriptionPlan;
             $startsAt = now();
 
             $locked->update([
                 'status' => SubscriptionStatus::Active,
                 'starts_at' => $startsAt,
-                'ends_at' => $startsAt->copy()->addDays($plan->duration_days),
+                'ends_at' => $plan->isFree()
+                    ? null
+                    : $startsAt->copy()->addDays($plan->duration_days),
             ]);
 
             return $locked->fresh()->load(['subscriptionPlan', 'artisan']);
@@ -118,7 +151,7 @@ class SubscriptionService
     {
         abort_unless($subscription->artisan_id === $actor->id, 404);
 
-        return DB::transaction(function () use ($subscription): Subscription {
+        return DB::transaction(function () use ($actor, $subscription): Subscription {
             $locked = Subscription::query()->whereKey($subscription->id)->lockForUpdate()->firstOrFail();
 
             if (! in_array($locked->status, [SubscriptionStatus::Pending, SubscriptionStatus::Active], true)) {
@@ -131,6 +164,8 @@ class SubscriptionService
                 'status' => SubscriptionStatus::Cancelled,
                 'cancelled_at' => now(),
             ]);
+
+            $this->ensureFreePlan($actor);
 
             return $locked->fresh()->load('subscriptionPlan');
         });
@@ -173,5 +208,122 @@ class SubscriptionService
         }
 
         return $query->paginate($perPage)->withQueryString();
+    }
+
+    public function ensureFreePlan(User $artisan): Subscription
+    {
+        $active = Subscription::query()
+            ->where('artisan_id', $artisan->id)
+            ->where('status', SubscriptionStatus::Active)
+            ->with('subscriptionPlan')
+            ->first();
+
+        if ($active) {
+            return $active;
+        }
+
+        $plan = PlanCatalog::freePlan();
+
+        if (! $plan) {
+            throw ValidationException::withMessages([
+                'subscription_plan_id' => ['La formule Gratuite n’est pas disponible.'],
+            ]);
+        }
+
+        return DB::transaction(function () use ($artisan, $plan): Subscription {
+            Subscription::query()->where('artisan_id', $artisan->id)->lockForUpdate()->get();
+
+            $active = Subscription::query()
+                ->where('artisan_id', $artisan->id)
+                ->where('status', SubscriptionStatus::Active)
+                ->first();
+
+            if ($active) {
+                return $active->load('subscriptionPlan');
+            }
+
+            return Subscription::query()->create([
+                'artisan_id' => $artisan->id,
+                'subscription_plan_id' => $plan->id,
+                'status' => SubscriptionStatus::Active,
+                'starts_at' => now(),
+                'ends_at' => null,
+            ])->load('subscriptionPlan');
+        });
+    }
+
+    public function entitlementsFor(User $artisan): PlanEntitlements
+    {
+        $current = $this->currentFor($artisan);
+
+        if ($current?->status === SubscriptionStatus::Active) {
+            $current->loadMissing('subscriptionPlan');
+
+            return PlanEntitlements::fromPlan($current->subscriptionPlan);
+        }
+
+        return PlanEntitlements::free();
+    }
+
+    public function usageCount(User $artisan, string $resource): int
+    {
+        $profileId = $artisan->artisanProfile?->id;
+
+        return match ($resource) {
+            'services' => $profileId
+                ? ArtisanService::query()->where('artisan_profile_id', $profileId)->count()
+                : 0,
+            'locations' => $profileId
+                ? Location::query()->where('artisan_profile_id', $profileId)->count()
+                : 0,
+            'achievements' => $profileId
+                ? Achievement::query()->where('artisan_profile_id', $profileId)->count()
+                : 0,
+            'requests' => ServiceRequest::query()
+                ->where('artisan_id', $artisan->id)
+                ->where('created_at', '>=', now()->startOfMonth())
+                ->count(),
+            default => 0,
+        };
+    }
+
+    /**
+     * @return array<string, array{used: int, max: int|null}>
+     */
+    public function usageFor(User $artisan): array
+    {
+        $entitlements = $this->entitlementsFor($artisan);
+
+        return [
+            'services' => [
+                'used' => $this->usageCount($artisan, 'services'),
+                'max' => $entitlements->maxServices,
+            ],
+            'locations' => [
+                'used' => $this->usageCount($artisan, 'locations'),
+                'max' => $entitlements->maxLocations,
+            ],
+            'achievements' => [
+                'used' => $this->usageCount($artisan, 'achievements'),
+                'max' => $entitlements->maxAchievements,
+            ],
+            'requests_month' => [
+                'used' => $this->usageCount($artisan, 'requests'),
+                'max' => $entitlements->maxRequestsPerMonth,
+            ],
+        ];
+    }
+
+    /**
+     * @return list<int>
+     */
+    public function priorityPlanIds(): array
+    {
+        return SubscriptionPlan::query()
+            ->where('is_active', true)
+            ->get()
+            ->filter(fn (SubscriptionPlan $plan): bool => $plan->entitlements()->priorityListing)
+            ->pluck('id')
+            ->all();
     }
 }

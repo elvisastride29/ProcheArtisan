@@ -42,7 +42,12 @@ export class AdminApiService {
   }
 
   artisan(id: number) {
-    return this.http.get<{ artisan: AdminArtisan }>(`${environment.apiUrl}/admin/artisans/${id}`);
+    return this.http.get<{
+      artisan: AdminArtisan;
+      requests?: ClientServiceRequest[];
+      reviews?: ClientReview[];
+      subscription?: ArtisanSubscription | null;
+    }>(`${environment.apiUrl}/admin/artisans/${id}`);
   }
 
   verifyArtisan(id: number) {
@@ -74,7 +79,13 @@ export class AdminApiService {
   }
 
   client(id: number) {
-    return this.http.get<{ client: User; requests_count: number }>(`${environment.apiUrl}/admin/clients/${id}`);
+    return this.http.get<{
+      client: User;
+      requests_count: number;
+      reviews_count?: number;
+      requests?: ClientServiceRequest[];
+      reviews?: ClientReview[];
+    }>(`${environment.apiUrl}/admin/clients/${id}`);
   }
 
   updateClient(id: number, payload: Partial<Pick<User, 'first_name' | 'last_name' | 'phone' | 'account_status'>>) {
@@ -109,10 +120,28 @@ export class AdminApiService {
     return this.http.put<{ service: Service }>(`${environment.apiUrl}/admin/services/${id}`, payload);
   }
 
-  requests(status?: string) {
-    let params = new HttpParams().set('per_page', '50');
-    if (status) {
-      params = params.set('status', status);
+  requests(filters?: {
+    status?: string;
+    moderation_status?: string;
+    category_id?: number;
+    visibility?: string;
+    q?: string;
+  }) {
+    let params = new HttpParams().set('per_page', '200');
+    if (filters?.status) {
+      params = params.set('status', filters.status);
+    }
+    if (filters?.moderation_status) {
+      params = params.set('moderation_status', filters.moderation_status);
+    }
+    if (filters?.category_id) {
+      params = params.set('category_id', String(filters.category_id));
+    }
+    if (filters?.visibility) {
+      params = params.set('visibility', filters.visibility);
+    }
+    if (filters?.q) {
+      params = params.set('q', filters.q);
     }
     return this.http.get<{ requests: ClientServiceRequest[]; meta: Paginated<unknown>['meta'] }>(
       `${environment.apiUrl}/admin/requests`,
@@ -122,6 +151,20 @@ export class AdminApiService {
 
   request(id: number) {
     return this.http.get<{ request: ClientServiceRequest }>(`${environment.apiUrl}/admin/requests/${id}`);
+  }
+
+  approveRequest(id: number) {
+    return this.http.post<{ request: ClientServiceRequest }>(
+      `${environment.apiUrl}/admin/requests/${id}/approve`,
+      {},
+    );
+  }
+
+  rejectRequest(id: number, reason: string) {
+    return this.http.post<{ request: ClientServiceRequest }>(
+      `${environment.apiUrl}/admin/requests/${id}/reject`,
+      { reason },
+    );
   }
 
   reviews(moderation_status?: string) {
@@ -193,7 +236,7 @@ export class AdminApiService {
       notifications: AppNotification[];
       unread_count: number;
       meta: Paginated<unknown>['meta'];
-    }>(`${environment.apiUrl}/notifications`);
+    }>(`${environment.apiUrl}/notifications`, { params: new HttpParams().set('per_page', '100') });
   }
 
   unreadCount() {

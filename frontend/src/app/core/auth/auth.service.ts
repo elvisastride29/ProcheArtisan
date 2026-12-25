@@ -36,7 +36,7 @@ export class AuthService {
       .pipe(tap((res) => this.persist(res)));
   }
 
-  registerArtisan(payload: Record<string, string>) {
+  registerArtisan(payload: Record<string, string | number>) {
     return this.http
       .post<AuthResponse>(`${environment.apiUrl}/auth/register/artisan`, payload)
       .pipe(tap((res) => this.persist(res)));
@@ -74,12 +74,14 @@ export class AuthService {
     });
   }
 
-  sessionExpired(): void {
+  sessionExpired(returnUrl?: string | null): void {
     if (!this.token() && !this.user()) {
       return;
     }
     this.clearSession();
-    void this.router.navigate(['/login']);
+    void this.router.navigate(['/login'], {
+      queryParams: returnUrl && returnUrl !== '/' ? { redirect: returnUrl } : undefined,
+    });
   }
 
   clearSession(): void {
@@ -90,14 +92,60 @@ export class AuthService {
 
   refreshMe() {
     return this.http.get<{ user: User }>(`${environment.apiUrl}/auth/me`).pipe(
-      tap((res) => {
-        localStorage.setItem(USER_KEY, JSON.stringify(res.user));
-        this.userSignal.set(res.user);
-      }),
+      tap((res) => this.storeUser(res.user)),
     );
   }
 
+  updateMe(payload: { first_name: string; last_name: string; phone?: string | null }) {
+    return this.http.put<{ user: User; message: string }>(`${environment.apiUrl}/auth/me`, payload).pipe(
+      tap((res) => this.storeUser(res.user)),
+    );
+  }
+
+  updatePassword(payload: {
+    current_password: string;
+    password: string;
+    password_confirmation: string;
+  }) {
+    return this.http.put<{ message: string }>(`${environment.apiUrl}/auth/password`, payload);
+  }
+
+  heartbeat() {
+    return this.http.post<{ is_online: boolean; presence_label: string; last_seen_at: string | null }>(
+      `${environment.apiUrl}/auth/heartbeat`,
+      {},
+    );
+  }
+
+  acceptToken(token: string) {
+    localStorage.setItem(TOKEN_KEY, token);
+    return this.refreshMe();
+  }
+
+  exchangeGoogleCode(exchange: string) {
+    return this.http
+      .post<AuthResponse>(`${environment.apiUrl}/auth/google/exchange`, { exchange })
+      .pipe(tap((res) => this.persist(res)));
+  }
+
+  homeForUser(user = this.user()): string {
+    if (!user) {
+      return this.homeForRole();
+    }
+    if (user.role === 'artisan' && user.profile_complete === false) {
+      return '/artisan/profile';
+    }
+    if (user.role === 'client' && user.profile_complete === false) {
+      return '/client/dashboard';
+    }
+    return this.homeForRole(user.role);
+  }
+
   homeForRole(role = this.role()): string {
+    const user = this.userSignal();
+    if (role === 'artisan' && user?.profile_complete === false) {
+      return '/artisan/profile';
+    }
     switch (role) {
       case 'admin':
         return '/admin/dashboard';
@@ -112,8 +160,12 @@ export class AuthService {
 
   private persist(res: AuthResponse): void {
     localStorage.setItem(TOKEN_KEY, res.token);
-    localStorage.setItem(USER_KEY, JSON.stringify(res.user));
-    this.userSignal.set(res.user);
+    this.storeUser(res.user);
+  }
+
+  private storeUser(user: User): void {
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    this.userSignal.set(user);
   }
 
   private readUser(): User | null {

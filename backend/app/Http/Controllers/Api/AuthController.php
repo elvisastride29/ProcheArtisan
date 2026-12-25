@@ -8,16 +8,17 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterArtisanRequest;
 use App\Http\Requests\Auth\RegisterClientRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Http\Requests\Auth\UpdatePasswordRequest;
+use App\Http\Requests\Auth\UpdateProfileRequest;
 use App\Http\Resources\UserResource;
 use App\Services\AuthService;
+use App\Support\Presence;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-    public function __construct(private readonly AuthService $authService)
-    {
-    }
+    public function __construct(private readonly AuthService $authService) {}
 
     public function registerClient(RegisterClientRequest $request): JsonResponse
     {
@@ -60,6 +61,37 @@ class AuthController extends Controller
 
         return response()->json([
             'user' => UserResource::make($request->user()),
+        ]);
+    }
+
+    public function heartbeat(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $user->forceFill(['last_seen_at' => now()])->saveQuietly();
+
+        return response()->json(Presence::payload($user->last_seen_at));
+    }
+
+    public function updateMe(UpdateProfileRequest $request): JsonResponse
+    {
+        $user = $this->authService->updateProfile($request->user(), $request->validated());
+
+        return response()->json([
+            'user' => UserResource::make($user),
+            'message' => 'Profil mis à jour.',
+        ]);
+    }
+
+    public function updatePassword(UpdatePasswordRequest $request): JsonResponse
+    {
+        $this->authService->updatePassword(
+            $request->user(),
+            $request->validated('current_password'),
+            $request->validated('password'),
+        );
+
+        return response()->json([
+            'message' => 'Mot de passe mis à jour.',
         ]);
     }
 

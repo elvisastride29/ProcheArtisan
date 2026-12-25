@@ -1,40 +1,62 @@
-<main class="w-full min-h-screen flex items-center justify-center p-md bg-surface"><div class="flex flex-col w-full items-center justify-center py-6 px-4">
-<!-- Dynamic Ambient Glow Shapes -->
-<div class="relative w-full max-w-[500px] flex flex-col items-center">
-<div class="absolute -top-14 -left-14 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
-<div class="absolute -bottom-10 -right-10 w-64 h-64 bg-surface-variant/40 rounded-full blur-3xl pointer-events-none"></div>
-<!-- Centered Brand Identity Header -->
-<div class="flex flex-col items-center text-center mb-8 relative z-10">
-<a class="flex items-center gap-3 mb-5 group" routerLink="/">
-<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center shadow-md shadow-primary/20 text-on-primary">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">handyman</span>
-</div>
-<div class="flex flex-col text-left">
-<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-tight">ProcheArtisan</span>
-<span class="font-caption text-caption text-secondary uppercase tracking-widest">Réseau d'excellence certifié</span>
+<main class="w-full min-h-screen bg-surface">
+<div class="min-h-screen grid lg:grid-cols-2">
+<section class="relative hidden lg:block sticky top-0 h-screen overflow-hidden">
+<img alt="Motifs d’outils et métiers ProcheArtisan" class="auth-photo-login-pattern absolute inset-0 w-full h-full" src="/assets/login-pattern.jpg"/>
+<div class="auth-hero-overlay-pattern absolute inset-0"></div>
+<div class="relative z-10 h-screen flex flex-col justify-between p-8 xl:p-10 text-white">
+<a class="inline-flex items-center gap-3 shrink-0" routerLink="/">
+<app-brand-logo [compact]="true" svgClass="h-12 w-12 rounded-xl block shadow-md" />
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm tracking-tight leading-tight">ProcheArtisan</span>
+<span class="font-caption text-caption uppercase tracking-widest text-white/80">Réseau d'excellence certifié</span>
 </div>
 </a>
+<div class="auth-hero-copy max-w-md space-y-3">
+<p class="font-label-sm uppercase tracking-wider text-white/85">Savoir-faire local</p>
+<p class="font-headline-md text-headline-md font-bold leading-tight">Trouvez l’artisan de confiance des professionnels</p>
+<p class="font-body-md text-body-md text-white/90">Des professionnels vérifiés au Bénin, avec photo complète et carte CIP contrôlées par l’équipe ProcheArtisan.</p>
+</div>
+</div>
+</section>
+<section class="flex flex-col min-h-screen bg-surface">
+<div class="lg:hidden relative overflow-hidden">
+<img alt="Motifs d’outils et métiers ProcheArtisan" class="auth-photo-login-pattern-mobile absolute inset-0 w-full h-full" src="/assets/login-pattern.jpg"/>
+<div class="auth-hero-overlay-pattern absolute inset-0"></div>
+<div class="relative z-10 flex flex-col justify-between gap-6 p-5 text-white min-h-[280px] sm:min-h-[300px]">
+<a class="inline-flex items-center gap-3 shrink-0" routerLink="/">
+<app-brand-logo [compact]="true" svgClass="h-10 w-10 rounded-xl block shadow-md" />
+<span class="font-title text-title font-bold tracking-tight">ProcheArtisan</span>
+</a>
+<div class="auth-hero-copy max-w-md space-y-2">
+<p class="font-label-sm uppercase tracking-wider text-white/85">Savoir-faire local</p>
+<p class="font-headline-sm font-bold leading-tight">Trouvez l’artisan de confiance des professionnels</p>
+<p class="font-body-sm text-white/90">Des professionnels vérifiés au Bénin, avec photo complète et carte CIP contrôlées par l’équipe ProcheArtisan.</p>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center p-md sm:p-lg">
+<div class="w-full max-w-[460px] flex flex-col">
+<div class="lg:hidden flex flex-col items-center text-center mb-6">
+<p class="font-body-sm text-secondary">Réseau d'excellence certifié</p>
+</div>
+<div class="mb-6">
 <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-2">Bon retour sur ProcheArtisan</h1>
-<p class="font-body-md text-body-md text-secondary max-w-sm">
+<p class="font-body-md text-body-md text-secondary">
         Accédez à votre espace sécurisé pour gérer vos demandes ou votre vitrine professionnelle.
       </p>
 </div>
-<!-- Main Card Container -->
-<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl shadow-slate-900/5 p-6 sm:p-8 relative z-10">
-<!-- Profile Role Switcher Tabs -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl shadow-slate-900/5 p-6 sm:p-8">
 <div class="grid grid-cols-2 p-1 bg-surface-container-low rounded-lg mb-7" role="tablist">
-<button aria-selected="true" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-md font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm" [class]="tabClass('client')" (click)="tab = 'client'" id="tab-client" role="tab" type="button">
+<button [attr.aria-selected]="tab === 'client'" [class]="tabClass('client')" (click)="tab = 'client'" id="tab-client" role="tab" type="button">
 <span class="material-symbols-outlined text-lg">person</span>
 <span>Espace Client</span>
 </button>
-<button aria-selected="false" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-md font-label-md text-label-md transition-all duration-200 text-secondary hover:text-on-surface" [class]="tabClass('artisan')" (click)="tab = 'artisan'" id="tab-artisan" role="tab" type="button">
+<button [attr.aria-selected]="tab === 'artisan'" [class]="tabClass('artisan')" (click)="tab = 'artisan'" id="tab-artisan" role="tab" type="button">
 <span class="material-symbols-outlined text-lg">verified_user</span>
 <span>Espace Artisan</span>
 </button>
 </div>
-<!-- Authentication Form -->
 <form class="space-y-5" id="auth-form" [formGroup]="form" (ngSubmit)="submit()">
-<!-- Identifier Input (Email or Phone) -->
 <div class="space-y-1.5">
 <label class="block font-label-sm text-label-sm text-on-surface font-semibold" for="identifier">
             Identifiant
@@ -46,7 +68,6 @@
 <input class="w-full h-11 pl-11 pr-4 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface placeholder:text-secondary/60 focus:bg-surface-container-low/40 focus:outline-none focus:shadow-[0_0_0_2px_#006a42] transition-all" id="identifier" [placeholder]="tab === 'client' ? 'Adresse e-mail ou numéro de téléphone' : 'E-mail professionnel'" required type="email" formControlName="email"/>
 </div>
 </div>
-<!-- Password Input -->
 <div class="space-y-1.5">
 <div class="flex items-center justify-between">
 <label class="block font-label-sm text-label-sm text-on-surface font-semibold" for="password">
@@ -63,7 +84,6 @@
 </button>
 </div>
 </div>
-<!-- Options: Remember Me & Forgot Password -->
 <div class="flex items-center justify-between pt-1 text-sm">
 <label class="flex items-center gap-2.5 cursor-pointer select-none">
 <input class="w-4 h-4 rounded text-primary bg-surface-container-low focus:ring-primary focus:ring-offset-0 transition cursor-pointer" id="remember-me" type="checkbox"/>
@@ -73,14 +93,21 @@
             Mot de passe oublié ?
           </a>
 </div>
-<!-- Submit Button -->
 <button class="w-full h-12 bg-primary hover:bg-primary-container active:scale-[0.99] text-on-primary rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md shadow-primary/25 transition-all mt-6" id="submit-btn" type="submit" [disabled]="form.invalid || loading">
 <span>Se connecter</span>
 <span class="material-symbols-outlined text-lg">arrow_forward</span>
 </button>
 @if (error) { <p class="font-body-sm text-error">{{ error }}</p> }
 </form>
-<!-- Subtle Divider -->
+<div class="relative my-6">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full bg-surface-variant/60 h-[1px]"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="bg-surface-container-lowest px-3 font-caption text-caption uppercase text-secondary tracking-widest">ou</span>
+</div>
+</div>
+<app-google-auth-button [role]="tab" intent="login" [label]="tab === 'artisan' ? 'Connexion artisan avec Google' : 'Connexion client avec Google'" />
 <div class="relative my-7">
 <div class="absolute inset-0 flex items-center">
 <div class="w-full bg-surface-variant/60 h-[1px]"></div>
@@ -91,7 +118,6 @@
           </span>
 </div>
 </div>
-<!-- Registration Links -->
 <div class="text-center space-y-3">
 <p class="font-body-sm text-body-sm text-secondary">
           Vous n'avez pas encore de compte ?
@@ -108,7 +134,6 @@
 </div>
 </div>
 </div>
-<!-- Security & Trust Footer Banner -->
 <div class="flex items-center gap-2 mt-6 text-secondary/80">
 <span class="material-symbols-outlined text-base text-primary">lock</span>
 <span class="font-caption text-caption font-medium tracking-wide">
@@ -116,5 +141,7 @@
       </span>
 </div>
 </div>
+</div>
+</section>
 </div>
 </main>

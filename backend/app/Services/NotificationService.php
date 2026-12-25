@@ -19,6 +19,18 @@ class NotificationService
 
     public const REQUEST_CREATED = 'request.created';
 
+    public const REQUEST_AWAITING_MODERATION = 'request.awaiting_moderation';
+
+    public const REQUEST_MODERATION_APPROVED = 'request.moderation_approved';
+
+    public const REQUEST_MODERATION_REJECTED = 'request.moderation_rejected';
+
+    public const REQUEST_AVAILABLE = 'request.available';
+
+    public const REQUEST_AVAILABLE_PREMIUM = 'request.available_premium';
+
+    public const REQUEST_INTERESTED = 'request.interested';
+
     public const REQUEST_ACCEPTED = 'request.accepted';
 
     public const REQUEST_REJECTED = 'request.rejected';
@@ -32,6 +44,8 @@ class NotificationService
     public const REVIEW_CREATED = 'review.created';
 
     public const SUBSCRIPTION_EXPIRED = 'subscription.expired';
+
+    public const MESSAGE_RECEIVED = 'message.received';
 
     public function notify(User $user, string $type, string $title, string $body, array $data = []): Notification
     {

@@ -1,0 +1,492 @@
+<main class="w-full pt-16 bg-surface min-h-screen home-page">
+<div class="flex flex-col w-full">
+
+<section class="relative overflow-hidden bg-surface pb-14 pt-10 md:pt-16 md:pb-20">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl"></div>
+    <div class="absolute top-20 right-0 w-80 h-80 rounded-full bg-tertiary/8 blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div class="lg:col-span-6 flex flex-col home-hero-copy">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 text-primary mb-5">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider">Le réseau d’artisans de référence au Bénin</span>
+        </div>
+
+        <h1 class="font-display text-[34px] leading-[42px] sm:text-display text-on-surface mb-5 tracking-tight">
+          Trouvez le bon artisan,<br class="hidden sm:inline"/>
+          <span class="text-primary">près de chez vous.</span>
+        </h1>
+
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 leading-relaxed">
+          Plombier, électricien, frigoriste, menuisier, peintre… des professionnels vérifiés, notés par vos voisins, à Cotonou, Calavi, Porto-Novo et partout au Bénin.
+        </p>
+
+        <form class="w-full bg-surface-container-lowest rounded-2xl shadow-lg p-2.5 sm:p-3 mb-5 border border-outline-variant/30" data-on-submit="goSearch">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-stretch">
+            <label class="md:col-span-5 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-low">
+              <span class="material-symbols-outlined text-primary">home_repair_service</span>
+              <span class="flex flex-col flex-1 min-w-0">
+                <span class="font-caption text-caption text-secondary uppercase tracking-wider">Métier ou service</span>
+                <input class="bg-transparent font-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="service-query" name="q" placeholder="Climatisation, plomberie…" type="text" name="q"/>
+              </span>
+            </label>
+            <label class="md:col-span-4 flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-low">
+              <span class="material-symbols-outlined text-secondary">location_on</span>
+              <span class="flex flex-col flex-1 min-w-0">
+                <span class="font-caption text-caption text-secondary uppercase tracking-wider">Localisation</span>
+                <input class="bg-transparent font-label-md text-on-surface placeholder:text-secondary/60 focus:outline-none w-full" id="location-query" name="city" placeholder="Cotonou, Calavi…" type="text" name="city"/>
+              </span>
+            </label>
+            <div class="md:col-span-3">
+              <button class="w-full h-full min-h-12 bg-primary hover:bg-primary-container text-on-primary font-label-md rounded-xl inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all active:scale-[0.98]" type="submit">
+                <span class="material-symbols-outlined text-xl">search</span>
+                <span>Rechercher</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="font-caption text-caption text-secondary">Villes actives :</span>
+          <template data-list="cities" data-item="place">
+            <button type="button" class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-label-sm font-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors" data-on-click="searchCity-place"><span data-text="place"></span></button>
+          </template>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+            <span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <span>Artisans vérifiés</span>
+          </div>
+          <div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+            <span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">handshake</span>
+            <span>Mise en relation directe</span>
+          </div>
+          <div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+            <span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">payments</span>
+            <span>Sans commission sur vos devis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative">
+        <div class="relative max-w-md mx-auto lg:max-w-none lg:ml-6">
+          <div class="relative rounded-3xl overflow-hidden shadow-lg aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] max-h-[540px]">
+            <img class="w-full h-full object-cover object-top" alt="Menuisier mesurant une planche dans son atelier" data-bind="src:heroImage"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b1c30]/75 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 right-24 sm:right-4">
+              <p class="inline-flex max-w-full px-3 py-1.5 rounded-full bg-[#0b1c30]/70 text-white font-label-sm font-semibold backdrop-blur-sm">
+                Un menuisier à l’atelier
+              </p>
+            </div>
+            <div class="absolute bottom-5 left-5 right-5 text-white hidden sm:block pointer-events-none">
+              <p class="font-body-sm text-white/90 drop-shadow-sm">Des visages, un métier, près de chez vous</p>
+              
+                <div class="mt-3 flex items-center gap-3" data-if="heroAvatars-.length">
+                  <div class="flex -space-x-2">
+                    <template data-list="heroAvatars" data-item="avatar">
+                      <img class="w-8 h-8 rounded-full border-2 border-white object-cover bg-primary" data-on-load="onPhotoLoad-event-avatar" data-on-error="onPhotoError-event-avatar" data-bind="src:photoSrc-avatar alt:avatar.display_name"/>
+                    </template>
+                  </div>
+                  <span class="font-caption text-white/85"><span data-text="totalArtisans"></span> profils vérifiés</span>
+                </div>
+              
+            </div>
+          </div>
+
+          <div class="hidden sm:block absolute -left-3 lg:-left-8 top-7 home-float bg-surface-container-lowest rounded-2xl shadow-md px-3.5 py-3 border border-outline-variant/30">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+              </span>
+              <div>
+                <p class="font-label-sm font-bold text-on-surface">Identité contrôlée</p>
+                <p class="font-caption text-secondary">Dossier validé par l’équipe</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute right-3 sm:-right-2 lg:-right-3 top-16 sm:top-24 home-float home-float-delay bg-surface-container-lowest rounded-2xl shadow-md px-3.5 py-3 border border-outline-variant/30">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              </span>
+              <div>
+                <p class="font-label-md font-bold text-on-surface"><span data-text="ratingSummary"></span>/5</p>
+                <p class="font-caption text-secondary">Note moyenne réelle</p>
+              </div>
+            </div>
+          </div>
+
+          
+            <a class="hidden sm:block absolute left-3 sm:-left-2 lg:-left-6 bottom-16 sm:bottom-20 w-[min(100%-1.5rem,260px)] home-float bg-surface-container-lowest rounded-2xl shadow-lg p-2.5 border border-outline-variant/30 hover:shadow-xl transition-shadow" data-if="featuredArtisan" data-bind="href:artisans-featured.id">
+              <div class="flex items-center gap-2.5">
+                <img class="w-12 h-12 rounded-xl object-cover bg-primary shrink-0" data-on-load="onPhotoLoad-event-featured" data-on-error="onPhotoError-event-featured" data-bind="src:photoSrc-featured alt:featured.display_name"/>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <p class="font-label-sm font-bold text-on-surface truncate"><span data-text="featured.display_name"></span></p>
+                    
+                      <span class="shrink-0 px-1.5 py-0.5 rounded-md bg-primary text-on-primary font-caption font-semibold" data-if="featured.is_premium">Premium</span>
+                    
+                  </div>
+                  <p class="font-caption text-secondary truncate"><span data-text="featured.category.name-or-Artisan"></span> · <span data-text="locationLabel-featured"></span></p>
+                  <p class="font-caption text-on-surface inline-flex items-center gap-0.5">
+                    <span class="material-symbols-outlined text-amber-500 text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span data-text="ratingLabel-featured.rating_average"></span> · <span data-text="featured.reviews_count"></span> avis
+                  </p>
+                </div>
+              </div>
+            </a>
+          
+
+          
+            <div class="absolute right-4 bottom-4 bg-surface-container-lowest rounded-full shadow-md px-3 py-1.5 inline-flex items-center gap-2 border border-outline-variant/30" data-if="onlineCount-gt-0">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="home-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+              </span>
+              <span class="font-label-sm text-on-surface"><span data-text="onlineCount"></span> en ligne maintenant</span>
+            </div>
+          
+        </div>
+        
+          <a class="sm:hidden mt-4 flex items-center gap-3 bg-surface-container-lowest rounded-2xl shadow-md p-3 border border-outline-variant/30" data-if="featuredArtisan" data-bind="href:artisans-featured.id">
+            <img class="w-14 h-14 rounded-xl object-cover bg-primary shrink-0" data-on-load="onPhotoLoad-event-featured" data-on-error="onPhotoError-event-featured" data-bind="src:photoSrc-featured alt:featured.display_name"/>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="font-label-md font-bold text-on-surface truncate"><span data-text="featured.display_name"></span></p>
+                
+                  <span class="shrink-0 px-1.5 py-0.5 rounded-md bg-primary text-on-primary font-caption font-semibold" data-if="featured.is_premium">Premium</span>
+                
+              </div>
+              <p class="font-caption text-secondary truncate"><span data-text="featured.category.name-or-Artisan"></span> · <span data-text="locationLabel-featured"></span></p>
+              <p class="font-caption text-on-surface inline-flex items-center gap-0.5">
+                <span class="material-symbols-outlined text-amber-500 text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span data-text="ratingLabel-featured.rating_average"></span> · <span data-text="featured.reviews_count"></span> avis
+              </p>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-20 bg-surface-container-lowest" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="text-primary font-label-sm uppercase tracking-wider mb-2">Services professionnels</p>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Quel métier recherchez-vous ?</h2>
+      </div>
+      <a class="inline-flex items-center gap-1 text-primary font-label-md group" href="/search">
+        <span>Voir tous les métiers</span>
+        <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      <template data-list="categories" data-item="category">
+        <button type="button" class="home-card text-left group p-5 rounded-2xl bg-surface border border-outline-variant/25 hover:border-primary/30 hover:shadow-md transition-all" data-on-click="searchCategory-category" data-bind="style.--d:i-times-60-plus-ms">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-on-primary flex items-center justify-center mb-4 transition-colors">
+            <span class="material-symbols-outlined text-2xl"><span data-text="categoryIcon-category.slug"></span></span>
+          </div>
+          <h3 class="font-title text-title text-on-surface font-semibold mb-1 group-hover:text-primary transition-colors"><span data-text="category.name"></span></h3>
+          <p class="font-body-sm text-secondary leading-relaxed line-clamp-2"><span data-text="category.description-or-Professionnels-vérifiés-près-de-chez-vous."></span></p>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section id="demandes-recentes" class="w-full py-14 md:py-20 bg-surface" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div class="max-w-2xl">
+        <p class="text-primary font-label-sm uppercase tracking-wider font-semibold mb-2">Demandes récentes</p>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Artisan, trouvez votre prochain travail</h2>
+        <p class="font-body-md text-secondary mt-3 leading-relaxed">
+          Consultez les besoins publiés par les clients et positionnez-vous sur ceux qui correspondent à vos compétences.
+        </p>
+      </div>
+      <a class="inline-flex items-center gap-2 font-label-md text-primary shrink-0" data-bind="href:allRequestsLink queryParams:allRequestsQuery">
+        <span>Voir toutes les demandes</span>
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+
+    
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" data-if="not-requestsLoaded">
+        <template data-list="1-2-3" data-item="n">
+          <div class="h-80 rounded-2xl bg-surface-container-lowest animate-pulse"></div>
+        </template>
+      </div>
+    
+
+    
+      <p class="font-body-md text-error" data-if="requestsLoaded-and-requestsError"><span data-text="requestsError"></span></p>
+    
+
+    
+      <div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/30 p-8 text-center" data-if="requestsLoaded-and-not-requestsError-and-recentRequests.length-is-0">
+        <span class="material-symbols-outlined text-[36px] text-primary">work</span>
+        <p class="font-title text-on-surface mt-3 mb-2">Aucune demande ouverte pour le moment.</p>
+        <p class="font-body-md text-secondary mb-5">Dès qu’un client publie un besoin, il apparaîtra ici pour les artisans concernés.</p>
+        <a class="inline-flex h-11 px-5 items-center rounded-xl bg-primary text-on-primary font-label-md" href="/devenir-artisan">Devenir artisan</a>
+      </div>
+    
+
+    
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch" data-if="requestsLoaded-and-recentRequests.length">
+        <template data-list="recentRequests" data-item="request">
+          <article class="home-card bg-surface-container-lowest rounded-2xl border border-outline-variant/25 hover:border-primary/25 hover:shadow-lg transition-all overflow-hidden flex flex-col" data-bind="style.--d:i-times-70-plus-ms">
+            <div class="relative h-40 bg-surface-container">
+              
+                <img class="w-full h-full object-cover" data-if="requestPhoto-request" data-bind="src:photo alt:request.title"/>
+              
+                <div class="w-full h-full flex items-center justify-center bg-primary/8 text-primary" data-unless="requestPhoto-request">
+                  <span class="material-symbols-outlined text-[40px]">handyman</span>
+                </div>
+              
+              <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-caption font-semibold">
+                <span data-text="request.service.category.name-or-request.service.name-or-Demande-ouverte"></span>
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="font-title text-on-surface font-bold mb-2 line-clamp-2"><span data-text="request.title"></span></h3>
+              <p class="font-body-sm text-secondary leading-relaxed line-clamp-3 mb-4"><span data-text="requestExcerpt-request"></span></p>
+              <div class="mt-auto space-y-2 mb-4">
+                <p class="font-caption text-on-surface-variant inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+                  <span class="truncate"><span data-text="requestLocation-request"></span></span>
+                </p>
+                <p class="font-caption text-on-surface-variant inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary">event</span>
+                  <span><span data-text="request.preferred_date-request.preferred_date-date-d-MMM-y-Date-à-convenir"></span></span>
+                </p>
+                <p class="font-caption text-on-surface-variant inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+                  <span>Publiée le <span data-text="request.created_at-date-d-MMM-y"></span></span>
+                </p>
+              </div>
+              <a class="w-full h-11 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md inline-flex items-center justify-center gap-1.5 transition-colors" data-bind="href:requestLink-request queryParams:requestQuery-request">
+                Consulter la demande
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </template>
+      </div>
+    
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-20 bg-primary home-steps-section" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+      <span class="px-3 py-1 rounded-full bg-white/15 text-on-primary font-label-sm font-semibold uppercase tracking-wider">Simple et clair</span>
+      <h2 class="font-headline-lg text-headline-lg text-on-primary mt-3">Trouvez un artisan en trois étapes</h2>
+      <p class="font-body-lg text-on-primary/85 mt-3">Sans frais cachés. Vous comparez, vous contactez, vous convenez du chantier en direct.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 items-stretch">
+      <div class="home-card home-steps-card rounded-2xl bg-surface-container-lowest p-6 md:p-7 flex flex-col min-h-[240px] hover:-translate-y-1 hover:shadow-lg transition-all">
+        <div class="w-11 h-11 rounded-xl bg-primary text-on-primary font-headline-sm font-bold flex items-center justify-center mb-5">1</div>
+        <h3 class="font-headline-sm text-on-surface mb-2">Recherchez</h3>
+        <p class="font-body-md text-secondary leading-relaxed flex-1">Choisissez un métier et une ville. Les profils Premium apparaissent en priorité dans votre quartier.</p>
+      </div>
+      <div class="home-card home-steps-card rounded-2xl bg-surface-container-lowest p-6 md:p-7 flex flex-col min-h-[240px] hover:-translate-y-1 hover:shadow-lg transition-all" style="--d: 80ms">
+        <div class="w-11 h-11 rounded-xl bg-primary text-on-primary font-headline-sm font-bold flex items-center justify-center mb-5">2</div>
+        <h3 class="font-headline-sm text-on-surface mb-2">Comparez</h3>
+        <p class="font-body-md text-secondary leading-relaxed flex-1">Consultez le portfolio, les zones d’intervention et les avis laissés après de vrais chantiers.</p>
+      </div>
+      <div class="home-card home-steps-card rounded-2xl bg-surface-container-lowest p-6 md:p-7 flex flex-col min-h-[240px] hover:-translate-y-1 hover:shadow-lg transition-all" style="--d: 160ms">
+        <div class="w-11 h-11 rounded-xl bg-primary text-on-primary font-headline-sm font-bold flex items-center justify-center mb-5">3</div>
+        <h3 class="font-headline-sm text-on-surface mb-2">Contactez</h3>
+        <p class="font-body-md text-secondary leading-relaxed flex-1">Envoyez votre demande ou appelez. Le règlement se fait 100&nbsp;% entre vous et l’artisan.</p>
+      </div>
+      <a class="home-card home-steps-card rounded-2xl bg-[#0b1c30] p-6 md:p-7 flex flex-col min-h-[240px] hover:-translate-y-1 hover:shadow-lg transition-all text-white" style="--d: 220ms" href="/search">
+        <div class="w-11 h-11 rounded-xl bg-primary text-on-primary font-headline-sm font-bold flex items-center justify-center mb-5">
+          <span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+        </div>
+        <h3 class="font-headline-sm mb-2">C’est parti</h3>
+        <p class="font-body-md text-white/75 leading-relaxed flex-1">Parcourez l’annuaire et trouvez un professionnel vérifié près de chez vous.</p>
+        <span class="mt-5 font-label-md font-semibold text-primary-fixed inline-flex items-center gap-1">Rechercher un artisan</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="artisans-disponibles" class="w-full py-14 md:py-20 bg-surface-container-lowest" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="text-primary font-label-sm uppercase tracking-wider font-semibold mb-2">En ce moment</p>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Artisans disponibles actuellement</h2>
+        <p class="font-body-md text-secondary mt-2 max-w-xl">Les profils Premium actifs apparaissent en premier, avec leur vraie note, leur zone et leur statut en ligne.</p>
+      </div>
+      <a class="inline-flex items-center gap-2 font-label-md text-primary" href="/search">
+        <span>Voir tous les artisans</span>
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+
+    
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5" data-if="not-artisansLoaded">
+        <template data-list="1-2-3-4" data-item="n">
+          <div class="h-64 rounded-2xl bg-surface animate-pulse"></div>
+        </template>
+      </div>
+    
+
+    
+      <p class="font-body-md text-error" data-if="artisansLoaded-and-artisansError"><span data-text="artisansError"></span></p>
+    
+
+    
+      <div class="rounded-2xl bg-surface border border-outline-variant/30 p-8 text-center" data-if="artisansLoaded-and-not-artisansError-and-artisans.length-is-0">
+        <p class="font-title text-on-surface mb-2">Aucun artisan n’est encore visible.</p>
+        <p class="font-body-md text-secondary mb-5">Dès qu’un profil vérifié est en ligne, il apparaîtra ici.</p>
+        <a class="inline-flex h-11 px-5 items-center rounded-xl bg-primary text-on-primary font-label-md" href="/search">Parcourir l’annuaire</a>
+      </div>
+    
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+      <template data-list="artisans" data-item="a">
+        <a class="home-card home-card-link group bg-surface rounded-2xl border border-outline-variant/25 hover:border-primary/25 hover:shadow-lg transition-all overflow-hidden flex flex-col" data-bind="style.--d:i-times-70-plus-ms href:artisans-a.id aria-label:Voir-le-profil-de-plus-a.display_name">
+          <div class="relative h-36 bg-surface-container">
+            <img class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-on-load="onPhotoLoad-event-a" data-on-error="onPhotoError-event-a" data-bind="src:photoSrc-a alt:a.display_name"/>
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-caption font-semibold" data-if="a.is_premium">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                  Premium
+                </span>
+              
+              
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-caption font-semibold" data-if="a.is_online">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  En ligne
+                </span>
+              
+            </div>
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <h3 class="font-title text-on-surface font-bold truncate"><span data-text="a.display_name"></span></h3>
+              <div class="inline-flex items-center gap-0.5 shrink-0">
+                <span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="font-label-sm font-bold"><span data-text="ratingLabel-a.rating_average"></span></span>
+              </div>
+            </div>
+            <p class="font-label-sm text-secondary truncate mb-2"><span data-text="a.category.name-or-Artisan"></span></p>
+            <p class="font-caption text-on-surface-variant inline-flex items-center gap-1 mb-3">
+              <span class="material-symbols-outlined text-sm">location_on</span>
+              <span class="truncate"><span data-text="locationLabel-a"></span></span>
+            </p>
+            
+              <div class="flex flex-wrap gap-1 mb-3" data-if="specialties-a-.length">
+                <template data-list="specialties-a" data-item="tag">
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container-low text-secondary font-caption"><span data-text="tag"></span></span>
+                </template>
+              </div>
+            
+            <p class="font-caption text-secondary mb-4"><span data-text="a.reviews_count"></span> avis · <span data-text="a.presence_label-or-Hors-ligne"></span></p>
+            <div class="mt-auto">
+              <span class="w-full h-10 rounded-xl bg-surface-container-low group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-md inline-flex items-center justify-center gap-1 transition-colors">
+                Voir le profil
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-20 bg-surface" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <p class="text-primary font-label-sm uppercase tracking-wider mb-3">Confiance &amp; sécurité</p>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Pourquoi faire appel à ProcheArtisan ?</h2>
+        <p class="font-body-lg text-secondary mb-6 leading-relaxed">
+          Nous retirons l’incertitude de vos travaux. Chaque profil publié a été contrôlé. Vous parlez ensuite directement à l’artisan.
+        </p>
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/25 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-headline-md font-bold">
+            <span data-text="totalArtisans-or"></span>
+          </div>
+          <div>
+            <p class="font-title text-on-surface font-bold">Artisans vérifiés visibles</p>
+            <p class="font-body-sm text-secondary">Données réelles de l’annuaire, mises à jour en continu.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/25">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined">verified_user</span>
+          </div>
+          <h3 class="font-title text-on-surface font-bold mb-1">Artisans contrôlés</h3>
+          <p class="font-body-sm text-secondary leading-relaxed">Pièce d’identité, photo et qualifications vérifiées avant mise en ligne.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/25">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined">photo_library</span>
+          </div>
+          <h3 class="font-title text-on-surface font-bold mb-1">Portfolio de chantiers</h3>
+          <p class="font-body-sm text-secondary leading-relaxed">Réalisations publiées par l’artisan pour juger le niveau de finition.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/25">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined">reviews</span>
+          </div>
+          <h3 class="font-title text-on-surface font-bold mb-1">Avis après prestation</h3>
+          <p class="font-body-sm text-secondary leading-relaxed">Les notes viennent de clients ayant réellement passé une demande.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/25">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined">near_me</span>
+          </div>
+          <h3 class="font-title text-on-surface font-bold mb-1">Recherche par quartier</h3>
+          <p class="font-body-sm text-secondary leading-relaxed">Moins de trajet, des interventions plus rapides dans votre commune.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full py-14 md:py-16 bg-surface-container-low" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="relative rounded-3xl bg-[#213145] text-white overflow-hidden px-6 py-10 md:px-12 md:py-14">
+      <div class="absolute -right-16 -top-16 w-56 h-56 bg-primary/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm font-bold uppercase tracking-wider mb-4">Espace artisans</p>
+          <h2 class="font-headline-lg text-headline-lg font-bold mb-3">Vous êtes artisan ? Gagnez en visibilité.</h2>
+          <p class="font-body-lg text-white/80 max-w-2xl leading-relaxed mb-5">
+            Créez votre vitrine, recevez des demandes qualifiées et gardez 100&nbsp;% de vos honoraires. Formule Gratuite ou Premium à 2&nbsp;900 FCFA / mois.
+          </p>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-white/75 font-body-sm">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-primary-fixed text-lg">check</span>Inscription sans engagement</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-primary-fixed text-lg">check</span>Contact direct</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-primary-fixed text-lg">check</span>Mise en avant Premium</span>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <a class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-primary hover:bg-primary-container text-on-primary font-label-md rounded-xl font-bold shadow-md hover:shadow-lg transition-all" href="/devenir-artisan">
+            <span class="material-symbols-outlined">person_add</span>
+            Devenir artisan
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>

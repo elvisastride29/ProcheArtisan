@@ -31,10 +31,17 @@ export class ArtisanPublicPageComponent implements OnInit {
   }
 
   askService(): void {
-    if (this.auth.role() === 'client') {
-      void this.router.navigate(['/client/requests']);
+    if (!this.artisan) {
       return;
     }
-    void this.router.navigate(['/login']);
+    if (this.auth.role() === 'client') {
+      void this.router.navigate(['/client/requests/new'], {
+        queryParams: { artisan: this.artisan.id },
+      });
+      return;
+    }
+    void this.router.navigate(['/login'], {
+      queryParams: { tab: 'client', redirect: `/client/requests/new?artisan=${this.artisan.id}` },
+    });
   }
 }

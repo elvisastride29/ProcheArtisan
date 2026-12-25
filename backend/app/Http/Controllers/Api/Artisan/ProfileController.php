@@ -12,9 +12,7 @@ use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
-    public function __construct(private readonly ArtisanProfileService $profiles)
-    {
-    }
+    public function __construct(private readonly ArtisanProfileService $profiles) {}
 
     public function show(Request $request): JsonResponse
     {
@@ -36,8 +34,9 @@ class ProfileController extends Controller
     {
         $profile = $this->profiles->create(
             $request->user(),
-            $request->safe()->except('photo'),
+            $request->safe()->except(['photo', 'cip_photo']),
             $request->file('photo'),
+            $request->file('cip_photo'),
         );
 
         return response()->json([
@@ -49,8 +48,9 @@ class ProfileController extends Controller
     {
         $profile = $this->profiles->update(
             $request->user(),
-            $request->safe()->except('photo'),
+            $request->safe()->except(['photo', 'cip_photo']),
             $request->file('photo'),
+            $request->file('cip_photo'),
         );
 
         return response()->json([

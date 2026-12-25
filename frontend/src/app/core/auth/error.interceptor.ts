@@ -13,7 +13,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       const skipSessionClear =
         /\/auth\/(login|logout|register|forgot-password|reset-password)/.test(req.url);
       if (error.status === 401 && !skipSessionClear) {
-        auth.sessionExpired();
+        const returnUrl = router.url.startsWith('/login') ? undefined : router.url;
+        auth.sessionExpired(returnUrl);
       }
       if (error.status === 503 && !router.url.startsWith('/maintenance')) {
         void router.navigate(['/maintenance']);

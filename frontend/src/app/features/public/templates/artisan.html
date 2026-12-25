@@ -15,6 +15,7 @@
 <!-- Portrait Avatar with verification ring -->
 <div class="relative shrink-0 rounded-2xl p-1 bg-surface-container-lowest shadow-md">
 <img class="w-32 h-32 md:w-40 md:h-40 rounded-xl object-cover" data-alt="Close-up professional portrait of Koffi Mensah, a charismatic 38-year-old Beninese master electrician in clean navy blue work attire with safety collar, warm confident smile, natural studio lighting, clean soft background, hyper-realistic, 8k" [src]="artisan.photo_url || placeholderPhoto"/>
+<span class="absolute top-2 left-2 w-3.5 h-3.5 rounded-full ring-2 ring-white" [class.bg-emerald-500]="artisan.is_online" [class.bg-slate-300]="!artisan.is_online" [title]="artisan.presence_label || 'Hors ligne'"></span>
 <div class="absolute -bottom-2 -right-2 bg-primary text-on-primary rounded-full p-1.5 shadow flex items-center justify-center ring-4 ring-surface-container-lowest" title="Identité et qualifications vérifiées">
 <span class="material-symbols-outlined text-title" style="font-variation-settings: 'FILL' 1;">verified</span>
 </div>
@@ -26,12 +27,24 @@
 <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">shield</span>
                 Artisan Vérifié ProcheArtisan
               </span>
+@if (artisan.is_premium) {
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary text-on-primary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                Premium
+              </span>
+}
+@if (artisan.certified_reviews) {
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-caption font-caption bg-surface-container-high text-on-surface-variant">
+                Avis clients certifiés
+              </span>
+}
 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-caption font-caption bg-surface-container-high text-on-surface-variant">
                 Diplômé d'État &amp; Certifié
               </span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">{{ artisan.display_name }}</h1>
 <p class="font-title text-title text-secondary font-medium">{{ artisan.category?.name }}</p>
+<p class="font-label-sm text-label-sm font-semibold" [class.text-emerald-700]="artisan.is_online" [class.text-on-surface-variant]="!artisan.is_online">{{ artisan.presence_label || 'Hors ligne' }}</p>
 <!-- Quick Meta Tags -->
 <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
 <div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
@@ -57,10 +70,17 @@
 <span class="material-symbols-outlined text-title">flash_on</span>
 <span>Demander une prestation</span>
 </button>
-<a class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors cursor-pointer" [href]="'tel:' + (artisan.contact_phone || '')">
+@if (artisan.contact_phone) {
+<a class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors cursor-pointer" [href]="'tel:' + artisan.contact_phone">
 <span class="material-symbols-outlined text-title">call</span>
 <span>Contacter l'artisan</span>
 </a>
+} @else {
+<button class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors cursor-pointer" type="button" (click)="askService()">
+<span class="material-symbols-outlined text-title">mail</span>
+<span>Envoyer une demande</span>
+</button>
+}
 </div>
 <div class="flex items-center justify-start lg:justify-end gap-1.5 text-on-surface-variant font-caption text-caption">
 <span class="material-symbols-outlined text-body-sm text-primary">verified_user</span>

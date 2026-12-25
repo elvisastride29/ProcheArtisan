@@ -1,612 +1,406 @@
-<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop flex items-center justify-between"><a class="flex items-center gap-xs"   routerLink="/login"><img alt="Brand logo. - Primary color: #0d8a58
-- Font: plusJakartaSans
-- Mode: light
-- Roundness: rounded-md
-" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X6ser3HsQSZUq2I80XTEPCNoDRVPo9LoBf7a03-SKbGoFvjtukOnj41Pyrfy8TxFBLohJVdnaMNaav5mUXzTIGIUVXu0pvJjD6hXu6uz5fNw4_cmaGkhZoMjyWm7YOW3EmVY5bFLIYNU1l0eQJMj5vENw4iCMyb2dctMiXmXoBXqxg16RDMZRWz9zJURyELJqfaFoaffnce1G7Dik05xjXEGzrDAqgRKxnJF6Sh1yYr_DC2VVeDIL3_Jg"/><span class="font-title text-title text-on-surface tracking-tight">ProcheArtisan</span></a><div class="flex items-center gap-md"><span class="hidden sm:inline font-body-sm text-body-sm text-on-surface-variant">Déjà inscrit ?</span><nav class="flex items-center" data-active-classes="bg-primary text-on-primary font-label-md text-label-md rounded-lg"><a class="font-label-md text-label-md text-primary hover:bg-surface-container-low hover:text-on-surface px-md py-xs rounded-lg transition-colors"   routerLink="/login">Se connecter</a></nav><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header>
-<main class="w-full pt-16 bg-background flex-1 flex flex-col"><div class="flex flex-col w-full">
-<!-- Progress Header Banner -->
-<section class="w-full bg-surface-container-lowest shadow-sm">
-<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop py-lg">
-<!-- Stepper Progress Header -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-md">
-<div>
-<div class="flex items-center gap-xs">
-<span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
-<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-<span id="step-badge">Étape {{ step }} sur 5</span>
-</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Inscription réservée aux professionnels</span>
-</div>
-<h1 class="font-headline-sm text-headline-sm text-on-surface mt-xxs" id="page-title-context">Configuration de votre activité</h1>
-</div>
-<div class="flex items-center gap-sm">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Progression globale</span>
-<span class="font-title text-title text-primary font-bold" id="progress-percentage-label">{{ step * 20 }}%</span>
-</div>
-</div>
-<!-- Linear Progress Bar Indicator -->
-<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden mb-lg">
-<div class="bg-primary h-full transition-all duration-300 ease-out" id="progress-bar-fill" [style.width.%]="step * 20"></div>
-</div>
-<!-- Interactive Step Tabs -->
-<div class="grid grid-cols-2 sm:grid-cols-5 gap-xs md:gap-sm" id="stepper-nav">
-<!-- Step 1 Tab -->
-<button class="step-pill flex items-center gap-xs p-xs md:p-sm rounded-lg text-left transition-all bg-surface-container-low hover:bg-surface-container" data-step="1" (click)="goToStep(1)" type="button">
-<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px]">check</span>
-</div>
-<div class="min-w-0">
-<p class="font-caption text-caption text-on-surface-variant truncate">Étape 1</p>
-<p class="font-label-md text-label-md text-on-surface truncate font-medium">Votre compte</p>
-</div>
-</button>
-<!-- Step 2 Tab (Active) -->
-<button class="step-pill flex items-center gap-xs p-xs md:p-sm rounded-lg text-left transition-all bg-surface-container-low" data-step="2" (click)="goToStep(2)" type="button">
-<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">2</div>
-<div class="min-w-0">
-<p class="font-caption text-caption text-primary font-semibold truncate">En cours</p>
-<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Votre activité</p>
-</div>
-</button>
-<!-- Step 3 Tab -->
-<button class="step-pill flex items-center gap-xs p-xs md:p-sm rounded-lg text-left transition-all bg-surface-container-lowest hover:bg-surface-container-low" data-step="3" (click)="goToStep(3)" type="button">
-<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">3</div>
-<div class="min-w-0">
-<p class="font-caption text-caption text-on-surface-variant truncate">À suivre</p>
-<p class="font-label-md text-label-md text-on-surface-variant truncate">Vos services</p>
-</div>
-</button>
-<!-- Step 4 Tab -->
-<button class="step-pill flex items-center gap-xs p-xs md:p-sm rounded-lg text-left transition-all bg-surface-container-lowest hover:bg-surface-container-low" data-step="4" (click)="goToStep(4)" type="button">
-<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">4</div>
-<div class="min-w-0">
-<p class="font-caption text-caption text-on-surface-variant truncate">À suivre</p>
-<p class="font-label-md text-label-md text-on-surface-variant truncate">Votre zone</p>
-</div>
-</button>
-<!-- Step 5 Tab -->
-<button class="step-pill flex items-center gap-xs p-xs md:p-sm rounded-lg text-left transition-all bg-surface-container-lowest hover:bg-surface-container-low col-span-2 sm:col-span-1" data-step="5" (click)="goToStep(5)" type="button">
-<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">5</div>
-<div class="min-w-0">
-<p class="font-caption text-caption text-on-surface-variant truncate">À suivre</p>
-<p class="font-label-md text-label-md text-on-surface-variant truncate">Finalisation</p>
-</div>
-</button>
-</div>
-</div>
+<main class="w-full min-h-screen bg-surface">
+<div class="min-h-screen grid lg:grid-cols-[minmax(280px,38%)_1fr]">
+<section class="relative hidden lg:block min-h-screen sticky top-0 h-screen overflow-hidden">
+  <img alt="Charpentier sur un chantier, marteau à la main" class="auth-photo-charpentier absolute inset-0 w-full h-full" src="/assets/register-charpentier.jpg"/>
+  <div class="auth-hero-overlay absolute inset-0"></div>
+  <div class="relative z-10 h-full flex flex-col justify-between p-8 xl:p-10 text-white">
+    <a class="inline-flex items-center gap-3" routerLink="/">
+      <app-brand-logo [compact]="true" svgClass="h-12 w-12 rounded-xl block shadow-md" />
+      <div class="flex flex-col">
+        <span class="font-headline-sm text-headline-sm tracking-tight leading-tight">ProcheArtisan</span>
+        <span class="font-caption text-caption uppercase tracking-widest text-white/80">Réseau d'excellence certifié</span>
+      </div>
+    </a>
+    <div class="max-w-md space-y-3">
+      <p class="font-label-sm uppercase tracking-wider text-white/80">Identité artisan</p>
+      <p class="font-headline-md text-headline-md font-bold leading-tight">Mettez votre savoir-faire en avant, auprès de vrais clients.</p>
+      <p class="font-body-md text-body-md text-white/85">Rejoignez les artisans vérifiés du Bénin. Votre atelier, vos services, votre réputation.</p>
+    </div>
+  </div>
 </section>
-<!-- Main Work Area -->
-<section class="max-w-[80rem] mx-auto w-full px-gutter-mobile md:px-gutter-desktop py-xl md:py-2xl">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
-<!-- LEFT COLUMN: The Interactive Multi-step Form Card (7 of 12 cols) -->
-<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-md sm:p-xl shadow-sm relative overflow-hidden">
-<!-- STEP 1: COMPTE ARTISAN -->
-<div class="step-panel flex flex-col gap-lg" id="step-content-1" [class.hidden]="step !== 1">
-<div>
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 1 • Identification</span>
-<h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Créez votre compte artisan</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Commencez par renseigner vos informations de connexion pour sécuriser votre espace ProcheArtisan.</p>
-</div>
-<form class="flex flex-col gap-md" [formGroup]="form" (ngSubmit)="submitAccount()">
-@if (error) {
-  <p class="font-body-sm text-error">{{ error }}</p>
-}
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-prenom">Prénom <span class="text-error">*</span></label>
-<div class="relative">
-<input class="w-full h-11 px-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="input-prenom" formControlName="first_name" placeholder="Ex: Jean" required="" type="text" />
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-nom">Nom de famille <span class="text-error">*</span></label>
-<input class="w-full h-11 px-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="input-nom" formControlName="last_name" placeholder="Ex: Dossou" required="" type="text" />
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-email">Adresse e-mail professionnelle <span class="text-error">*</span></label>
-<div class="relative">
-<input class="w-full h-11 pl-11 pr-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="input-email" formControlName="email" placeholder="contact&#64;votre-activite.bj" required="" type="email" />
-<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">mail</span>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-phone">Numéro de téléphone WhatsApp &amp; Appels <span class="text-error">*</span></label>
-<div class="flex rounded-lg shadow-sm">
-<span class="inline-flex items-center gap-xs px-sm rounded-l-lg bg-surface-container-low text-on-surface font-label-md text-label-md">
-<span class="text-[16px]">🇧🇯</span>
-<span>+229</span>
-</span>
-<input class="w-full h-11 px-sm rounded-r-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" id="input-phone" formControlName="phone" placeholder="97 00 00 00" required="" type="tel" />
-</div>
-<p class="font-caption text-caption text-on-surface-variant mt-xxs">Ce numéro servira à recevoir directement les appels et demandes des clients.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-password">Mot de passe <span class="text-error">*</span></label>
-<div class="relative">
-<input class="w-full h-11 pl-sm pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="input-password" formControlName="password" placeholder="8 caractères minimum" required="" type="password" />
-<button class="absolute right-2.5 top-2.5 text-on-surface-variant hover:text-on-surface" type="button">
-<span class="material-symbols-outlined text-[20px]">visibility</span>
-</button>
-</div>
-<!-- Password Strength Meter -->
-<div class="mt-xs flex items-center gap-xxs">
-<div class="h-1 flex-1 rounded-full bg-primary"></div>
-<div class="h-1 flex-1 rounded-full bg-primary"></div>
-<div class="h-1 flex-1 rounded-full bg-primary"></div>
-<div class="h-1 flex-1 rounded-full bg-surface-container-highest"></div>
-<span class="font-caption text-caption text-primary ml-xs font-semibold">Robuste</span>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-confirm">Confirmer mot de passe <span class="text-error">*</span></label>
-<div class="relative">
-<input class="w-full h-11 pl-sm pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="input-confirm" formControlName="password_confirmation" placeholder="Répétez le mot de passe" required="" type="password" />
-<button class="absolute right-2.5 top-2.5 text-on-surface-variant hover:text-on-surface" type="button">
-<span class="material-symbols-outlined text-[20px]">visibility</span>
-</button>
-</div>
-</div>
-</div>
-<div class="pt-md flex items-center justify-end">
-<button class="inline-flex items-center justify-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-sm transition-all" type="submit">
-<span>Continuer</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</div>
-</form>
-</div>
-<!-- STEP 2: VOTRE ACTIVITÉ (Active by default for review) -->
-<div class="step-panel flex flex-col gap-lg" id="step-content-2" [class.hidden]="step !== 2">
-<div>
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 2 • Métier &amp; Expérience</span>
-<h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Parlez-nous de votre activité</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Ces informations permettront aux clients de mieux comprendre votre savoir-faire et votre sérieux.</p>
-</div>
-<form class="flex flex-col gap-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="input-business-name">
-                Nom professionnel ou nom de l'entreprise <span class="text-error">*</span>
-</label>
-<div class="relative">
-<input class="w-full h-11 pl-11 pr-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="input-business-name" placeholder="ex: Atelier Houessou Électricité &amp; Froid" required="" type="text" />
-<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">store</span>
-</div>
-<p class="font-caption text-caption text-on-surface-variant mt-xxs">Si vous exercez en nom propre, indiquez simplement votre prénom et votre nom suivis de votre métier.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="select-profession">
-                  Métier principal <span class="text-error">*</span>
-</label>
-<div class="relative">
-<select class="w-full h-11 px-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm appearance-none pr-9 cursor-pointer" id="select-profession" required="">
-<option selected="" >Électricien Bâtiment &amp; Industriel</option>
-<option >Plombier Sanitaire</option>
-<option >Frigoriste / Climatisation</option>
-<option >Menuisier Bois &amp; Aluminium</option>
-<option >Peintre Décorateur</option>
-<option >Maçon &amp; Coffreur</option>
-<option >Carreleur Mosaïste</option>
-<option >Soudeur Ferronnier</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="select-experience">
-                  Années d'expérience <span class="text-error">*</span>
-</label>
-<div class="relative">
-<select class="w-full h-11 px-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm appearance-none pr-9 cursor-pointer" id="select-experience" required="">
-<option >1 à 3 ans d'expérience</option>
-<option >4 à 7 ans d'expérience</option>
-<option selected="" >10 ans d'expérience (Expert)</option>
-<option >Plus de 15 ans d'expérience (Maître Artisan)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
-</div>
-</div>
-</div>
-<div>
-<div class="flex items-center justify-between mb-xxs">
-<label class="block font-label-md text-label-md text-on-surface" for="textarea-description">
-                  Description de votre activité <span class="text-error">*</span>
-</label>
-<span class="font-caption text-caption text-primary font-semibold" id="char-count">248 / 500 car. conseillés</span>
-</div>
-<textarea class="w-full p-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm resize-none" id="textarea-description" placeholder="Présentez votre activité, votre expérience et les types de travaux que vous réalisez avec précision..." required="" rows="4">Artisan électricien certifié avec plus de 10 ans d'expérience à Cotonou et Calavi. Spécialisé en remise aux normes, pose de disjoncteurs différentiels, câblage villa neuve, et maintenance de climatisation et générateurs solaires.</textarea>
-<div class="flex items-center gap-xs mt-xs text-on-surface-variant">
-<span class="material-symbols-outlined text-[16px] text-primary">lightbulb</span>
-<span class="font-caption text-caption">Une description détaillée et transparente multiplie par 3 les prises de contact directes.</span>
-</div>
-</div>
-<div class="pt-md flex items-center justify-between">
-<button class="inline-flex items-center justify-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" type="button">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span>
-<span>Retour</span>
-</button>
-<button class="inline-flex items-center justify-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-sm transition-all" type="submit">
-<span>Continuer vers les services</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</div>
-</form>
-</div>
-<!-- STEP 3: VOS SERVICES -->
-<div class="step-panel flex flex-col gap-lg" id="step-content-3" [class.hidden]="step !== 3">
-<div>
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 3 • Prestations</span>
-<h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Quels services proposez-vous ?</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Sélectionnez les services que vous souhaitez proposer en priorité aux clients de votre région.</p>
-</div>
-<div class="flex flex-col gap-md">
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold mb-xs flex items-center gap-xs">
-<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
-                Électricité générale &amp; bâtiment
-              </p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-xs">
-<label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low cursor-pointer transition-colors">
-<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Dépannage électrique urgent</p>
-<p class="font-caption text-caption text-on-surface-variant">Recherche de court-circuit, panne générale, prises défectueuses.</p>
-</div>
-</label>
-<label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low cursor-pointer transition-colors">
-<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Câblage complet de bâtiment</p>
-<p class="font-caption text-caption text-on-surface-variant">Installation neuve, goulottes, rénovation totale aux normes SBEE.</p>
-</div>
-</label>
-<label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low cursor-pointer transition-colors">
-<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Tableaux &amp; disjoncteurs</p>
-<p class="font-caption text-caption text-on-surface-variant">Montage coffret, parafoudres, inverseurs de source.</p>
-</div>
-</label>
-<label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low cursor-pointer transition-colors">
-<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Groupe électrogène &amp; Onduleur</p>
-<p class="font-caption text-caption text-on-surface-variant">Raccordement automatique, maintenance et couplage solaire.</p>
-</div>
-</label>
-</div>
-</div>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold mb-xs flex items-center gap-xs">
-<span class="material-symbols-outlined text-primary text-[18px]">ac_unit</span>
-                Climatisation &amp; Froid (Compétence secondaire)
-              </p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-xs">
-<label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low cursor-pointer transition-colors">
-<input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Pose &amp; Entretien Split Climatiseur</p>
-<p class="font-caption text-caption text-on-surface-variant">Nettoyage filtres, recharge gaz R410/R32, pose murale.</p>
-</div>
-</label>
-<label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low cursor-pointer transition-colors">
-<input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Dépannage fuite de fluide</p>
-<p class="font-caption text-caption text-on-surface-variant">Contrôle de pression et détection étanchéité.</p>
-</div>
-</label>
-</div>
-</div>
-<!-- Custom Service Add Button -->
-<button class="inline-flex items-center gap-xs text-primary hover:text-primary-container font-label-md text-label-md self-start mt-xxs p-xxs" type="button">
-<span class="material-symbols-outlined text-[18px]">add_circle</span>
-<span>+ Ajouter un service personnalisé</span>
-</button>
-<!-- Clarification Notice -->
-<div class="p-sm rounded-lg bg-surface-container-low flex items-center gap-sm">
-<span class="material-symbols-outlined text-primary text-[22px] shrink-0">info</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                Les tarifs indicatifs et grilles forfaitaires pourront être librement ajustés plus tard depuis votre tableau de bord artisan.
-              </p>
-</div>
-<div class="pt-md flex items-center justify-between">
-<button class="inline-flex items-center justify-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" type="button">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span>
-<span>Retour</span>
-</button>
-<button class="inline-flex items-center justify-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-sm transition-all" type="button">
-<span>Continuer vers la zone</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</div>
-</div>
-</div>
-<!-- STEP 4: VOTRE ZONE -->
-<div class="step-panel flex flex-col gap-lg" id="step-content-4" [class.hidden]="step !== 4">
-<div>
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 4 • Rayonnement Géographique</span>
-<h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Dans quelles zones intervenez-vous ?</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Indiquez les villes et quartiers dans lesquels vous pouvez vous déplacer chez les clients.</p>
-</div>
-<div class="flex flex-col gap-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xxs" for="select-main-city">
-                Ville principale de rattachement <span class="text-error">*</span>
-</label>
-<div class="relative">
-<select class="w-full h-11 px-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm appearance-none pr-9 cursor-pointer" id="select-main-city">
-<option selected="" >Cotonou (Département du Littoral)</option>
-<option >Abomey-Calavi (Département de l'Atlantique)</option>
-<option >Porto-Novo (Département de l'Ouémé)</option>
-<option >Ouidah (Département de l'Atlantique)</option>
-<option >Parakou (Département du Borgou)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface mb-xs">
-                Quartiers et zones d'intervention rapides
-              </label>
-<div class="flex flex-wrap gap-xs">
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm cursor-pointer shadow-sm">
-<input checked="" class="hidden" type="checkbox"/>
-<span class="material-symbols-outlined text-[16px]">check</span>
-<span>Cotonou - Haie Vive</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm cursor-pointer shadow-sm">
-<input checked="" class="hidden" type="checkbox"/>
-<span class="material-symbols-outlined text-[16px]">check</span>
-<span>Cotonou - Akpakpa</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm cursor-pointer shadow-sm">
-<input checked="" class="hidden" type="checkbox"/>
-<span class="material-symbols-outlined text-[16px]">check</span>
-<span>Cotonou - Cadjèhoun</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm cursor-pointer shadow-sm">
-<input checked="" class="hidden" type="checkbox"/>
-<span class="material-symbols-outlined text-[16px]">check</span>
-<span>Cotonou - Fidjrossè</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm cursor-pointer shadow-sm">
-<input checked="" class="hidden" type="checkbox"/>
-<span class="material-symbols-outlined text-[16px]">check</span>
-<span>Abomey-Calavi (Centre / Arconville)</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer">
-<input class="hidden" type="checkbox"/>
-<span>+ Porto-Novo</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer">
-<input class="hidden" type="checkbox"/>
-<span>+ Ouidah</span>
-</label>
-<label class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm cursor-pointer">
-<input class="hidden" type="checkbox"/>
-<span>+ Sèmè-Podji</span>
-</label>
-</div>
-</div>
-<div class="p-sm rounded-lg bg-surface-container-low">
-<label class="block font-label-md text-label-md text-on-surface font-semibold mb-xs">
-                Pouvez-vous vous déplacer directement sur le lieu des travaux ?
-              </label>
-<div class="flex items-center gap-lg">
-<label class="flex items-center gap-xs cursor-pointer font-body-md text-body-md text-on-surface">
-<input checked="" class="w-4 h-4 text-primary accent-primary" name="travel_ok" type="radio" />
-<span>Oui, je dispose de mon propre moyen de transport (moto/véhicule)</span>
-</label>
-<label class="flex items-center gap-xs cursor-pointer font-body-md text-body-md text-on-surface">
-<input class="w-4 h-4 text-primary accent-primary" name="travel_ok" type="radio" />
-<span>Uniquement en atelier fixe</span>
-</label>
-</div>
-</div>
-<div class="pt-md flex items-center justify-between">
-<button class="inline-flex items-center justify-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" type="button">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span>
-<span>Retour</span>
-</button>
-<button class="inline-flex items-center justify-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-sm transition-all" type="button">
-<span>Continuer vers la finalisation</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</div>
-</div>
-</div>
-<!-- STEP 5: FINALISATION -->
-<div class="step-panel flex flex-col gap-lg" id="step-content-5" [class.hidden]="step !== 5">
-<div>
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 5 • Validation finale</span>
-<h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Finalisez votre profil artisan</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Vérifiez vos informations et ajoutez une photo professionnelle pour rassurer vos futurs clients.</p>
-</div>
-<!-- Profile Photo Upload Box -->
-<div class="p-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center gap-md">
-<div class="relative shrink-0">
-<img alt="Christian Houessou" class="w-20 h-20 rounded-xl object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1UwaZ1ce7rMhid741z4fMhdd2Mv9v-kHs9sdBa3nGrooEX1JsqMlXS6OsDiBA4-JPmkSCLyqweMf8rTTX5tUMExlxNfx37wp_S5iLavbPP9GKzMoHwdqnyClQLUXbEYKtG7p2PlmHZcs6fYfEZo-lXucMVx6H8iqX4Mm-LsgMm_7TnorAb4oxcT8jzBkP0zGjBabDxq00QcAatIcX3zFEUVAfcDQKWtrBAYdBlbvOkDj9OJWRZptchii44"/>
-<span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
-<span class="material-symbols-outlined text-[14px]">check</span>
-</span>
-</div>
-<div class="flex-1 text-center sm:text-left">
-<p class="font-title text-title text-on-surface font-semibold">Photo de profil professionnelle</p>
-<p class="font-caption text-caption text-on-surface-variant mt-xxs">Un visage clair et souriant en tenue de travail inspire confiance immédiate.</p>
-<div class="flex flex-wrap items-center justify-center sm:justify-start gap-xs mt-xs">
-<button class="px-sm py-xs rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors shadow-sm" type="button">
-                  Remplacer l'image
+<div class="flex flex-col min-h-screen bg-background">
+  <div class="lg:hidden relative h-48 sm:h-56 overflow-hidden">
+    <img alt="Charpentier sur un chantier" class="auth-photo-charpentier-mobile absolute inset-0 w-full h-full" src="/assets/register-charpentier.jpg"/>
+    <div class="auth-hero-overlay absolute inset-0"></div>
+    <a class="relative z-10 inline-flex items-center gap-3 p-5 text-white" routerLink="/">
+      <app-brand-logo [compact]="true" svgClass="h-10 w-10 rounded-xl block shadow-md" />
+      <span class="font-title text-title font-bold tracking-tight">ProcheArtisan</span>
+    </a>
+  </div>
+  <header class="w-full bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 px-gutter-mobile md:px-gutter-desktop flex items-center justify-between">
+      <a class="hidden lg:inline-flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors" routerLink="/register">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span class="font-label-sm font-semibold">Changer de profil</span>
+      </a>
+      <a class="lg:hidden inline-flex items-center gap-xs text-on-surface-variant" routerLink="/register">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span class="font-label-sm font-semibold">Changer de profil</span>
+      </a>
+      <div class="flex items-center gap-md">
+        <span class="hidden sm:inline font-body-sm text-body-sm text-on-surface-variant">Déjà inscrit ?</span>
+        <a class="font-label-md text-label-md text-primary hover:bg-surface-container-low px-md py-xs rounded-lg transition-colors" routerLink="/login">Se connecter</a>
+      </div>
+    </div>
+  </header>
+  <section class="w-full bg-surface-container-lowest shadow-sm">
+    <div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop py-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-md">
+        <div>
+          <div class="flex items-center gap-xs">
+            <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              Étape {{ step }} sur 5
+            </span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Inscription réservée aux professionnels</span>
+          </div>
+          <h1 class="font-headline-sm text-headline-sm text-on-surface mt-xxs">Configuration de votre activité</h1>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Progression globale</span>
+          <span class="font-title text-title text-primary font-bold">{{ step * 20 }}%</span>
+        </div>
+      </div>
+      <div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden mb-lg">
+        <div class="bg-primary h-full transition-all duration-300 ease-out" [style.width.%]="step * 20"></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-xs md:gap-sm">
+        @for (label of ['Votre compte', 'Votre activité', 'Vos services', 'Votre zone', 'Finalisation']; track $index) {
+          <button type="button" [class]="stepClass($index + 1)" (click)="goToStep($index + 1)">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 font-label-sm text-label-sm" [class]="step > $index + 1 ? 'bg-primary text-on-primary' : (step === $index + 1 ? 'bg-primary text-on-primary font-semibold' : 'bg-surface-container-highest text-on-surface-variant')">
+              @if (step > $index + 1) {
+                <span class="material-symbols-outlined text-[16px]">check</span>
+              } @else {
+                {{ $index + 1 }}
+              }
+            </div>
+            <div class="min-w-0">
+              <p class="font-caption text-caption truncate" [class.text-primary]="step === $index + 1">Étape {{ $index + 1 }}</p>
+              <p class="font-label-md text-label-md truncate" [class.font-semibold]="step === $index + 1">{{ label }}</p>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="max-w-[80rem] mx-auto w-full px-gutter-mobile md:px-gutter-desktop py-xl md:py-2xl">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+      <div class="xl:col-span-8 bg-surface-container-lowest rounded-xl p-md sm:p-xl shadow-sm">
+        @if (error) {
+          <p class="font-body-sm text-error mb-md">{{ error }}</p>
+        }
+        @if (!done && step === 1) {
+          <div class="flex flex-col gap-lg">
+            <div>
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">Étape 1 • Identification</span>
+              <h2 class="font-headline-md text-headline-md text-on-surface mt-xxs">Créez votre compte artisan</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-xxs">Renseignez vos informations de connexion pour sécuriser votre espace.</p>
+            </div>
+            <form class="flex flex-col gap-md" [formGroup]="account" (ngSubmit)="nextFromAccount()">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-prenom">Prénom <span class="text-error">*</span></label>
+                  <input class="w-full h-11 px-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-prenom" formControlName="first_name" placeholder="Ex: Jean" type="text" />
+                </div>
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-nom">Nom de famille <span class="text-error">*</span></label>
+                  <input class="w-full h-11 px-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-nom" formControlName="last_name" placeholder="Ex: Dossou" type="text" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md mb-xxs" for="input-email">Adresse e-mail professionnelle <span class="text-error">*</span></label>
+                <div class="relative">
+                  <input class="w-full h-11 pl-11 pr-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-email" formControlName="email" placeholder="contact&#64;votre-activite.bj" type="email" />
+                  <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">mail</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md mb-xxs" for="input-phone">Numéro de téléphone WhatsApp <span class="text-error">*</span></label>
+                <div class="flex rounded-lg shadow-sm">
+                  <span class="inline-flex items-center gap-xs px-sm rounded-l-lg bg-surface-container-low font-label-md">🇧🇯 +229</span>
+                  <input class="w-full h-11 px-sm rounded-r-lg focus:outline-none focus:ring-2 focus:ring-primary" id="input-phone" formControlName="phone" placeholder="97 00 00 00" type="tel" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-password">Mot de passe <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <input class="w-full h-11 pl-sm pr-10 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-password" formControlName="password" placeholder="8 caractères minimum" [type]="showPassword ? 'text' : 'password'" />
+                    <button class="absolute right-2.5 top-2.5 text-on-surface-variant" type="button" (click)="showPassword = !showPassword" aria-label="Afficher le mot de passe">
+                      <span class="material-symbols-outlined text-[20px]">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+                    </button>
+                  </div>
+                  <div class="mt-xs flex items-center gap-xxs">
+                    <div [class]="barClass(1)"></div>
+                    <div [class]="barClass(2)"></div>
+                    <div [class]="barClass(3)"></div>
+                    <span class="font-caption text-primary ml-xs font-semibold">{{ strengthLabel() }}</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-label-md mb-xxs" for="input-confirm">Confirmer mot de passe <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <input class="w-full h-11 pl-sm pr-10 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-confirm" formControlName="password_confirmation" placeholder="Répétez le mot de passe" [type]="showConfirm ? 'text' : 'password'" />
+                    <button class="absolute right-2.5 top-2.5 text-on-surface-variant" type="button" (click)="showConfirm = !showConfirm" aria-label="Afficher la confirmation">
+                      <span class="material-symbols-outlined text-[20px]">{{ showConfirm ? 'visibility_off' : 'visibility' }}</span>
+                    </button>
+                  </div>
+                  @if (passwordsMatch()) {
+                    <p class="font-caption text-primary mt-xxs flex items-center gap-xxs"><span class="material-symbols-outlined text-[14px]">check_circle</span> Conforme</p>
+                  }
+                </div>
+              </div>
+              <div class="pt-md flex justify-end">
+                <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="submit">
+                  Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                 </button>
-<button class="px-sm py-xs rounded-lg text-error hover:bg-error-container/30 font-label-sm text-label-sm transition-colors" type="button">
-                  Supprimer
-                </button>
-</div>
-</div>
-</div>
-<!-- Summary Recap Card -->
-<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
-<div class="px-md py-sm bg-surface-container-low flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface font-semibold">Récapitulatif de votre fiche</span>
-<button class="font-label-sm text-label-sm text-primary hover:underline" type="button">Modifier</button>
-</div>
-<div class="p-md grid grid-cols-1 sm:grid-cols-2 gap-sm">
-<div>
-<p class="font-caption text-caption text-on-surface-variant">Nom &amp; Raison commerciale</p>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Christian Houessou</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Atelier Houessou Électricité &amp; Froid</p>
-</div>
-<div>
-<p class="font-caption text-caption text-on-surface-variant">Contact professionnel</p>
-<p class="font-label-md text-label-md text-on-surface font-semibold">+229 97 22 45 89</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">christian.houessou&#64;artisan.bj</p>
-</div>
-<div>
-<p class="font-caption text-caption text-on-surface-variant">Corps de métier &amp; Expérience</p>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Électricien Bâtiment &amp; Industriel</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">10 ans d'expérience</p>
-</div>
-<div>
-<p class="font-caption text-caption text-on-surface-variant">Zone principale &amp; Quartiers</p>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Cotonou (Littoral) &amp; Calavi</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Haie Vive, Akpakpa, Cadjèhoun, Fidjrossè</p>
-</div>
-</div>
-<div class="px-md py-xs bg-surface-container-low/40">
-<span class="font-caption text-caption text-on-surface-variant">4 prestations activées : Dépannage urgent, Câblage complet, Tableaux &amp; disjoncteurs, Groupes électrogènes.</span>
-</div>
-</div>
-<!-- Checkbox Agreements -->
-<div class="flex flex-col gap-xs">
-<label class="flex items-start gap-xs cursor-pointer">
-<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" id="terms-agree" required="" type="checkbox"/>
-<span class="font-body-sm text-body-sm text-on-surface">
-                J'accepte les <a class="text-primary underline" href="#">conditions générales d'utilisation</a> et la <a class="text-primary underline" href="#">politique de confidentialité</a> de ProcheArtisan.
-              </span>
-</label>
-</div>
-<!-- Primary Submit Action -->
-<div class="pt-sm flex flex-col gap-xs">
-<div class="flex items-center justify-between">
-<button class="inline-flex items-center justify-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" type="button">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span>
-<span>Retour</span>
-</button>
-<button class="inline-flex items-center justify-center gap-xs px-2xl h-12 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-md transition-all font-semibold" type="button">
-<span>Créer mon compte artisan</span>
-<span class="material-symbols-outlined text-[20px]">verified</span>
-</button>
-</div>
-<p class="font-caption text-caption text-center text-on-surface-variant mt-xxs">
-              Votre compte sera soumis à une validation d'identité bienveillante par nos équipes à Cotonou avant sa parution publique.
-            </p>
-</div>
-</div>
-<!-- SUCCESS STATE (Commutable via JS) -->
-<div class="step-panel hidden flex flex-col items-center text-center py-xl px-md gap-md" id="step-content-success">
-<div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[36px]">task_alt</span>
-</div>
-<div class="inline-flex items-center gap-xs px-sm py-xxs rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[16px]">schedule</span>
-<span>En attente de validation</span>
-</div>
-<div class="max-w-md">
-<h2 class="font-headline-md text-headline-md text-on-surface">Votre compte artisan a été créé !</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xs">
-              Félicitations M. Christian Houessou. Votre profil est désormais enregistré. Notre équipe locale basée à Cotonou vérifie vos coordonnées et pièces professionnelles sous <strong>24h ouvrées</strong>.
-            </p>
-</div>
-<div class="p-md rounded-xl bg-surface-container-low max-w-lg w-full text-left flex items-start gap-sm">
-<span class="material-symbols-outlined text-primary text-[24px] shrink-0 mt-0.5">verified_user</span>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Prochaine étape : Badge Certifié</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-xxs">
-                Vous recevrez une confirmation par SMS et WhatsApp dès l'activation effective de votre profil avec le macaron vert certifié.
-              </p>
-</div>
-</div>
-<div class="flex flex-col sm:flex-row items-center gap-sm mt-xs">
-<a class="inline-flex items-center justify-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-sm transition-all w-full sm:w-auto" href="#">
-<span>Accéder à mon espace artisan</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
-<button class="px-md py-xs font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface underline" type="button">
-              Revoir les étapes de démonstration
+              </div>
+              <div class="relative my-1">
+                <div class="absolute inset-0 flex items-center"><div class="w-full bg-surface-variant/60 h-[1px]"></div></div>
+                <div class="relative flex justify-center"><span class="bg-surface-container-lowest px-3 font-caption text-caption uppercase text-secondary tracking-widest">ou</span></div>
+              </div>
+              <app-google-auth-button role="artisan" intent="register" label="S'inscrire avec Google" />
+            </form>
+          </div>
+        }
+        @if (!done && step === 2) {
+          <form class="flex flex-col gap-md" [formGroup]="activity" (ngSubmit)="nextFromActivity()">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 2 • Métier</span>
+              <h2 class="font-headline-md mt-xxs">Parlez-nous de votre activité</h2>
+            </div>
+            <div>
+              <label class="block font-label-md mb-xxs" for="input-business-name">Nom professionnel <span class="text-error">*</span></label>
+              <div class="relative">
+                <input class="w-full h-11 pl-11 pr-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="input-business-name" formControlName="display_name" placeholder="ex: Atelier Houessou Électricité" type="text" />
+                <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-[20px]">store</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div>
+                <label class="block font-label-md mb-xxs" for="select-profession">Métier principal <span class="text-error">*</span></label>
+                <div class="relative">
+                  <select class="w-full h-11 px-sm rounded-lg shadow-sm appearance-none pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="select-profession" formControlName="category_id" (change)="onCategoryChange()">
+                    <option [ngValue]="null" disabled>Choisir un métier</option>
+                    @for (c of categories; track c.id) {
+                      <option [ngValue]="c.id">{{ c.name }}</option>
+                    }
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[20px]">expand_more</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md mb-xxs" for="select-experience">Années d'expérience <span class="text-error">*</span></label>
+                <div class="relative">
+                  <select class="w-full h-11 px-sm rounded-lg shadow-sm appearance-none pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="select-experience" formControlName="years_of_experience">
+                    <option [ngValue]="2">1 à 3 ans</option>
+                    <option [ngValue]="5">4 à 7 ans</option>
+                    <option [ngValue]="10">10 ans (Expert)</option>
+                    <option [ngValue]="16">Plus de 15 ans (Maître artisan)</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[20px]">expand_more</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-xxs">
+                <label class="font-label-md" for="textarea-description">Description <span class="text-error">*</span></label>
+                <span class="font-caption text-primary font-semibold">{{ (activity.controls.description.value || '').length }} car.</span>
+              </div>
+              <textarea class="w-full p-sm rounded-lg shadow-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary" id="textarea-description" formControlName="description" rows="4" placeholder="Présentez votre activité (20 caractères min.)"></textarea>
+            </div>
+            <div class="pt-md flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" (click)="goToStep(1)"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="submit">Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </form>
+        }
+        @if (!done && step === 3) {
+          <div class="flex flex-col gap-lg">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 3 • Prestations</span>
+              <h2 class="font-headline-md mt-xxs">Quels services proposez-vous ?</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-xs">
+              @for (s of catalogServices; track s.id) {
+                <label class="flex items-start gap-sm p-sm rounded-lg bg-surface-container-low/60 cursor-pointer">
+                  <input class="mt-1 w-4 h-4 accent-primary" type="checkbox" [checked]="selectedServiceIds.has(s.id)" (change)="toggleService(s.id)" />
+                  <span class="font-label-md font-semibold">{{ s.name }}</span>
+                </label>
+              }
+              @if (catalogServices.length === 0) {
+                <p class="font-body-sm text-on-surface-variant">Choisissez d’abord un métier à l’étape 2.</p>
+              }
+            </div>
+            <div class="flex flex-col sm:flex-row gap-xs">
+              <input class="flex-1 h-11 px-sm rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" [(ngModel)]="customService" [ngModelOptions]="{standalone: true}" placeholder="Ajouter un service personnalisé" (keyup.enter)="addCustomService()" />
+              <button class="inline-flex items-center gap-xs text-primary font-label-md" type="button" (click)="addCustomService()">
+                <span class="material-symbols-outlined text-[18px]">add_circle</span> Ajouter
+              </button>
+            </div>
+            @if (customServices.length) {
+              <div class="flex flex-wrap gap-xs">
+                @for (name of customServices; track name) {
+                  <button class="inline-flex items-center gap-xxs px-sm py-xs rounded-full bg-primary text-on-primary font-label-sm" type="button" (click)="removeCustomService(name)">
+                    {{ name }} <span class="material-symbols-outlined text-[14px]">close</span>
+                  </button>
+                }
+              </div>
+            }
+            <div class="pt-md flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" (click)="goToStep(2)"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="button" (click)="nextFromServices()">Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </div>
+        }
+        @if (!done && step === 4) {
+          <form class="flex flex-col gap-md" [formGroup]="zone" (ngSubmit)="nextFromZone()">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 4 • Zone</span>
+              <h2 class="font-headline-md mt-xxs">Dans quelles zones intervenez-vous ?</h2>
+            </div>
+            <div>
+              <label class="block font-label-md mb-xxs" for="select-main-city">Ville principale <span class="text-error">*</span></label>
+              <div class="relative">
+                <select class="w-full h-11 px-sm rounded-lg shadow-sm appearance-none pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="select-main-city" formControlName="city" (change)="onCityChange()">
+                  @for (city of cities; track city) {
+                    <option [ngValue]="city">{{ city }}</option>
+                  }
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[20px]">expand_more</span>
+              </div>
+            </div>
+            <div>
+              <p class="font-label-md mb-xs">Quartiers d'intervention</p>
+              <div class="flex flex-wrap gap-xs">
+                @for (d of districts(); track d) {
+                  <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label-sm" [class]="selectedDistricts.has(d) ? 'bg-primary text-on-primary' : 'bg-surface-container-low'" (click)="toggleDistrict(d)">
+                    @if (selectedDistricts.has(d)) {
+                      <span class="material-symbols-outlined text-[16px]">check</span>
+                    }
+                    {{ d }}
+                  </button>
+                }
+              </div>
+            </div>
+            <div class="p-sm rounded-lg bg-surface-container-low flex flex-col gap-xs">
+              <p class="font-label-md font-semibold">Pouvez-vous vous déplacer sur le chantier ?</p>
+              <label class="flex items-center gap-xs cursor-pointer"><input class="accent-primary" type="radio" value="yes" formControlName="can_travel" /> Oui, je me déplace</label>
+              <label class="flex items-center gap-xs cursor-pointer"><input class="accent-primary" type="radio" value="no" formControlName="can_travel" /> Uniquement en atelier fixe</label>
+            </div>
+            <div class="pt-md flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" (click)="goToStep(3)"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="submit">Continuer <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </form>
+        }
+        @if (!done && step === 5) {
+          <div class="flex flex-col gap-lg">
+            <div>
+              <span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Étape 5 • Validation</span>
+              <h2 class="font-headline-md mt-xxs">Finalisez votre profil artisan</h2>
+            </div>
+            <div class="p-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center gap-md">
+              <div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container flex items-center justify-center">
+                @if (photoPreview) {
+                  <img class="w-full h-full object-cover" [src]="photoPreview" alt="Aperçu" />
+                } @else {
+                  <span class="material-symbols-outlined text-[36px] text-primary">person</span>
+                }
+              </div>
+              <div class="flex-1 text-center sm:text-left">
+                <p class="font-title font-semibold">Photo de profil</p>
+                <p class="font-caption text-on-surface-variant">Optionnel • JPG, PNG ou WebP, 2 Mo max.</p>
+                <div class="flex flex-wrap gap-xs mt-xs justify-center sm:justify-start">
+                  <label class="px-sm py-xs rounded-lg bg-surface-container-lowest shadow-sm font-label-sm cursor-pointer">
+                    {{ photo ? 'Remplacer' : 'Ajouter une photo' }}
+                    <input class="hidden" type="file" accept="image/jpeg,image/png,image/webp" (change)="onPhoto($event)" />
+                  </label>
+                  @if (photo) {
+                    <button class="px-sm py-xs text-error font-label-sm" type="button" (click)="clearPhoto()">Supprimer</button>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl shadow-sm overflow-hidden">
+              <div class="px-md py-sm bg-surface-container-low flex justify-between">
+                <span class="font-label-md font-semibold">Récapitulatif</span>
+                <button class="font-label-sm text-primary" type="button" (click)="goToStep(1)">Modifier</button>
+              </div>
+              <div class="p-md grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <div>
+                  <p class="font-caption text-on-surface-variant">Identité</p>
+                  <p class="font-label-md font-semibold">{{ account.controls.first_name.value }} {{ account.controls.last_name.value }}</p>
+                  <p class="font-body-sm">{{ activity.controls.display_name.value }}</p>
+                </div>
+                <div>
+                  <p class="font-caption text-on-surface-variant">Contact</p>
+                  <p class="font-label-md font-semibold">+229 {{ account.controls.phone.value }}</p>
+                  <p class="font-body-sm">{{ account.controls.email.value }}</p>
+                </div>
+                <div>
+                  <p class="font-caption text-on-surface-variant">Métier</p>
+                  <p class="font-label-md font-semibold">{{ categoryName() }}</p>
+                  <p class="font-body-sm">{{ experienceLabel() }}</p>
+                </div>
+                <div>
+                  <p class="font-caption text-on-surface-variant">Zone</p>
+                  <p class="font-label-md font-semibold">{{ zone.controls.city.value }}</p>
+                  <p class="font-body-sm">{{ districtList().length ? districtList().join(', ') : 'Ville entière' }}</p>
+                </div>
+              </div>
+              <div class="px-md py-xs bg-surface-container-low/40 font-caption">{{ selectedServiceIds.size }} service(s) : {{ selectedServiceNames() }}</div>
+            </div>
+            <label class="flex items-start gap-xs cursor-pointer">
+              <input class="mt-1 w-4 h-4 accent-primary" type="checkbox" [formControl]="zone.controls.accepted" />
+              <span class="font-body-sm">J'accepte les <a class="text-primary underline" routerLink="/conditions">conditions générales</a> et la <a class="text-primary underline" routerLink="/confidentialite">politique de confidentialité</a>.</span>
+            </label>
+            <div class="flex justify-between">
+              <button class="inline-flex items-center gap-xs px-lg h-11 rounded-lg bg-surface-container-low" type="button" (click)="goToStep(4)"><span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour</button>
+              <button class="inline-flex items-center gap-xs px-2xl h-12 rounded-lg bg-primary text-on-primary font-semibold disabled:opacity-60" type="button" (click)="submit()" [disabled]="loading">
+                {{ loading ? 'Création…' : 'Créer mon compte artisan' }}
+                <span class="material-symbols-outlined text-[20px]">verified</span>
+              </button>
+            </div>
+          </div>
+        }
+        @if (done) {
+          <div class="flex flex-col items-center text-center py-xl gap-md">
+            <div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[36px]">task_alt</span>
+            </div>
+            <h2 class="font-headline-md">Votre compte artisan a été créé</h2>
+            <p class="font-body-md text-on-surface-variant max-w-md">Votre profil est enregistré. Validation sous 24h ouvrées avant parution publique.</p>
+            <button class="inline-flex items-center gap-xs px-xl h-11 rounded-lg bg-primary text-on-primary" type="button" (click)="goDashboard()">
+              Accéder à mon espace artisan <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </button>
+          </div>
+        }
+      </div>
+      <div class="xl:col-span-4 flex flex-col gap-md">
+        <div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm">
+          <div class="flex items-center gap-xs mb-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]">help_outline</span>
+            <h3 class="font-title font-bold">Pourquoi ces informations ?</h3>
+          </div>
+          <p class="font-body-sm text-on-surface-variant">Votre fiche montre votre métier, votre zone et vos services, sans commission sur vos devis.</p>
+        </div>
+        <a class="inline-flex items-center justify-between p-sm rounded-lg bg-surface-container-lowest shadow-sm text-primary font-label-md font-semibold" href="https://wa.me/22997000000" rel="noopener noreferrer" target="_blank">
+          <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">call</span> WhatsApp : +229 97 00 00 00</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward_ios</span>
+        </a>
+      </div>
+    </div>
+  </section>
+<footer class="w-full bg-surface-container-lowest py-xl">
+  <div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-md">
+    <p class="font-label-md font-semibold">ProcheArtisan</p>
+    <nav class="flex flex-wrap gap-md">
+      <a class="font-body-sm text-on-surface-variant" routerLink="/conditions">Conditions d'utilisation</a>
+      <a class="font-body-sm text-on-surface-variant" routerLink="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
 </div>
 </div>
-</div>
-<!-- RIGHT COLUMN: Help, Reassurance & Support Card (4 of 12 cols) -->
-<div class="lg:col-span-4 flex flex-col gap-md">
-<!-- Why these details card -->
-<div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm">
-<div class="flex items-center gap-xs mb-sm">
-<span class="material-symbols-outlined text-primary text-[22px]">help_outline</span>
-<h3 class="font-title text-title text-on-surface font-bold">Pourquoi ces informations ?</h3>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-md leading-relaxed">
-            Votre profil permet aux clients de découvrir précisément votre savoir-faire, votre zone d'intervention et vos références pour des devis fiables.
-          </p>
-<!-- 3 Reassurance Value Props -->
-<div class="flex flex-col gap-sm">
-<div class="flex items-start gap-sm">
-<div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
-</div>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Profil professionnel certifié</p>
-<p class="font-caption text-caption text-on-surface-variant">Visibilité renforcée auprès des particuliers, expatriés et syndics de copropriété.</p>
-</div>
-</div>
-<div class="flex items-start gap-sm">
-<div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">connect_without_contact</span>
-</div>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Mise en relation 100% directe</p>
-<p class="font-caption text-caption text-on-surface-variant">Recevez les appels et WhatsApp sans aucune commission cachée sur vos devis.</p>
-</div>
-</div>
-<div class="flex items-start gap-sm">
-<div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center shrink-0 mt-0.5">
-<span class="material-symbols-outlined text-[18px]">support_agent</span>
-</div>
-<div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Accompagnement béninois</p>
-<p class="font-caption text-caption text-on-surface-variant">Une équipe support réactive basée à Cotonou disponible 6j/7 pour vous aider.</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Dedicated Support Card -->
-<div class="bg-primary/5 rounded-xl p-lg shadow-sm flex flex-col gap-sm">
-<div class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-primary text-[20px]">chat</span>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Besoin d'aide pour l'inscription ?</p>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Notre équipe d'assistance aux artisans vous guide par téléphone ou message instantané.
-          </p>
-<a class="inline-flex items-center justify-between p-sm rounded-lg bg-surface-container-lowest hover:bg-surface-container-low shadow-sm transition-colors text-primary font-label-md text-label-md font-semibold" href="https://wa.me/22997000000" rel="noopener noreferrer" target="_blank">
-<span class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-[18px]">call</span>
-<span>WhatsApp direct : +229 97 00 00 00</span>
-</span>
-<span class="material-symbols-outlined text-[16px]">arrow_forward_ios</span>
-</a>
-</div>
-<!-- Security and verification note -->
-<div class="px-sm flex items-center gap-xs text-on-surface-variant">
-<span class="material-symbols-outlined text-[18px] text-primary">lock</span>
-<span class="font-caption text-caption">Données chiffrées &amp; enregistrées au Bénin selon les normes APDP.</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Step switcher vanilla JavaScript -->
-
-</div></main>
-<footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] py-xl"><div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-md text-center md:text-left"><div class="flex flex-col gap-xxs"><p class="font-label-md text-label-md text-on-surface font-semibold">ProcheArtisan</p><p class="font-body-sm text-body-sm text-on-surface-variant">Trouvez facilement un artisan professionnel près de chez vous.</p></div><nav class="flex flex-wrap items-center justify-center gap-md" data-active-classes="text-primary font-semibold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"   routerLink="/a-propos">Conditions d'utilisation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"   routerLink="/a-propos">Politique de confidentialité</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"   routerLink="/contact">Contact</a></nav><p class="font-caption text-caption text-on-surface-variant">© 2026 ProcheArtisan. Tous droits réservés.</p></div></footer>
+</main>

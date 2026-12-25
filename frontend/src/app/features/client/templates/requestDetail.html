@@ -1,356 +1,198 @@
-<main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
-<!-- Barre de retour & Sélecteur d'état démo épuré -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-[#0D8A58] transition-colors group" href="#">
-<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
-<span>Retour à mes demandes</span>
-</a>
-<!-- Sélecteur compact discret -->
-<div class="inline-flex items-center bg-slate-200/80 p-1 rounded-xl gap-1 text-xs self-start sm:self-auto overflow-x-auto max-w-full">
-<span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-2 hidden sm:inline">État :</span>
-<button class="scenario-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all" id="btn-scenario-pending" type="button">En attente</button>
-<button class="scenario-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-[#0D8A58] shadow-sm transition-all" id="btn-scenario-accepted" type="button">Acceptée</button>
-<button class="scenario-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all" id="btn-scenario-completed" type="button">Terminée</button>
-<button class="scenario-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all" id="btn-scenario-canceled" type="button">Annulée</button>
-</div>
-</div>
-<!-- Header Bannière de la Demande -->
-<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-<div class="space-y-1.5">
-<div class="flex items-center gap-2 flex-wrap text-xs text-slate-500 font-medium">
-<span class="font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">#PA-2026-00125</span>
-<span>•</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-slate-400">schedule</span>
-              Envoyée le 10 septembre 2026 à 14h30
-            </span>
-</div>
-<h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Demande de prestation sanitaire</h1>
-<p class="text-xs sm:text-sm text-slate-600 max-w-2xl">Réparation de canalisation sous évier et remplacement de vanne d'arrêt principale</p>
-</div>
-<!-- Badge Statut doux -->
-<div class="self-start sm:self-center flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 shrink-0" id="main-status-pill">
-<span class="relative flex h-2.5 w-2.5">
-<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0D8A58]"></span>
-</span>
-<span class="text-xs sm:text-sm font-bold tracking-tight" id="main-status-text">Demande acceptée</span>
-</div>
-</div>
-</div>
-<!-- GRILLE RESPONSIVE 2/3 + 1/3 (Desktop) -> 1 colonne Mobile/Tablette -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<!-- COLONNE PRINCIPALE (2/3) -->
-<div class="lg:col-span-2 flex flex-col gap-6">
-<!-- Carte Mise en relation directe & Contact -->
-<div class="bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white border border-emerald-200/80 rounded-2xl p-5 sm:p-6 shadow-sm" id="contact-banner">
-<div class="flex flex-col sm:flex-row items-start gap-4">
-<div class="w-11 h-11 rounded-xl bg-[#0D8A58] text-white flex items-center justify-center shrink-0 shadow-md">
-<span class="material-symbols-outlined text-[24px]">connect_without_contact</span>
-</div>
-<div class="space-y-2 flex-1 w-full">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-<h2 class="text-base sm:text-lg font-bold text-slate-900">Échangez directement avec l'artisan</h2>
-<span class="text-[11px] font-bold bg-white text-emerald-800 px-2 py-0.5 rounded-md border border-emerald-200 self-start sm:self-auto">Mise en relation directe</span>
-</div>
-<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Votre demande a été acceptée par <strong class="text-slate-900">Jean K.</strong> Vous pouvez maintenant le contacter directement pour convenir des modalités, fixer l'heure précise d'intervention et établir le devis final.
-              </p>
-<!-- Boutons de contact pleine largeur / adaptatifs -->
-<div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-<a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D8A58] hover:bg-[#005232] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all text-center" href="tel:+22997450000">
-<span class="material-symbols-outlined text-[18px]">call</span>
-<span>Appeler au +229 97 45 XX XX</span>
-</a>
-<a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#128C7E] hover:bg-[#0e7266] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all text-center" href="https://wa.me/22997450000" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[18px]">chat</span>
-<span>Échanger sur WhatsApp</span>
-</a>
-</div>
-<div class="flex items-center gap-1.5 pt-2 text-[11px] sm:text-xs text-slate-500">
-<span class="material-symbols-outlined text-[16px] text-[#0D8A58] shrink-0">verified_user</span>
-<span>Rappel de sécurité : aucun paiement préalable en ligne. Le règlement s'effectue après constat du travail réalisé.</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Carte Profil de l'artisan -->
-<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col gap-4">
-<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-<div class="flex items-center gap-3.5 sm:gap-4">
-<div class="relative shrink-0">
-<img alt="Jean K. - Plombier professionnel certifié" class="w-16 h-16 rounded-xl object-cover ring-1 ring-slate-200 shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1UwaZ1ce7rMhid741z4fMhdd2Mv9v-kHs9sdBa3nGrooEX1JsqMlXS6OsDiBA4-JPmkSCLyqweMf8rTTX5tUMExlxNfx37wp_S5iLavbPP9GKzMoHwdqnyClQLUXbEYKtG7p2PlmHZcs6fYfEZo-lXucMVx6H8iqX4Mm-LsgMm_7TnorAb4oxcT8jzBkP0zGjBabDxq00QcAatIcX3zFEUVAfcDQKWtrBAYdBlbvOkDj9OJWRZptchii44"/>
-<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-white" title="Disponible"></span>
-</div>
-<div class="space-y-1">
-<div class="flex items-center gap-2 flex-wrap">
-<h3 class="text-base sm:text-lg font-bold text-slate-900">Jean K.</h3>
-<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">
-<span class="material-symbols-outlined text-[13px]">verified</span>
-<span>Artisan vérifié</span>
-</span>
-</div>
-<p class="text-xs sm:text-sm text-slate-600 font-medium">Plombier professionnel &amp; Sanitaire agréé</p>
-<div class="flex items-center gap-3 text-xs text-slate-500 pt-0.5 flex-wrap">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
-<strong class="text-slate-800">4,8</strong>
-<span>(23 avis certifiés)</span>
-</span>
-<span>•</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-[#0D8A58]">location_on</span>
-<span>Abomey-Calavi &amp; Cotonou</span>
-</span>
-</div>
-</div>
-</div>
-<button class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors text-xs sm:text-sm font-semibold shrink-0" type="button">
-<span class="material-symbols-outlined text-[18px]">badge</span>
-<span>Voir le profil public</span>
-</button>
-</div>
-<!-- Métriques artisan -->
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-100">
-<div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58]">history_edu</span>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-bold text-slate-400">Expérience</span>
-<span class="text-xs font-bold text-slate-800">8 ans d'activité</span>
-</div>
-</div>
-<div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58]">task_alt</span>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-bold text-slate-400">Missions réussies</span>
-<span class="text-xs font-bold text-slate-800">140+ chantiers</span>
-</div>
-</div>
-<div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58]">timer</span>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-bold text-slate-400">Délai réponse</span>
-<span class="text-xs font-bold text-slate-800">&lt; 30 minutes</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Détails de votre besoin -->
-<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
-<div class="flex items-center justify-between">
-<h3 class="text-base sm:text-lg font-bold text-slate-900">Détails de votre besoin</h3>
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">
-<span class="material-symbols-outlined text-[14px]">bolt</span>
-<span>Dépannage urgent</span>
-</span>
-</div>
-<div class="space-y-1">
-<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Service sélectionné</span>
-<p class="text-xs sm:text-sm font-semibold text-slate-900">
-              Réparation d'une fuite d'eau <span class="text-xs text-slate-500 font-normal">(Diagnostic approfondi, canalisation apparente / encastrée &amp; robinetterie)</span>
-</p>
-</div>
-<div class="space-y-1">
-<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Description du problème</span>
-<div class="p-4 bg-slate-50 rounded-xl text-slate-700 text-xs sm:text-sm leading-relaxed border border-slate-100">
-              « Une fuite d'eau est apparue sous l'évier de la cuisine hier soir après utilisation. L'eau s'infiltre légèrement le long de la canalisation d'évacuation en PVC et le robinet d'arrêt fuit également lorsqu'il est manipulé. Je souhaite qu'un professionnel puisse venir diagnostiquer l'origine exacte et réaliser la réparation étanche rapidement. »
+<main class="w-full px-lg pb-xl bg-surface flex-1">
+  <div class="flex flex-col w-full max-w-7xl mx-auto gap-lg mt-lg">
+    @if (!loaded && !error) {
+      <p class="font-body-md text-secondary">Chargement de la demande…</p>
+    } @else if (error && !item) {
+      <section class="bg-surface-container-lowest rounded-xl border border-error-container p-xl text-center">
+        <h1 class="font-title text-on-surface">{{ error }}</h1>
+        <a class="inline-flex mt-md h-10 px-md items-center rounded-lg bg-primary text-on-primary font-label-md" routerLink="/client/requests">Retour à mes demandes</a>
+      </section>
+    } @else if (item) {
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+        <a class="inline-flex items-center gap-xs font-label-md text-secondary hover:text-primary" routerLink="/client/requests">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Retour à mes demandes
+        </a>
+        <span [class]="publicationBadgeClass(item)">{{ publicationLabel() }}</span>
+      </div>
+
+      <section class="bg-surface-container-lowest rounded-xl p-md sm:p-lg shadow-sm border border-surface-container-high">
+        <div class="flex flex-wrap items-center gap-xs font-caption text-secondary mb-xs">
+          <span class="font-mono bg-surface-container px-xs py-xxs rounded-md text-on-surface">#DEM-{{ item.id }}</span>
+          <span>Envoyée le {{ item.created_at | date:'d MMMM y à HH:mm' }}</span>
+        </div>
+        <h1 class="font-headline-md text-on-surface tracking-tight">{{ item.title }}</h1>
+        <p class="font-body-sm text-secondary mt-xs">{{ item.service?.name }} · {{ item.city }} {{ item.district }}</p>
+        <p class="font-body-sm text-on-surface-variant mt-sm">{{ statusContext() }}</p>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <div class="lg:col-span-2 flex flex-col gap-md">
+          @if (canCall()) {
+            <section class="rounded-xl p-md sm:p-lg bg-primary/5 border border-primary/20">
+              <h2 class="font-title text-on-surface mb-xs">Échangez avec {{ artisanName() }}</h2>
+              <p class="font-body-sm text-secondary mb-md">Le règlement se fait en direct, après constat du travail.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                @if (phoneHref(); as tel) {
+                  <a class="h-11 inline-flex items-center justify-center gap-xs rounded-lg bg-primary text-on-primary font-label-md" [href]="tel">
+                    <span class="material-symbols-outlined">call</span>
+                    Appeler
+                  </a>
+                }
+                @if (whatsappHref(); as wa) {
+                  <a class="h-11 inline-flex items-center justify-center gap-xs rounded-lg bg-surface-container text-on-surface font-label-md" [href]="wa" target="_blank" rel="noopener noreferrer">
+                    <span class="material-symbols-outlined">chat</span>
+                    WhatsApp
+                  </a>
+                }
+              </div>
+            </section>
+          }
+
+          @if (!item.is_open) {
+            <app-request-chat [requestId]="item.id" apiRole="client" />
+          }
+
+          @if (item.artisan_profile) {
+            <section class="bg-surface-container-lowest rounded-xl p-md sm:p-lg border border-surface-container-high">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  @if (item.artisan_profile.photo_url) {
+                    <img class="w-14 h-14 rounded-xl object-cover" [alt]="item.artisan_profile.display_name" [src]="item.artisan_profile.photo_url" />
+                  } @else {
+                    <div class="w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">{{ artisanName().charAt(0) }}</div>
+                  }
+                  <div>
+                    <h3 class="font-title text-on-surface">{{ artisanName() }}</h3>
+                    <p class="font-caption text-secondary">{{ item.artisan_profile.presence_label || 'Présence à confirmer' }}</p>
+                    @if (item.artisan_profile.verification_status === 'verified') {
+                      <p class="font-caption text-primary">Artisan vérifié</p>
+                    }
+                  </div>
+                </div>
+                <a class="h-10 px-md inline-flex items-center justify-center rounded-lg bg-surface-container font-label-sm" [routerLink]="['/client/artisans', item.artisan_profile.id]">Voir le profil</a>
+              </div>
+            </section>
+          } @else if (isOpen()) {
+            <section class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-high">
+              <h3 class="font-title text-on-surface">Publication ouverte</h3>
+              <p class="font-body-sm text-secondary mt-xs">Aucun artisan n’est encore attribué. Les professionnels concernés peuvent se positionner.</p>
+            </section>
+          }
+
+          <section class="bg-surface-container-lowest rounded-xl p-md sm:p-lg border border-surface-container-high space-y-md">
+            <h3 class="font-title text-on-surface">Détails de votre besoin</h3>
+            <div>
+              <span class="font-caption uppercase tracking-wider text-secondary">Service</span>
+              <p class="font-body-sm text-on-surface">{{ item.service?.name || '—' }}</p>
             </div>
-</div>
-<!-- Lieu & Créneau -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58] shrink-0 mt-0.5">location_on</span>
-<div class="space-y-0.5">
-<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lieu d'intervention</span>
-<p class="text-xs sm:text-sm font-bold text-slate-900">Abomey-Calavi — Godomey</p>
-<p class="text-xs text-slate-500">Près de l'église catholique de Godomey, 2e rue après la pharmacie</p>
-</div>
-</div>
-<div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58] shrink-0 mt-0.5">event</span>
-<div class="space-y-0.5">
-<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Créneau souhaité</span>
-<p class="text-xs sm:text-sm font-bold text-slate-900">Jeudi 12 septembre 2026</p>
-<p class="text-xs text-slate-500">Après-midi (entre 14h00 et 17h00)</p>
-</div>
-</div>
-</div>
-<!-- Photos jointes au dossier -->
-<div class="space-y-3 pt-1">
-<div class="flex items-center justify-between">
-<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Photos jointes au dossier (2)</span>
-<span class="text-xs text-slate-500">Cliquer pour agrandir</span>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="group relative rounded-xl overflow-hidden bg-slate-100 border border-slate-200 cursor-pointer aspect-video">
-<img alt="Fuite sous évier PVC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVMeJPUpo6-KzRb8rrSbfQfs7EPyl96wCykKwR1U7X1X1uzpVedR9se6AujdeMW0j2Qc7cLZH8mrYZYyprG4cWeW9URcY3eaJEMCEIyr8VdLOCuisd34A8lVOO1l8XnFgpeUkmat921TpG-C-ZYDvfVmceYtodfRCilx94YaGTS8JE58k2iSkwsSMfnyi9KZkvgseyFvX2jcB1BWjd7rl0hi6L8sRWsgXHc7boPoaDWL1p3pd3zhxf"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent flex items-end p-3">
-<span class="text-xs text-white font-medium flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px]">zoom_in</span>
-                    Raccord sous évier et coude PVC
-                  </span>
-</div>
-</div>
-<div class="group relative rounded-xl overflow-hidden bg-slate-100 border border-slate-200 cursor-pointer aspect-video">
-<img alt="Vanne d'arrêt défectueuse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4XVQNn814-7Afxln0llEeKO7-KtyQnWvvRVVrvzN1Bb4NfKIMNpU3DqHmAL-lMZQQRP-YkBw3NsQP2vfi5tFVc1wsaW9z3ipLl5KVmrjRAZQoF56PguOWUKzK8EI9KJSwQ8GS0r1Q2Kyh_1JLXbnGwe2zSUSM1V4t0iw9mmamSKhFvMsFQ7B-UqO8wmRGa5tSuUhynYx1HnnUJyh0ydVJNWtte-nTIxcaYgBpBIrVZegu7q7DV-5d"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent flex items-end p-3">
-<span class="text-xs text-white font-medium flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px]">zoom_in</span>
-                    Vanne d'arrêt défectueuse
-                  </span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Barre d'action inférieure -->
-<div class="p-4 bg-white border border-slate-200 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-<div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 w-full sm:w-auto" id="status-action-context">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58] shrink-0">handyman</span>
-<span>Les travaux sont en cours de planification avec Jean K.</span>
-</div>
-<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-<button class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition-colors text-center" id="btn-cancel-request" type="button">
-              Annuler la demande
-            </button>
-<button class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0D8A58] hover:bg-[#005232] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all text-center" id="btn-complete-request" type="button">
-<span class="material-symbols-outlined text-[18px]">check_circle</span>
-<span>Marquer comme terminée</span>
-</button>
-</div>
-</div>
-</div>
-<!-- COLONNE LATÉRALE (1/3) -->
-<div class="lg:col-span-1 flex flex-col gap-6">
-<!-- Suivi de la demande / Stepper -->
-<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
-<div class="flex items-center justify-between">
-<h3 class="text-base font-bold text-slate-900">Suivi de la demande</h3>
-<span class="text-[11px] font-bold text-[#0D8A58] bg-emerald-50 px-2 py-0.5 rounded-md">Temps réel</span>
-</div>
-<!-- Stepper Vertical -->
-<div class="relative pl-2 space-y-5 pt-1">
-<div class="absolute left-[19px] top-3 bottom-4 w-0.5 bg-slate-200"></div>
-<!-- Étape 1 -->
-<div class="relative flex items-start gap-3">
-<div class="w-7 h-7 rounded-full bg-[#0D8A58] text-white flex items-center justify-center shrink-0 z-10 shadow-sm text-xs">
-<span class="material-symbols-outlined text-[16px]">check</span>
-</div>
-<div class="space-y-0.5 pt-0.5 flex-1">
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-900">Demande envoyée</span>
-<span class="text-slate-400">10 sept. 14:30</span>
-</div>
-<p class="text-xs text-slate-500">Demande transmise avec succès.</p>
-</div>
-</div>
-<!-- Étape 2 -->
-<div class="relative flex items-start gap-3">
-<div class="w-7 h-7 rounded-full bg-[#0D8A58] text-white flex items-center justify-center shrink-0 z-10 shadow-sm text-xs">
-<span class="material-symbols-outlined text-[16px]">visibility</span>
-</div>
-<div class="space-y-0.5 pt-0.5 flex-1">
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-900">Artisan consulté</span>
-<span class="text-slate-400">10 sept. 16:15</span>
-</div>
-<p class="text-xs text-slate-500">Jean K. a examiné votre demande.</p>
-</div>
-</div>
-<!-- Étape 3 -->
-<div class="relative flex items-start gap-3">
-<div class="w-7 h-7 rounded-full bg-[#0D8A58] text-white flex items-center justify-center shrink-0 z-10 shadow-sm text-xs">
-<span class="material-symbols-outlined text-[16px]">thumb_up</span>
-</div>
-<div class="space-y-0.5 pt-0.5 flex-1">
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-900">Demande acceptée</span>
-<span class="text-slate-400">10 sept. 17:40</span>
-</div>
-<p class="text-xs text-slate-500">Intervention convenue.</p>
-</div>
-</div>
-<!-- Étape 4 -->
-<div class="relative flex items-start gap-3">
-<div class="w-7 h-7 rounded-full bg-emerald-100 text-[#0D8A58] flex items-center justify-center shrink-0 z-10 ring-4 ring-emerald-50">
-<span class="w-2.5 h-2.5 rounded-full bg-[#0D8A58] animate-pulse"></span>
-</div>
-<div class="space-y-0.5 pt-0.5 flex-1">
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-900">Organisation</span>
-<span class="font-bold text-[#0D8A58]">En cours</span>
-</div>
-<p class="text-xs text-slate-500">Échange direct pour l'intervention.</p>
-</div>
-</div>
-<!-- Étape 5 -->
-<div class="relative flex items-start gap-3 opacity-60">
-<div class="w-7 h-7 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 z-10 text-xs">
-<span class="material-symbols-outlined text-[16px]">star_border</span>
-</div>
-<div class="space-y-0.5 pt-0.5 flex-1">
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-800">Clôture &amp; Avis</span>
-<span class="text-slate-400">À venir</span>
-</div>
-<p class="text-xs text-slate-500">Évaluation finale pour certifier l'artisan.</p>
-</div>
-</div>
-</div>
-<!-- Jauge d'avancement -->
-<div class="pt-3 border-t border-slate-100">
-<div class="flex items-center justify-between mb-1.5">
-<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Avancement</span>
-<span class="text-xs font-bold text-[#0D8A58]" id="progress-percent-label">75%</span>
-</div>
-<div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-<div class="bg-[#0D8A58] h-2 rounded-full transition-all duration-500" id="progress-bar-fill" style="width: 75%;"></div>
-</div>
-</div>
-</div>
-<!-- Carte Coordonnées transmises -->
-<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-3">
-<h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
-<span class="material-symbols-outlined text-[20px] text-[#0D8A58]">contacts</span>
-<span>Vos coordonnées transmises</span>
-</h4>
-<p class="text-xs text-slate-500 leading-relaxed">
-            Informations transmises à Jean K. pour convenir du rendez-vous d'intervention.
-          </p>
-<div class="space-y-2 pt-1 text-xs sm:text-sm">
-<div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-<span class="text-slate-500">Demandeur :</span>
-<span class="font-bold text-slate-900">Marc Houssou</span>
-</div>
-<div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-<span class="text-slate-500">Téléphone :</span>
-<span class="font-bold text-slate-900">+229 97 12 34 56</span>
-</div>
-<div class="flex items-center justify-between py-1.5">
-<span class="text-slate-500">Email :</span>
-<span class="font-semibold text-slate-700 truncate ml-2">marc.houssou&#64;email.bj</span>
-</div>
-</div>
-</div>
-<!-- Carte Bon à savoir -->
-<div class="bg-emerald-50/70 border border-emerald-200/60 rounded-2xl p-5 space-y-3">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[22px] text-[#0D8A58]">verified_user</span>
-<h4 class="text-base font-bold text-slate-900">Bon à savoir</h4>
-</div>
-<p class="text-xs text-slate-700 leading-relaxed">
-            ProcheArtisan met en relation directe clients et artisans au Bénin. Le devis exact et le règlement s'effectuent directement de gré à gré.
-          </p>
-<div class="p-3 bg-white rounded-xl border border-emerald-100 text-xs text-slate-600 space-y-1">
-<span class="font-bold text-[#0D8A58] block">Aucun paiement en ligne</span>
-<span>Notre plateforme ne prélève aucun frais ni commission sur vos règlements de travaux.</span>
-</div>
-<div class="pt-1 flex items-center justify-between text-xs text-slate-600">
-<span>Assistance ProcheArtisan :</span>
-<a class="text-[#0D8A58] font-bold hover:underline" href="tel:+22921300000">+229 21 30 XX XX</a>
-</div>
-</div>
-</div>
-</div>
+            <div>
+              <span class="font-caption uppercase tracking-wider text-secondary">Description</span>
+              <div class="mt-xs p-md rounded-lg bg-surface-container-low font-body-sm text-on-surface-variant">
+                {{ item.description || '—' }}
+                @if (item.has_voice) {
+                  <div class="mt-sm"><app-request-voice-player [requestId]="item.id" apiRole="client" /></div>
+                }
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <div class="p-md rounded-lg bg-surface-container-low">
+                <span class="font-caption uppercase tracking-wider text-secondary">Lieu</span>
+                <p class="font-body-sm text-on-surface">{{ item.city }} {{ item.district }}</p>
+              </div>
+              <div class="p-md rounded-lg bg-surface-container-low">
+                <span class="font-caption uppercase tracking-wider text-secondary">Créneau</span>
+                <p class="font-body-sm text-on-surface">{{ item.preferred_date || 'À convenir' }}</p>
+                <p class="font-caption text-secondary">{{ item.preferred_time || 'Horaire à convenir' }}</p>
+              </div>
+            </div>
+            <div>
+              <span class="font-caption uppercase tracking-wider text-secondary">Photos ({{ item.photo_urls.length }})</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm mt-xs">
+                @for (url of item.photo_urls; track url) {
+                  <img class="w-full aspect-video object-cover rounded-lg bg-surface-container" [src]="url" alt="Photo jointe" />
+                } @empty {
+                  <p class="font-caption text-secondary">Aucune photo jointe.</p>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest rounded-xl p-md sm:p-lg border border-surface-container-high space-y-sm">
+            @if (error) {
+              <p class="font-body-sm text-error">{{ error }}</p>
+            }
+            @if (item.can_leave_review) {
+              <h3 class="font-title text-on-surface">Laisser un avis</h3>
+              <select class="h-11 px-sm rounded-lg bg-surface-container-low w-full sm:w-40" [(ngModel)]="rating" name="rating">
+                <option [ngValue]="5">5 / 5</option>
+                <option [ngValue]="4">4 / 5</option>
+                <option [ngValue]="3">3 / 5</option>
+                <option [ngValue]="2">2 / 5</option>
+                <option [ngValue]="1">1 / 5</option>
+              </select>
+              <textarea class="w-full min-h-24 p-sm rounded-lg bg-surface-container-low font-body-sm" [(ngModel)]="comment" name="comment" placeholder="Commentaire (facultatif)"></textarea>
+              <button type="button" class="h-11 px-md rounded-lg bg-primary text-on-primary font-label-md disabled:opacity-60" (click)="review()" [disabled]="busy">Publier l’avis</button>
+            }
+            @if (item.review) {
+              <p class="font-body-sm text-on-surface">Votre avis : {{ item.review.rating }} / 5{{ item.review.comment ? ' — ' + item.review.comment : '' }}</p>
+            }
+            @if (canCancel()) {
+              <div class="pt-sm border-t border-surface-container space-y-sm">
+                <input class="w-full h-11 px-sm rounded-lg bg-surface-container-low font-body-sm" [(ngModel)]="cancelReason" name="cancelReason" placeholder="Motif d’annulation (facultatif)" />
+                @if (!confirmCancel) {
+                  <button type="button" class="h-10 px-md rounded-lg text-error font-label-md" (click)="cancel()">Annuler la demande</button>
+                } @else {
+                  <div class="flex flex-wrap gap-sm">
+                    <button type="button" class="h-10 px-md rounded-lg bg-error text-on-error font-label-md disabled:opacity-60" (click)="cancel()" [disabled]="busy">Confirmer l’annulation</button>
+                    <button type="button" class="h-10 px-md rounded-lg bg-surface-container font-label-md" (click)="confirmCancel = false" [disabled]="busy">Retour</button>
+                  </div>
+                }
+              </div>
+            }
+          </section>
+        </div>
+
+        <aside class="flex flex-col gap-md">
+          <section class="bg-surface-container-lowest rounded-xl p-md sm:p-lg border border-surface-container-high">
+            <h3 class="font-title text-on-surface mb-md">Suivi</h3>
+            @if (item.events?.length) {
+              <ol class="space-y-sm">
+                @for (event of item.events; track event.id) {
+                  <li class="flex items-start gap-sm">
+                    <span class="w-2 h-2 mt-1.5 rounded-full bg-primary shrink-0"></span>
+                    <div>
+                      <p class="font-label-sm text-on-surface">{{ event.event_label || event.type || event.event_type }}</p>
+                      <p class="font-caption text-secondary">{{ event.created_at | date:'d MMM y HH:mm' }}</p>
+                      @if (event.comment) {
+                        <p class="font-caption text-on-surface-variant">{{ event.comment }}</p>
+                      }
+                    </div>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <p class="font-body-sm text-secondary">{{ statusContext() }}</p>
+            }
+            <div class="mt-md">
+              <div class="flex items-center justify-between font-caption text-secondary mb-xxs">
+                <span>Avancement</span>
+                <span>{{ progressPercent() }}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary rounded-full" [style.width.%]="progressPercent()"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest rounded-xl p-md sm:p-lg border border-surface-container-high">
+            <h3 class="font-title text-on-surface mb-sm">Vos coordonnées transmises</h3>
+            <p class="font-body-sm flex justify-between gap-sm"><span class="text-secondary">Nom</span> <span>{{ item.client_name_snapshot }}</span></p>
+            <p class="font-body-sm flex justify-between gap-sm"><span class="text-secondary">Téléphone</span> <span>{{ item.client_phone_snapshot || '—' }}</span></p>
+            <p class="font-body-sm flex justify-between gap-sm"><span class="text-secondary">E-mail</span> <span class="truncate">{{ item.client_email_snapshot || '—' }}</span></p>
+          </section>
+        </aside>
+      </div>
+    }
+  </div>
 </main>

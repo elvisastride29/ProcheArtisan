@@ -1,0 +1,183 @@
+<main class="w-full pt-16 bg-surface min-h-screen public-page">
+<div class="flex flex-col w-full">
+
+<section class="relative overflow-hidden bg-surface pb-10 pt-10 md:pt-16">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl"></div>
+    <div class="absolute top-16 right-0 w-80 h-80 rounded-full bg-tertiary/8 blur-3xl"></div>
+  </div>
+  <div class="relative max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="max-w-3xl home-hero-copy">
+      <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 text-primary mb-5">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">headset_mic</span>
+        <span class="font-label-sm uppercase tracking-wider">Support ProcheArtisan</span>
+      </div>
+      <h1 class="font-display text-[34px] leading-[42px] sm:text-display text-on-surface mb-4 tracking-tight">
+        Une question ? <span class="text-primary">Écrivons-nous</span>.
+      </h1>
+      <p class="font-body-lg text-on-surface-variant leading-relaxed max-w-2xl">
+        Particulier, artisan ou partenaire : notre équipe à Cotonou vous répond sous 24 heures ouvrées.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="w-full pb-16" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <div class="lg:col-span-5">
+        <div class="home-card relative h-full min-h-[460px] lg:min-h-[560px] rounded-3xl overflow-hidden border border-outline-variant/25">
+          <img class="contact-photo-soudeur absolute inset-0 w-full h-full" alt="Soudeur en intervention, protection et précision sur le métal" src="/assets/login-soudeur.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b1c30] via-[#0b1c30]/40 to-[#0b1c30]/10"></div>
+          <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-8 text-white">
+            <p class="font-label-sm uppercase tracking-wider text-primary-fixed mb-2">Des personnes, pas seulement des fiches</p>
+            <h2 class="font-headline-sm font-bold mb-3">On vous met en relation avec de vrais professionnels.</h2>
+            <p class="font-body-sm text-white/75 leading-relaxed mb-6">Que vous cherchiez un artisan ou que vous développiez votre activité, un conseiller vous oriente.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="home-float rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3">
+                <p class="font-caption text-white/70">Réponse</p>
+                <p class="font-title font-bold">Sous 24h</p>
+              </div>
+              <div class="home-float home-float-delay rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3">
+                <p class="font-caption text-white/70">Équipe</p>
+                <p class="font-title font-bold">Cotonou</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="h-full rounded-3xl bg-surface-container-lowest border border-outline-variant/25 p-6 md:p-8 shadow-sm">
+          
+            <div class="h-full flex flex-col items-center justify-center text-center py-10" data-if="sent">
+              <span class="w-14 h-14 rounded-2xl bg-primary/10 text-primary inline-flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-[28px]">mark_email_read</span>
+              </span>
+              <h2 class="font-headline-sm text-on-surface font-bold mb-2">Message envoyé</h2>
+              <p class="font-body-md text-on-surface-variant max-w-md mb-6">
+                Merci. Notre équipe a bien reçu votre message et vous répondra sous 24 heures ouvrées.
+              </p>
+              <button type="button" class="inline-flex h-11 px-5 items-center rounded-xl bg-primary text-on-primary font-label-md hover:bg-primary-container transition-all" data-on-click="sendAnother">
+                Envoyer un autre message
+              </button>
+            </div>
+          
+            <div class="mb-6" data-unless="sent">
+              <h2 class="font-headline-sm text-on-surface font-bold">Envoyer un message</h2>
+              <p class="font-body-sm text-secondary mt-1">Tous les champs sont obligatoires.</p>
+            </div>
+            <form class="flex flex-col gap-5" data-on-submit="submit" data-unless="sent">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label-sm text-on-surface font-semibold">Nom <span class="text-error">*</span></span>
+                  <span class="relative">
+                    <span class="pointer-events-none absolute left-3 top-3 material-symbols-outlined text-[20px] text-outline">person</span>
+                    <input class="h-11 w-full rounded-xl bg-surface-container-low pl-10 pr-3 font-body-md text-on-surface focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" name="name" id="contact-name" placeholder="Marc Houessou" type="text"/>
+                  </span>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label-sm text-on-surface font-semibold">Adresse e-mail <span class="text-error">*</span></span>
+                  <span class="relative">
+                    <span class="pointer-events-none absolute left-3 top-3 material-symbols-outlined text-[20px] text-outline">mail</span>
+                    <input class="h-11 w-full rounded-xl bg-surface-container-low pl-10 pr-3 font-body-md text-on-surface focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" name="email" id="contact-email" placeholder="marc@email.com" type="email"/>
+                  </span>
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label-sm text-on-surface font-semibold">Sujet <span class="text-error">*</span></span>
+                <span class="relative">
+                  <select class="h-11 w-full appearance-none rounded-xl bg-surface-container-low px-3 pr-10 font-body-md text-on-surface focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)]" name="subject" id="contact-subject">
+                    <option value="">Sélectionnez un sujet</option>
+                    <option value="assistance">Assistance particulier</option>
+                    <option value="artisan">Question abonnement artisan</option>
+                    <option value="signalement">Signaler un profil</option>
+                    <option value="partenariat">Partenariat</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                  <span class="pointer-events-none absolute right-3 top-3 material-symbols-outlined text-[20px] text-outline">expand_more</span>
+                </span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="flex items-center justify-between">
+                  <span class="font-label-sm text-on-surface font-semibold">Message <span class="text-error">*</span></span>
+                  <span class="font-caption text-secondary">Min. 20 caractères</span>
+                </span>
+                <textarea class="w-full min-h-32 rounded-xl bg-surface-container-low p-3 font-body-md text-on-surface focus:outline-none focus:shadow-[0_0_0_2px_rgba(0,106,66,0.25)] placeholder:text-outline" name="message" id="contact-message" placeholder="Décrivez clairement votre question ou votre besoin…" rows="5"></textarea>
+              </label>
+              
+                <p class="font-body-sm text-error" data-if="error"><span data-text="error"></span></p>
+              
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+                <p class="font-caption text-secondary inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-primary text-[18px]">security</span>
+                  Vos données restent confidentielles.
+                </p>
+                <button class="w-full sm:w-auto inline-flex h-11 px-6 items-center justify-center gap-2 rounded-xl bg-primary text-on-primary font-label-md hover:bg-primary-container shadow-sm hover:shadow-md transition-all active:scale-[0.98] disabled:opacity-60" type="submit" data-bind="disabled:sending">
+                  
+                    <span data-if="sending">Envoi…</span>
+                  
+                    <span data-unless="sending">Envoyer</span>
+                    <span class="material-symbols-outlined text-[18px]" data-unless="sending">send</span>
+                  
+                </button>
+              </div>
+            </form>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full pb-16" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="home-card pub-lift rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-6">
+        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined">mail</span>
+        </div>
+        <p class="font-label-sm uppercase text-secondary tracking-wider">E-mail</p>
+        
+          <a class="font-title text-on-surface font-bold hover:text-primary transition-colors break-all" data-if="contactEmail" data-bind="href:mailto-plus-contactEmail"><span data-text="contactEmail"></span></a>
+        
+          <p class="font-title text-on-surface font-bold" data-unless="contactEmail">Via le formulaire</p>
+        
+        <p class="font-body-sm text-secondary mt-1">Prise en charge officielle sous 24h.</p>
+      </div>
+      <div class="home-card pub-lift rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-6" style="--d: 80ms">
+        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined">location_on</span>
+        </div>
+        <p class="font-label-sm uppercase text-secondary tracking-wider">Adresse</p>
+        <p class="font-title text-on-surface font-bold">Cotonou, Bénin</p>
+        <p class="font-body-sm text-secondary mt-1">Cotonou · Abomey-Calavi · Porto-Novo</p>
+      </div>
+      <div class="home-card pub-lift rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-6" style="--d: 160ms">
+        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined">schedule</span>
+        </div>
+        <p class="font-label-sm uppercase text-secondary tracking-wider">Horaires</p>
+        <p class="font-title text-on-surface font-bold">Lun — Ven, 8h — 18h30</p>
+        <p class="font-body-sm text-secondary mt-1">Samedi : 9h — 14h</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full pb-16" data-reveal>
+  <div class="max-w-container-max mx-auto px-gutter-mobile md:px-gutter-desktop">
+    <div class="rounded-3xl bg-[#213145] text-white p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div>
+        <p class="font-title font-bold">Vous cherchez plutôt un artisan ?</p>
+        <p class="font-body-sm text-white/75 mt-1 max-w-xl">Parcourez l’annuaire ou déposez une demande. Le règlement se fait ensuite en direct avec le professionnel.</p>
+      </div>
+      <a class="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-primary text-on-primary font-label-md font-semibold shrink-0 hover:bg-primary-container transition-all" href="/search">
+        Trouver un artisan
+      </a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>

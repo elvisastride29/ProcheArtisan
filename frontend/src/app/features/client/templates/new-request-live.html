@@ -27,9 +27,10 @@
         <label class="flex flex-col gap-xxs font-label-sm">Titre *
           <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="title" placeholder="Ex. Réparation de fuite" />
         </label>
-        <label class="flex flex-col gap-xxs font-label-sm">Description *
-          <textarea class="min-h-28 p-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="description"></textarea>
+        <label class="flex flex-col gap-xxs font-label-sm">Description
+          <textarea class="min-h-28 p-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="description" placeholder="Décrivez le besoin, ou enregistrez un message vocal ci-dessous."></textarea>
         </label>
+        <app-voice-recorder (fileChange)="onVoice($event)" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
           <label class="flex flex-col gap-xxs font-label-sm">Ville *
             <input class="h-11 px-md rounded-lg bg-surface-container-lowest shadow-sm" formControlName="city" />

@@ -2,6 +2,10 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\ArtisanVerificationStatus;
+use App\Support\PlanCatalog;
+use App\Support\PlanEntitlements;
+use App\Support\Presence;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -14,6 +18,11 @@ class PublicArtisanResource extends JsonResource
             return $this->locations->firstWhere('is_primary', true) ?? $this->locations->first();
         });
 
+        $plan = $this->relationLoaded('user')
+            ? $this->user?->subscriptions?->first()?->subscriptionPlan
+            : null;
+        $entitlements = PlanEntitlements::fromPlan($plan);
+
         return [
             'id' => $this->id,
             'display_name' => $this->display_name,
@@ -23,9 +32,15 @@ class PublicArtisanResource extends JsonResource
             'description' => $this->description,
             'years_of_experience' => $this->years_of_experience,
             'specialties' => $this->specialties,
-            'contact_phone' => $this->contact_phone,
-            'can_contact' => filled($this->contact_phone),
-            'is_verified' => true,
+            'contact_phone' => null,
+            'can_contact' => false,
+            'is_verified' => $this->verification_status === ArtisanVerificationStatus::Verified,
+            'is_premium' => $plan?->slug === PlanCatalog::PREMIUM || $entitlements->priorityListing,
+            'certified_reviews' => $entitlements->certifiedReviews,
+            'plan_name' => $plan?->name,
+            ...($this->relationLoaded('user')
+                ? Presence::payload($this->user?->last_seen_at)
+                : Presence::payload(null)),
             'rating_average' => $this->rating_average,
             'reviews_count' => $this->reviews_count,
             'category' => CategoryResource::make($this->whenLoaded('category')),

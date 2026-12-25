@@ -9,8 +9,12 @@ use Illuminate\Validation\ValidationException;
 
 class ArtisanLocationService
 {
+    public function __construct(private readonly PlanLimitGuard $limits) {}
+
     public function create(ArtisanProfile $profile, array $data): Location
     {
+        $this->limits->assertCanAddLocation($profile);
+
         return DB::transaction(function () use ($profile, $data): Location {
             $profile->locations()->lockForUpdate()->get();
 

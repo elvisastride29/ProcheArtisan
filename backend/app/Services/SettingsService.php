@@ -63,6 +63,13 @@ class SettingsService
         return max(1, $this->integer('subscriptions.expiry_warning_days', 7));
     }
 
+    public function premiumPriorityHours(): int
+    {
+        $default = max(0, min(168, (int) config('procheartisan.requests.premium_priority_hours', 24)));
+
+        return max(0, min(168, $this->integer('requests.premium_priority_hours', $default)));
+    }
+
     public function all(): Collection
     {
         return Setting::query()
@@ -150,6 +157,12 @@ class SettingsService
         if ($key === 'subscriptions.expiry_warning_days' && ($value < 1 || $value > 365)) {
             throw ValidationException::withMessages([
                 $key => ['Le délai d’alerte doit être compris entre 1 et 365 jours.'],
+            ]);
+        }
+
+        if ($key === 'requests.premium_priority_hours' && ($value < 0 || $value > 168)) {
+            throw ValidationException::withMessages([
+                $key => ['Le délai Premium doit être compris entre 0 et 168 heures.'],
             ]);
         }
 

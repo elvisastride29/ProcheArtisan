@@ -1,0 +1,178 @@
+<main class="w-full min-h-screen bg-surface">
+<div class="min-h-screen grid lg:grid-cols-2">
+<section class="relative hidden lg:block min-h-screen overflow-hidden">
+<img alt="Personne recherchant un artisan de confiance sur son téléphone" class="absolute inset-0 w-full h-full object-cover" src="/assets/register-client-hero.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#003d26]/85 via-[#006a42]/35 to-transparent"></div>
+<div class="relative z-10 h-full flex flex-col justify-between p-10 text-white">
+<a class="inline-flex items-center gap-3" href="/">
+<span class="inline-flex items-center max-w-full" data-logo data-compact data-class="h-12 w-12 rounded-xl block shadow-md"></span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm tracking-tight leading-tight">ProcheArtisan</span>
+<span class="font-caption text-caption uppercase tracking-widest text-white/80">Réseau d'excellence certifié</span>
+</div>
+</a>
+<div class="max-w-md space-y-3">
+<p class="font-headline-md text-headline-md font-bold leading-tight">Trouvez l'artisan qu'il vous faut, en quelques secondes.</p>
+<p class="font-body-md text-body-md text-white/85">Créez votre compte client pour rechercher un professionnel vérifié près de chez vous au Bénin.</p>
+</div>
+</div>
+</section>
+
+<section class="flex flex-col min-h-screen bg-surface">
+<div class="lg:hidden relative h-48 overflow-hidden">
+<img alt="Personne recherchant un artisan sur son téléphone" class="absolute inset-0 w-full h-full object-cover" src="/assets/register-client-hero.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#003d26]/70 to-[#006a42]/20"></div>
+<a class="relative z-10 inline-flex items-center gap-3 p-5 text-white" href="/">
+<span class="inline-flex items-center max-w-full" data-logo data-compact data-class="h-10 w-10 rounded-xl block shadow-md"></span>
+<span class="font-title text-title font-bold tracking-tight">ProcheArtisan</span>
+</a>
+</div>
+<div class="flex-1 flex items-center justify-center p-md sm:p-lg">
+<div class="w-full max-w-[520px] flex flex-col gap-lg">
+<div class="w-full flex items-center justify-between">
+<a class="inline-flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors group" href="/register">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="font-label-sm text-label-sm font-semibold">Changer de profil</span>
+</a>
+<span class="inline-flex items-center gap-xxs px-sm py-xxs rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant font-caption text-caption uppercase tracking-wider font-bold">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+          Compte Client
+        </span>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_rgba(11,28,48,0.06)] p-lg md:p-xl flex flex-col gap-lg">
+<div class="flex flex-col gap-xs text-left">
+<div class="inline-flex items-center gap-xxs self-start px-sm py-xxs rounded-full bg-surface-container-low text-primary font-caption text-caption tracking-wide uppercase font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Particulier &amp; Entreprise
+          </div>
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Créer votre compte client</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Accédez aux artisans certifiés près de chez vous, en toute simplicité.
+          </p>
+</div>
+<form class="flex flex-col gap-md" id="signupClientForm" data-on-submit="submit">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xxs">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold" for="firstName">
+<span>Prénom <span class="text-error font-bold">*</span></span>
+</label>
+<input class="w-full h-11 px-md bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md shadow-[0_0_0_1px_rgba(110,122,113,0.25)] focus:shadow-[0_0_0_2px_#006a42] focus:outline-none placeholder:text-outline/70 transition-all" id="firstName" placeholder="Ex: Marc" required type="text" name="first_name"/>
+</div>
+<div class="flex flex-col gap-xxs">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold" for="lastName">
+<span>Nom <span class="text-error font-bold">*</span></span>
+</label>
+<input class="w-full h-11 px-md bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md shadow-[0_0_0_1px_rgba(110,122,113,0.25)] focus:shadow-[0_0_0_2px_#006a42] focus:outline-none placeholder:text-outline/70 transition-all" id="lastName" placeholder="Ex: Houessou" required type="text" name="last_name"/>
+</div>
+</div>
+<div class="flex flex-col gap-xxs">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold" for="email">
+              Adresse e-mail <span class="text-error font-bold">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-[20px] text-outline pointer-events-none">mail</span>
+<input class="w-full h-11 pl-[42px] pr-md bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md shadow-[0_0_0_1px_rgba(110,122,113,0.25)] focus:shadow-[0_0_0_2px_#006a42] focus:outline-none placeholder:text-outline/70 transition-all" id="email" placeholder="Ex: marc.houessou&#64;gmail.com" required type="email" name="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-xxs">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold" for="phone">
+              Numéro de téléphone <span class="text-error font-bold">*</span>
+</label>
+<div class="flex items-center gap-xs">
+<div class="h-11 px-sm bg-surface-container-low rounded-lg flex items-center gap-xs shrink-0 select-none shadow-[0_0_0_1px_rgba(110,122,113,0.2)]">
+<span class="text-[16px] leading-none">🇧🇯</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">+229</span>
+</div>
+<div class="relative flex-1 flex items-center">
+<span class="material-symbols-outlined absolute left-md text-[19px] text-outline pointer-events-none">phone_iphone</span>
+<input class="w-full h-11 pl-[40px] pr-md bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md shadow-[0_0_0_1px_rgba(110,122,113,0.25)] focus:shadow-[0_0_0_2px_#006a42] focus:outline-none placeholder:text-outline/70 transition-all tracking-wide" id="phone" placeholder="97 00 00 00" type="tel" name="phone"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xxs">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold" for="password">
+              Mot de passe <span class="text-error font-bold">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-[20px] text-outline pointer-events-none">lock</span>
+<input class="w-full h-11 pl-[42px] pr-[44px] bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md shadow-[0_0_0_1px_rgba(110,122,113,0.25)] focus:shadow-[0_0_0_2px_#006a42] focus:outline-none placeholder:text-outline/70 transition-all tracking-wider" id="password" placeholder="••••••••••••" required name="password" data-bind="type:showPassword-text-password"/>
+<button aria-label="Afficher ou masquer le mot de passe" class="absolute right-xs w-8 h-8 rounded flex items-center justify-center text-outline hover:text-on-surface transition-colors" type="button" data-on-click="showPassword-not-showPassword">
+<span class="material-symbols-outlined text-[20px]"><span data-text="showPassword-visibility_off-visibility"></span></span>
+</button>
+</div>
+<div class="w-full flex items-center gap-xs mt-xxs">
+<div class="h-1 flex-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-full transition-colors" data-bind="class:barClass-1"></div>
+</div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-full transition-colors" data-bind="class:barClass-2"></div>
+</div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-full transition-colors" data-bind="class:barClass-3"></div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant font-medium shrink-0"><span data-text="strengthLabel"></span></span>
+</div>
+</div>
+<div class="flex flex-col gap-xxs">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center justify-between" for="confirmPassword">
+<span>Confirmer le mot de passe <span class="text-error font-bold">*</span></span>
+
+<span class="text-primary font-caption text-caption font-bold inline-flex items-center gap-xxs" data-if="passwordsMatch">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Conforme
+</span>
+
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-[20px] text-outline pointer-events-none">lock_reset</span>
+<input class="w-full h-11 pl-[42px] pr-md bg-surface-container-lowest text-on-surface rounded-lg font-body-md text-body-md shadow-[0_0_0_1px_rgba(110,122,113,0.25)] focus:shadow-[0_0_0_2px_#006a42] focus:outline-none placeholder:text-outline/70 transition-all tracking-wider" id="confirmPassword" placeholder="••••••••••••" required type="password" name="password_confirmation"/>
+</div>
+</div>
+<label class="flex items-start gap-sm cursor-pointer select-none">
+<input class="mt-1 w-4 h-4 rounded text-primary accent-primary cursor-pointer" id="cguAccept" required type="checkbox" name="accepted"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">
+                J'accepte les <a class="text-primary hover:underline font-semibold" href="/conditions">conditions d'utilisation</a> et la <a class="text-primary hover:underline font-semibold" href="/confidentialite">politique de confidentialité</a> de ProcheArtisan.
+              </span>
+</label>
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-md text-label-md font-semibold transition-all shadow-[0_2px_8px_rgba(0,106,66,0.24)] flex items-center justify-center gap-xs active:scale-[0.99]" type="submit" data-bind="disabled:form.invalid-or-loading">
+<span>Créer mon compte</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+
+<p class="font-body-sm text-error" data-if="error"><span data-text="error"></span></p>
+
+<div class="relative my-1">
+<div class="absolute inset-0 flex items-center"><div class="w-full bg-surface-variant/60 h-[1px]"></div></div>
+<div class="relative flex justify-center"><span class="bg-surface-container-lowest px-3 font-caption text-caption uppercase text-secondary tracking-widest">ou</span></div>
+</div>
+<div data-google data-intent="register"></div>
+</form>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+            Vous avez déjà un compte ?
+            <a class="text-primary font-semibold hover:underline ml-xxs" href="/login">Se connecter</a>
+</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+<div class="flex items-center gap-xs p-sm rounded-lg bg-surface-container-low">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed text-[16px]">sentiment_satisfied</span>
+</div>
+<span class="font-caption text-caption text-on-surface font-semibold">Inscription 100% gratuite</span>
+</div>
+<div class="flex items-center gap-xs p-sm rounded-lg bg-surface-container-low">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed text-[16px]">lock</span>
+</div>
+<span class="font-caption text-caption text-on-surface font-semibold">Données protégées</span>
+</div>
+<div class="flex items-center gap-xs p-sm rounded-lg bg-surface-container-low">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed text-[16px]">bolt</span>
+</div>
+<span class="font-caption text-caption text-on-surface font-semibold">Simple &amp; rapide</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>

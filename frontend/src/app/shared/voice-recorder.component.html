@@ -1,0 +1,44 @@
+<div class="flex flex-col gap-2">
+  @if (!compact) {
+    <p class="font-label-sm text-on-surface">Message vocal <span class="font-normal text-on-surface-variant">(facultatif, 10 Mo max)</span></p>
+  }
+  <div class="flex flex-wrap items-center gap-2">
+    @if (!compact) {
+      <label [class]="importClass()" title="Importer un audio" aria-label="Importer un audio">
+        Importer un audio
+        <input class="hidden" type="file" accept="audio/*,.webm,.mp3,.m4a,.ogg,.wav" (change)="onPick($event)" />
+      </label>
+    }
+    <button
+      type="button"
+      [class]="micClass()"
+      style="touch-action: none"
+      [title]="recording ? 'Relâcher ou cliquer pour arrêter' : 'Maintenir ou cliquer pour enregistrer'"
+      [attr.aria-label]="recording ? 'Arrêter l’enregistrement' : 'Enregistrer un message vocal'"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+      (contextmenu)="$event.preventDefault()"
+    >
+      @if (compact) {
+        <span class="material-symbols-outlined text-[22px]">{{ recording ? 'stop' : 'mic' }}</span>
+        @if (recording) {
+          <span class="font-label-sm">{{ elapsed }}s</span>
+        }
+      } @else if (recording) {
+        Stop · {{ elapsed }}s
+      } @else {
+        {{ file ? 'Réenregistrer' : 'Enregistrer' }}
+      }
+    </button>
+    @if (file && !compact) {
+      <button type="button" class="h-10 px-3 rounded-lg font-label-sm text-error" (click)="remove()">Supprimer</button>
+    }
+  </div>
+  @if (previewUrl && !compact) {
+    <audio class="w-full" controls [src]="previewUrl"></audio>
+  }
+  @if (error) {
+    <p class="text-error font-body-sm">{{ error }}</p>
+  }
+</div>
