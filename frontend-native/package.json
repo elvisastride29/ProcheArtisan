@@ -16,6 +16,7 @@
     "test:e2e:admin": "node test/e2e/admin.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "tailwindcss": "^3.4.19"
   }
 }

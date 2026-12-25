@@ -1,7 +1,5 @@
-// Outillage commun. Playwright est emprunté à ../frontend le temps de la migration.
-import { createRequire } from 'node:module';
-
-const { chromium } = createRequire(new URL('../../../frontend/package.json', import.meta.url))('@playwright/test');
+// Outillage commun.
+import { chromium } from '@playwright/test';
 
 export async function harness() {
   const BASE = process.env.BASE_URL || 'http://localhost:4300';

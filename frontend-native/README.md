@@ -2,7 +2,7 @@
 
 HTML, CSS et modules ES, en parallèle de `../frontend` (Angular), qui reste la référence.
 
-**Migré :** pages publiques, authentification, espaces client, artisan et administrateur. **Reste :** retirer Angular (les tests utilisent encore son Playwright) et adapter le déploiement.
+**Migré :** pages publiques, authentification, espaces client, artisan et administrateur. **Reste :** retirer Angular et adapter le déploiement.
 
 ```bash
 # 1. API Laravel sur http://127.0.0.1:8000 (php artisan serve)
@@ -14,7 +14,8 @@ npm run build             # dist/  (API_URL=https://… pour la production)
 
 ## Tests navigateur
 
-Ils utilisent Playwright de `../frontend` et un serveur `npm start` déjà lancé (`BASE_URL`).
+Ils utilisent Playwright (installé par `npm install`), Microsoft Edge sous Windows, et un serveur `npm start`
+déjà lancé (`BASE_URL`). Ailleurs : `npx playwright install chromium`.
 
 - `npm run test:e2e` : fondations, avec les comptes de démonstration (remplace leurs jetons de connexion).
 - `npm run test:e2e:public` (pages publiques et authentification), `npm run test:e2e:client`, `test:e2e:artisan` et `test:e2e:admin` (les trois espaces,

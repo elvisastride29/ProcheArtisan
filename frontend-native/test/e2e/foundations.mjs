@@ -1,9 +1,7 @@
 // Vérification des fondations dans un navigateur. Prérequis : API Laravel, « npm start », données de démo.
-// Playwright est emprunté à ../frontend le temps de la migration.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import { chromium } from '@playwright/test';
 
-const { chromium } = createRequire(new URL('../../../frontend/package.json', import.meta.url))('@playwright/test');
 const BASE = process.env.BASE_URL || 'http://localhost:4300';
 const PASSWORD = process.env.DEMO_PASSWORD || 'password';
 
