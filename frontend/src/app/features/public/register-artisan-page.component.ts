@@ -230,8 +230,8 @@ export class RegisterArtisanPageComponent implements OnInit {
   }
 
   nextFromServices(): void {
-    if (this.selectedServiceIds.size < 1) {
-      this.error = 'Sélectionnez au moins un service du catalogue.';
+    if (this.selectedServiceIds.size < 1 && this.customServices.length < 1) {
+      this.error = 'Sélectionnez au moins un service du catalogue, ou ajoutez un service personnalisé.';
       return;
     }
     this.error = '';
