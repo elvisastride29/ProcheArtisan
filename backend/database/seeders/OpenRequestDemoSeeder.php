@@ -25,7 +25,7 @@ use Illuminate\Support\Collection;
 
 class OpenRequestDemoSeeder extends Seeder
 {
-    private const REQUEST_COUNT = 55;
+    private const REQUEST_COUNT = 180;
 
     public function run(): void
     {
@@ -196,13 +196,13 @@ class OpenRequestDemoSeeder extends Seeder
 
         $scenarios = $this->scenarios();
 
-        foreach ($scenarios as $index => $scenario) {
-            $n = $index + 1;
+        for ($n = 1; $n <= self::REQUEST_COUNT; $n++) {
+            $scenario = $scenarios[($n - 1) % count($scenarios)];
             $client = $clients[($n - 1) % count($clients)];
             $service = $this->serviceForScenario($services, $scenario['category_slug'], $n);
             $place = $this->places()[($n - 1) % count($this->places())];
             $createdAt = now()->subDays(self::REQUEST_COUNT - $n)->setTime(8 + ($n % 10), ($n * 11) % 60);
-            $title = sprintf('OPEN-%03d · %s', $n, $scenario['title']);
+            $title = sprintf('OPEN-%03d · %s', $n, $n <= count($scenarios) ? $scenario['title'] : $scenario['title'].' #'.$n);
 
             $payload = [
                 'client_id' => $client->id,

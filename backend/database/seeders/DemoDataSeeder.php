@@ -30,11 +30,11 @@ use Illuminate\Support\Facades\Storage;
 
 class DemoDataSeeder extends Seeder
 {
-    private const CLIENT_COUNT = 55;
+    private const CLIENT_COUNT = 220;
 
-    private const ARTISAN_COUNT = 55;
+    private const ARTISAN_COUNT = 180;
 
-    private const REQUEST_COUNT = 120;
+    private const REQUEST_COUNT = 420;
 
     public function run(): void
     {
@@ -66,11 +66,11 @@ class DemoDataSeeder extends Seeder
                 ['email' => "client{$i}@procheartisan.test"],
                 [
                     'role' => UserRole::Client,
-                    'account_status' => $i > 50 ? AccountStatus::Suspended : AccountStatus::Active,
+                    'account_status' => $i > self::CLIENT_COUNT - 12 ? AccountStatus::Suspended : AccountStatus::Active,
                     'first_name' => $name['first'],
                     'last_name' => $name['last'],
                     'password' => 'password',
-                    'phone' => sprintf('+229 01 %02d %02d %02d %02d', $i, ($i * 3) % 100, ($i * 7) % 100, ($i * 11) % 100),
+                    'phone' => sprintf('+229 61 %05d', $i),
                     'email_verified_at' => now()->subDays(self::CLIENT_COUNT - $i + 2),
                 ]
             );
@@ -100,18 +100,18 @@ class DemoDataSeeder extends Seeder
             $category = $categories[($i - 1) % $categories->count()];
             $verification = $this->verificationFor($i);
             $place = $places[($i - 1) % count($places)];
-            $incomplete = $i >= 48;
+            $incomplete = $i > self::ARTISAN_COUNT - 14;
             $activeServices = $category->services->take(2 + ($i % 2))->values();
 
             $user = User::query()->updateOrCreate(
                 ['email' => "artisan{$i}@procheartisan.test"],
                 [
                     'role' => UserRole::Artisan,
-                    'account_status' => $i > 52 ? AccountStatus::Suspended : AccountStatus::Active,
+                    'account_status' => $i > self::ARTISAN_COUNT - 8 ? AccountStatus::Suspended : AccountStatus::Active,
                     'first_name' => $name['first'],
                     'last_name' => $name['last'],
                     'password' => 'password',
-                    'phone' => sprintf('+229 97 %02d %02d %02d %02d', $i, ($i * 5) % 100, ($i * 9) % 100, ($i * 13) % 100),
+                    'phone' => sprintf('+229 97 %05d', $i),
                     'email_verified_at' => now()->subDays(self::ARTISAN_COUNT - $i + 5),
                     'last_seen_at' => $this->lastSeenFor($i),
                 ]
@@ -184,35 +184,32 @@ class DemoDataSeeder extends Seeder
 
     private function seedSubscription(User $user, int $index, SubscriptionPlan $pro, SubscriptionPlan $essentiel): void
     {
-        if ($index > 40) {
-            return;
-        }
-
+        $bucket = $index % 10;
         $now = now();
 
         $payload = match (true) {
-            $index <= 20 => [
+            $bucket <= 3 => [
                 'subscription_plan_id' => $pro->id,
                 'status' => SubscriptionStatus::Active,
-                'starts_at' => $now->copy()->subDays(10 + $index),
+                'starts_at' => $now->copy()->subDays(10 + ($index % 40)),
                 'ends_at' => $now->copy()->addDays(20 - ($index % 10)),
                 'cancelled_at' => null,
             ],
-            $index <= 28 => [
+            $bucket <= 6 => [
                 'subscription_plan_id' => $essentiel->id,
                 'status' => SubscriptionStatus::Active,
-                'starts_at' => $now->copy()->subDays(5 + $index),
+                'starts_at' => $now->copy()->subDays(5 + ($index % 20)),
                 'ends_at' => $now->copy()->addDays(25),
                 'cancelled_at' => null,
             ],
-            $index <= 34 => [
+            $bucket === 7 => [
                 'subscription_plan_id' => $pro->id,
                 'status' => SubscriptionStatus::Expired,
                 'starts_at' => $now->copy()->subDays(60),
-                'ends_at' => $now->copy()->subDays($index),
+                'ends_at' => $now->copy()->subDays(max(1, $index % 25)),
                 'cancelled_at' => null,
             ],
-            $index <= 37 => [
+            $bucket === 8 => [
                 'subscription_plan_id' => $pro->id,
                 'status' => SubscriptionStatus::Cancelled,
                 'starts_at' => $now->copy()->subDays(40),
@@ -378,7 +375,7 @@ class DemoDataSeeder extends Seeder
             fn (User $artisan): bool => $artisan->artisanProfile?->verification_status === ArtisanVerificationStatus::Pending
         ));
 
-        foreach (array_slice($pendingArtisans, 0, 12) as $index => $artisan) {
+        foreach (array_slice($pendingArtisans, 0, 40) as $index => $artisan) {
             Notification::query()->firstOrCreate(
                 [
                     'user_id' => $admin->id,
@@ -394,7 +391,7 @@ class DemoDataSeeder extends Seeder
             );
         }
 
-        foreach (array_slice($clients, 0, 18) as $index => $client) {
+        foreach (array_slice($clients, 0, 80) as $index => $client) {
             Notification::query()->firstOrCreate(
                 [
                     'user_id' => $client->id,
@@ -410,7 +407,7 @@ class DemoDataSeeder extends Seeder
             );
         }
 
-        foreach (array_slice($artisans, 0, 20) as $index => $artisan) {
+        foreach (array_slice($artisans, 0, 90) as $index => $artisan) {
             Notification::query()->firstOrCreate(
                 [
                     'user_id' => $artisan->id,
@@ -452,18 +449,20 @@ class DemoDataSeeder extends Seeder
      */
     private function verificationFor(int $index): array
     {
+        $ratio = $index / max(1, self::ARTISAN_COUNT);
+
         return match (true) {
-            $index <= 35 => [
+            $ratio <= 0.62 => [
                 'status' => ArtisanVerificationStatus::Verified,
                 'rejection_reason' => null,
                 'verified_at' => now()->subDays(40 - ($index % 30)),
             ],
-            $index <= 43 => [
+            $ratio <= 0.78 => [
                 'status' => ArtisanVerificationStatus::Pending,
                 'rejection_reason' => null,
                 'verified_at' => null,
             ],
-            $index <= 49 => [
+            $ratio <= 0.90 => [
                 'status' => ArtisanVerificationStatus::Rejected,
                 'rejection_reason' => 'Pièces d’identité illisibles. Merci de renvoyer un dossier complet.',
                 'verified_at' => null,
@@ -596,6 +595,14 @@ class DemoDataSeeder extends Seeder
             ['city' => 'Natitingou', 'district' => 'Centre'],
             ['city' => 'Lokossa', 'district' => 'Centre'],
             ['city' => 'Abomey', 'district' => 'Centre'],
+            ['city' => 'Cotonou', 'district' => 'Gbedjromédé'],
+            ['city' => 'Cotonou', 'district' => 'Houéyiho'],
+            ['city' => 'Abomey-Calavi', 'district' => 'Hêvié'],
+            ['city' => 'Porto-Novo', 'district' => 'Houinmè'],
+            ['city' => 'Parakou', 'district' => 'Titirou'],
+            ['city' => 'Djougou', 'district' => 'Centre'],
+            ['city' => 'Kandi', 'district' => 'Centre'],
+            ['city' => 'Allada', 'district' => 'Centre'],
         ];
     }
 
